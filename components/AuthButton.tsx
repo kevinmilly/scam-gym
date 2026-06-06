@@ -49,9 +49,10 @@ export default function AuthButton() {
     try {
       await signInWithGoogle();
     } catch (e: unknown) {
-      const err = e as { code?: string };
+      const err = e as { code?: string; message?: string };
       if (err?.code !== "auth/popup-closed-by-user" && err?.code !== "auth/cancelled-popup-request") {
-        setErrorMsg("Sign-in failed. Try again.");
+        const detail = err?.code || err?.message || "unknown error";
+        setErrorMsg(`Sign-in failed (${detail}). Try again.`);
       }
     } finally {
       setLoading(false);

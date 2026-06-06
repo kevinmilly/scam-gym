@@ -19,6 +19,7 @@ export default function SignInPromo({ variant = "card" }: Props) {
   const [user, setUser] = useState<User | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -48,14 +49,17 @@ export default function SignInPromo({ variant = "card" }: Props) {
 
   async function handleSignIn() {
     setLoading(true);
+    setErrorMsg(null);
     track("signin_promo_signin_clicked", { variant });
     try {
       await signInWithGoogle();
       track("signin_completed", { source: "promo", variant });
     } catch (e: unknown) {
-      const err = e as { code?: string };
+      const err = e as { code?: string; message?: string };
       if (err?.code !== "auth/popup-closed-by-user" && err?.code !== "auth/cancelled-popup-request") {
-        // Silent — settings has the full error surface
+        const detail = err?.code || err?.message || "unknown error";
+        setErrorMsg(`Sign-in failed (${detail}).`);
+        track("signin_promo_signin_failed", { variant, code: err?.code, message: err?.message });
       }
     } finally {
       setLoading(false);
@@ -79,29 +83,34 @@ export default function SignInPromo({ variant = "card" }: Props) {
   if (variant === "inline") {
     return (
       <div
-        className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-xs"
+        className="rounded-xl px-3 py-2.5 text-xs"
         style={{ background: "var(--surface-2)", border: "1px solid var(--border)" }}
       >
-        <CloudUpload size={16} strokeWidth={1.75} style={{ color: "var(--text-muted)" }} aria-hidden="true" />
-        <div className="flex-1 min-w-0" style={{ color: "var(--text-muted)" }}>
-          Back up your progress across devices.
+        <div className="flex items-center gap-2.5">
+          <CloudUpload size={16} strokeWidth={1.75} style={{ color: "var(--text-muted)" }} aria-hidden="true" />
+          <div className="flex-1 min-w-0" style={{ color: "var(--text-muted)" }}>
+            Back up your progress across devices.
+          </div>
+          <button
+            onClick={handleSignIn}
+            disabled={loading}
+            className="px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap"
+            style={{ background: "var(--accent)", color: "#fff" }}
+          >
+            {loading ? "…" : "Sign in"}
+          </button>
+          <button
+            onClick={handleDismiss}
+            aria-label="Dismiss"
+            className="p-1 rounded-md"
+            style={{ color: "var(--text-subtle)" }}
+          >
+            <X size={14} strokeWidth={2} aria-hidden="true" />
+          </button>
         </div>
-        <button
-          onClick={handleSignIn}
-          disabled={loading}
-          className="px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap"
-          style={{ background: "var(--accent)", color: "#fff" }}
-        >
-          {loading ? "…" : "Sign in"}
-        </button>
-        <button
-          onClick={handleDismiss}
-          aria-label="Dismiss"
-          className="p-1 rounded-md"
-          style={{ color: "var(--text-subtle)" }}
-        >
-          <X size={14} strokeWidth={2} aria-hidden="true" />
-        </button>
+        {errorMsg && (
+          <p className="mt-2" style={{ color: "var(--danger)" }}>{errorMsg}</p>
+        )}
       </div>
     );
   }
@@ -147,6 +156,9 @@ export default function SignInPromo({ variant = "card" }: Props) {
             </svg>
             {loading ? "Signing in…" : "Sign in with Google"}
           </button>
+          {errorMsg && (
+            <p className="text-xs mt-2" style={{ color: "var(--danger)" }}>{errorMsg}</p>
+          )}
         </div>
       </div>
     </div>
