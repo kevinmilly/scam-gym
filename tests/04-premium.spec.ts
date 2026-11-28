@@ -1,9 +1,10 @@
 /**
  * Journey: Free user vs. Premium user experience
- * Covers: premium gating, URL unlock flow, premium button visibility, session redirect
+ * Covers: premium gating, the removed ?premium=1 unlock, premium button visibility,
+ * and the one-free-session trial gate.
  */
 import { test, expect } from "@playwright/test";
-import { clearAllStorage, setOnboarded, setPremium } from "./helpers";
+import { clearAllStorage, setOnboarded, setPremium, completeDrill } from "./helpers";
 
 test.describe("Free user experience", () => {
   test.beforeEach(async ({ page }) => {
@@ -11,121 +12,79 @@ test.describe("Free user experience", () => {
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.goto("/?from=drill");
+    await expect(page.getByText("Start Practice →")).toBeVisible();
   });
 
-  test("home page does NOT show Train My Weak Spots for free user", async ({
-    page,
-  }) => {
-    await expect(
-      page.getByRole("button", { name: /Train My Weak Spots/i })
-    ).not.toBeVisible();
+  test("home page does NOT show Weak Spots for free user", async ({ page }) => {
+    await expect(page.getByRole("button", { name: "Weak Spots" })).not.toBeVisible();
   });
 
-  test("home page does NOT show Start 10-Drill Session for free user", async ({
-    page,
-  }) => {
-    await expect(
-      page.getByRole("button", { name: /Start 10-Drill Session/i })
-    ).not.toBeVisible();
+  test("home page does NOT show 10-Drill Session for free user", async ({ page }) => {
+    await expect(page.getByRole("button", { name: "10-Drill Session" })).not.toBeVisible();
   });
 
   test("streak badge is hidden for free user", async ({ page }) => {
     await expect(page.getByText(/day streak/)).not.toBeVisible();
   });
 
-  test("settings page shows Upgrade to Pro card for free user", async ({
-    page,
-  }) => {
+  test("settings page shows Upgrade to Pro card for free user", async ({ page }) => {
     await page.goto("/settings");
     await expect(page.getByText("Upgrade to Pro")).toBeVisible();
-    // Should NOT show Pro Unlocked
     await expect(page.getByText("Pro Unlocked")).not.toBeVisible();
   });
 
-  test("settings page header does NOT show Pro badge for free user", async ({
-    page,
-  }) => {
+  test("settings page header does NOT show Pro badge for free user", async ({ page }) => {
     await page.goto("/settings");
-    const proBadge = page.getByText("Pro").filter({ hasNotText: "Upgrade" });
-    await expect(proBadge).not.toBeVisible();
+    await expect(page.getByText("Upgrade to Pro")).toBeVisible();
+    await expect(page.getByText("Pro", { exact: true })).toHaveCount(0);
   });
 
-  test("result page shows upsell card for free user (after reveal)", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await setOnboarded(page);
-    await page.reload();
-    await page.waitForURL(/\/drill/, { timeout: 8_000 });
-    await page.getByRole("button", { name: /🚨 Scam/ }).click();
-    await page.getByRole("button", { name: "70%" }).click();
-    await page.getByRole("button", { name: "Submit" }).click();
-    await page.waitForURL(/\/result/);
-    await page.getByRole("button", { name: /See Explanation/i }).click();
-    await expect(page.getByText("Upgrade to unlock")).toBeVisible();
+  test("result page shows an upgrade link for free user (after reveal)", async ({ page }) => {
+    await page.goto("/drill");
+    await completeDrill(page);
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await page.getByRole("button", { name: /See full breakdown/ }).click();
+    await expect(page.locator('main a[href="/upgrade"]').first()).toBeVisible();
   });
 
-  test("result page does NOT show bookmark button for free user", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await setOnboarded(page);
-    await page.reload();
-    await page.waitForURL(/\/drill/, { timeout: 8_000 });
-    await page.getByRole("button", { name: /🚨 Scam/ }).click();
-    await page.getByRole("button", { name: "70%" }).click();
-    await page.getByRole("button", { name: "Submit" }).click();
-    await page.waitForURL(/\/result/);
-    // Bookmark button only shows for premium
-    const bookmarkBtn = page.getByTitle(/Bookmark this drill|Remove bookmark/);
-    await expect(bookmarkBtn).not.toBeVisible();
+  test("result page shows bookmark button for free user (3 free bookmarks)", async ({ page }) => {
+    await page.goto("/drill");
+    await completeDrill(page);
+    await expect(page.getByRole("button", { name: "Bookmark this drill" })).toBeVisible();
   });
 
-  test("navigating to /session redirects free user to home", async ({
-    page,
-  }) => {
+  test("free user gets one trial session and it survives answering a drill", async ({ page }) => {
     await page.goto("/session");
-    await expect(page).toHaveURL(/\/$/, { timeout: 5_000 });
+    const submit1 = page.getByRole("button", { name: "Submit (1/10)" });
+    await expect(submit1).toBeVisible({ timeout: 8_000 });
+    await page.getByRole("button", { name: "Scam", exact: true }).click();
+    await page.getByRole("button", { name: /^50%/ }).click();
+    await submit1.click();
+    // Regression: the trial gate re-ran after each answer and ejected the user to /upgrade.
+    await expect(page.getByRole("button", { name: "Submit (2/10)" })).toBeVisible();
+    await expect(page).toHaveURL(/\/session/);
+  });
+
+  test("free user who used the trial session is sent to /upgrade", async ({ page }) => {
+    await page.goto("/session");
+    await expect(page.getByRole("button", { name: "Submit (1/10)" })).toBeVisible({ timeout: 8_000 });
+    // Abandon the session (it lives in sessionStorage), then try to start another.
+    await page.evaluate(() => sessionStorage.clear());
+    await page.goto("/session");
+    await expect(page).toHaveURL(/\/upgrade/, { timeout: 8_000 });
   });
 });
 
-test.describe("Premium activation via URL", () => {
-  test.beforeEach(async ({ page }) => {
+test.describe("Legacy ?premium=1 unlock is disabled", () => {
+  test("?premium=1 does not unlock premium", async ({ page }) => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
-  });
-
-  test("?premium=1 param unlocks premium and shows toast", async ({ page }) => {
-    await page.goto("/?premium=1");
-    await expect(page.getByText("Premium Unlocked!")).toBeVisible();
-  });
-
-  test("?premium=1 sets scamgym_premium in localStorage", async ({ page }) => {
-    await page.goto("/?premium=1");
-    const val = await page.evaluate(() =>
-      localStorage.getItem("scamgym_premium")
-    );
-    expect(val).toBe("1");
-  });
-
-  test("?premium=1 cleans URL (replaceState removes param)", async ({
-    page,
-  }) => {
-    await page.goto("/?premium=1");
-    // Wait for the effect to run
-    await page.waitForFunction(
-      () => !window.location.search.includes("premium=1"),
-      { timeout: 3_000 }
-    );
-    expect(page.url()).not.toContain("premium=1");
-  });
-
-  test("?premium=1 does not re-unlock if already premium", async ({ page }) => {
-    await setPremium(page);
-    await page.goto("/?premium=1");
-    // Should NOT show the toast (condition: !isPremium())
+    await page.goto("/?premium=1&from=drill");
+    await expect(page.getByText("Start Practice →")).toBeVisible();
     await expect(page.getByText("Premium Unlocked!")).not.toBeVisible();
+    await expect(page.getByRole("button", { name: "10-Drill Session" })).not.toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem("scamgym_premium_token"))).toBeNull();
   });
 });
 
@@ -136,54 +95,38 @@ test.describe("Premium user experience", () => {
     await setOnboarded(page);
     await setPremium(page);
     await page.goto("/?from=drill");
+    await expect(page.getByText("Start Practice →")).toBeVisible();
   });
 
-  test("home page shows Train My Weak Spots for premium user", async ({
-    page,
-  }) => {
-    await expect(
-      page.getByRole("button", { name: /Train My Weak Spots/i })
-    ).toBeVisible();
+  test("home page shows Weak Spots for premium user", async ({ page }) => {
+    await expect(page.getByRole("button", { name: "Weak Spots" })).toBeVisible();
   });
 
-  test("home page shows Start 10-Drill Session for premium user", async ({
-    page,
-  }) => {
-    await expect(
-      page.getByRole("button", { name: /Start 10-Drill Session/i })
-    ).toBeVisible();
+  test("home page shows 10-Drill Session for premium user", async ({ page }) => {
+    await expect(page.getByRole("button", { name: "10-Drill Session" })).toBeVisible();
   });
 
-  test("settings page shows Pro Unlocked for premium user", async ({
-    page,
-  }) => {
+  test("settings page shows Pro Unlocked for premium user", async ({ page }) => {
     await page.goto("/settings");
     await expect(page.getByText("Pro Unlocked")).toBeVisible();
   });
 
-  test("settings page header shows Pro badge for premium user", async ({
-    page,
-  }) => {
+  test("settings page header shows Pro badge for premium user", async ({ page }) => {
     await page.goto("/settings");
-    // The Pro badge sits next to "Settings" in the header
-    await expect(
-      page.getByRole("banner").getByText("Pro").or(
-        page.locator("header, [class*='border-b']").getByText("Pro")
-      )
-    ).toBeVisible().catch(async () => {
-      // Fallback: just check the Pro badge exists somewhere in the page header area
-      await expect(page.getByText("Pro").first()).toBeVisible();
-    });
+    await expect(page.getByText("Pro", { exact: true })).toBeVisible();
   });
 
-  test("session page loads for premium user (not redirected)", async ({
-    page,
-  }) => {
+  test("session page loads for premium user (not redirected)", async ({ page }) => {
     await page.goto("/session");
     await expect(page).toHaveURL(/\/session/);
-    // Should show progress counter
-    await expect(page.getByText(/1\/10|Loading session/)).toBeVisible({
-      timeout: 5_000,
-    });
+    await expect(page.getByRole("button", { name: "Submit (1/10)" })).toBeVisible({ timeout: 8_000 });
+  });
+
+  test("premium session can be started again after one is abandoned", async ({ page }) => {
+    await page.goto("/session");
+    await expect(page.getByRole("button", { name: "Submit (1/10)" })).toBeVisible({ timeout: 8_000 });
+    await page.evaluate(() => sessionStorage.clear());
+    await page.goto("/session");
+    await expect(page.getByRole("button", { name: "Submit (1/10)" })).toBeVisible({ timeout: 8_000 });
   });
 });

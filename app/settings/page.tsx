@@ -12,7 +12,7 @@ import PremiumGate from "@/components/PremiumGate";
 import { getTheme, setTheme } from "@/lib/ThemeInit";
 import { isAudioEnabled, setAudioEnabled } from "@/lib/audio";
 import { isAlertsEnabled, setAlertsEnabled } from "@/lib/alerts";
-import { isAnalyticsEnabled, setAnalyticsEnabled, track } from "@/lib/analytics";
+import { isAnalyticsEnabled, setAnalyticsEnabled, track, getPilotCode, setPilotCode } from "@/lib/analytics";
 import { getVacationMode, setVacationMode } from "@/lib/streak";
 import { Sparkles, Sun, Moon, Share, Plus, Smartphone, Crown, Target } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -37,6 +37,8 @@ export default function SettingsPage() {
   const [alerts, setAlerts] = useState(true);
   const [vacationMode, setVacationModeState] = useState(false);
   const [analytics, setAnalytics] = useState(true);
+  const [pilotCode, setPilotCodeState] = useState("");
+  const [pilotStatus, setPilotStatus] = useState<string | null>(null);
   const [installState, setInstallState] = useState<{
     standalone: boolean;
     canPrompt: boolean;
@@ -51,6 +53,7 @@ export default function SettingsPage() {
     setAudio(isAudioEnabled());
     setAlerts(isAlertsEnabled());
     setAnalytics(isAnalyticsEnabled());
+    setPilotCodeState(getPilotCode() ?? "");
     setVacationModeState(getVacationMode());
 
     // When Stripe completes in another tab, localStorage updates there.
@@ -448,6 +451,46 @@ export default function SettingsPage() {
                   {analytics ? "ON" : "OFF"}
                 </button>
               </div>
+              <form
+                className="mt-4"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  tap();
+                  const saved = setPilotCode(pilotCode);
+                  if (pilotCode.trim() !== "" && !saved) {
+                    setPilotStatus("Use letters, numbers or dashes (up to 12).");
+                  } else {
+                    setPilotCodeState(saved ?? "");
+                    setPilotStatus(saved ? `Saved: ${saved}` : "Cleared");
+                  }
+                }}
+              >
+                <label htmlFor="pilot-code" className="block text-xs mb-1.5" style={{ color: "var(--text-muted)" }}>
+                  Pilot tester code (optional — only if we gave you one)
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="pilot-code"
+                    name="pilot-code"
+                    value={pilotCode}
+                    onChange={(e) => { setPilotCodeState(e.target.value); setPilotStatus(null); }}
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                    maxLength={12}
+                    placeholder="e.g. P03…"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl text-sm border"
+                    style={{ borderColor: "var(--border)", background: "var(--surface-2)", color: "var(--text)" }}
+                  />
+                  <button type="submit" className="px-4 py-2 rounded-xl text-sm font-semibold border shrink-0 touch-manipulation transition-opacity hover:opacity-80"
+                    style={{ borderColor: "var(--border)", color: "var(--text)" }}>
+                    Save code
+                  </button>
+                </div>
+                <p className="text-xs mt-1.5 min-h-[1rem]" role="status" aria-live="polite" style={{ color: "var(--text-muted)" }}>
+                  {pilotStatus}
+                </p>
+              </form>
             </div>
           </div>
         </div>

@@ -1,10 +1,12 @@
 import type { Drill } from "@/lib/types";
+import { drillMessage } from "@/lib/drillMessage";
 import { Smartphone } from "lucide-react";
 
 type Props = { drill: Drill };
 
 export default function MessageCard({ drill }: Props) {
-  const { channel, message } = drill;
+  const { channel } = drill;
+  const message = drillMessage(drill);
 
   if (channel === "email") {
     return <EmailCard message={message} />;

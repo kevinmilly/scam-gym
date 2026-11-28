@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { v4 as uuidv4 } from "uuid";
 import { useDrillContext, allDrills } from "@/lib/DrillContext";
@@ -15,7 +15,7 @@ import type { Drill, Verdict, BehaviorChoice, Attempt } from "@/lib/types";
 import { tap } from "@/lib/haptics";
 import { playCorrect, playIncorrect } from "@/lib/audio";
 import { fireDrillArrival, arrivalAnimationClass, isAlertsEnabled } from "@/lib/alerts";
-import { track } from "@/lib/analytics";
+import { track, newId, markPracticeCompleted } from "@/lib/analytics";
 import { isPremium } from "@/lib/premium";
 import { isGated, incrementUsage, recordGateHit } from "@/lib/trial";
 import { familyLabel } from "@/lib/stats";
@@ -57,16 +57,26 @@ export default function SessionPage() {
   const [shareToast, setShareToast] = useState<string | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
 
-  // Initialize or restore session
+  const initDone = useRef(false);
+
+  // Initialize or restore session — once per mount. Without the guard this re-ran on every
+  // attempts change: after the last drill it created a fresh session (duplicate
+  // session_started, extra trial usage) and bounced free users to /upgrade.
   useEffect(() => {
-    if (!isPremium() && isGated("session")) {
+    if (initDone.current) return;
+    initDone.current = true;
+    // Resume an in-progress session before checking the trial gate. This effect re-runs
+    // whenever attempts change (after every answer); gating first would eject a free
+    // user from their one trial session as soon as its usage had been counted.
+    const existing = getSession();
+    if (!existing && !isPremium() && isGated("session")) {
       recordGateHit("session");
       router.replace("/upgrade");
       return;
     }
 
-    const existing = getSession();
     if (existing) {
+      if (!existing.sessionId) { existing.sessionId = newId(); saveSession(existing); }
       setSession(existing);
       // Restore drills from IDs
       const drills = existing.drillIds.map((id) => allDrills.find((d) => d.id === id)!).filter(Boolean);
@@ -81,12 +91,13 @@ export default function SessionPage() {
         currentIndex: 0,
         attempts: [],
         startedAt: Date.now(),
+        sessionId: newId(),
       };
       setSession(newSession);
       setSessionDrills(drills);
       setCurrentDrill(drills[0] || null);
       saveSession(newSession);
-      track("session_started");
+      track("session_started", { session_id: newSession.sessionId, planned_drills: drills.length });
     }
   }, [router, contextAttempts]);
 
@@ -96,8 +107,27 @@ export default function SessionPage() {
     setConfidence(null);
     setBehaviorChoice(null);
     setSubmitting(false);
-    if (currentDrill) fireDrillArrival(currentDrill.channel);
-  }, [currentDrill?.id]);
+    if (currentDrill) {
+      fireDrillArrival(currentDrill.channel);
+      if (session?.sessionId) {
+        // practice_id is deterministic per session slot, so a restored session doesn't double-count.
+        const practiceId = `${session.sessionId}:${session.currentIndex}`;
+        const firedKey = `scamgym_practice_started:${practiceId}`;
+        if (!sessionStorage.getItem(firedKey)) {
+          sessionStorage.setItem(firedKey, "1");
+          track("drill_started", {
+            practice_id: practiceId,
+            scenario_id: currentDrill.id,
+            drillId: currentDrill.id,
+            patternFamily: currentDrill.pattern_family,
+            mode: "session",
+            session_id: session.sessionId,
+          });
+        }
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentDrill?.id, session?.sessionId]);
 
   async function handleSubmit() {
     if (!verdict || confidence === null || !currentDrill || !session || submitting) return;
@@ -129,6 +159,20 @@ export default function SessionPage() {
     await saveAttempt(attempt);
     recordAttempt(attempt);
     updateStreak();
+
+    const completion = {
+      practice_id: `${session.sessionId}:${session.currentIndex}`,
+      scenario_id: currentDrill.id,
+      drillId: currentDrill.id,
+      patternFamily: currentDrill.pattern_family,
+      mode: "session",
+      session_id: session.sessionId,
+      isCorrect,
+      confidence,
+      calVerdict: calVerd,
+    };
+    track("drill_completed", completion);
+    if (markPracticeCompleted(contextAttempts.length)) track("first_practice_completed", completion);
 
     const newSessionAttempts = [...sessionAttempts, attempt];
     setSessionAttempts(newSessionAttempts);
@@ -174,6 +218,8 @@ export default function SessionPage() {
         wellCalibrated,
       });
       track("session_completed", {
+        session_id: session.sessionId,
+        duration_sec: Math.round((Date.now() - session.startedAt) / 1000),
         total: newSessionAttempts.length,
         correct,
         accuracy: correct / newSessionAttempts.length,

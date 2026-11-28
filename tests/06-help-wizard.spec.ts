@@ -16,10 +16,10 @@ test("help page shows step 1: channel selection", async ({ page }) => {
   await expect(page.getByText("How did they contact you?")).toBeVisible();
 });
 
-test("step 1: all 3 channel options are visible", async ({ page }) => {
-  await expect(page.getByText("📱")).toBeVisible();
-  await expect(page.getByText("📧")).toBeVisible();
-  await expect(page.getByText("💬")).toBeVisible();
+test("step 1: all 4 channel options are visible", async ({ page }) => {
+  for (const label of ["Text / SMS", "Email", "Phone call", "Social media DM"]) {
+    await expect(page.getByRole("button", { name: new RegExp(label.replace("/", "\/")) })).toBeVisible();
+  }
 });
 
 test("step 1 → step 2: selecting SMS channel advances", async ({ page }) => {

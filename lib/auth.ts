@@ -11,7 +11,7 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { Capacitor } from "@capacitor/core";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import { unlockPremiumWithToken } from "@/lib/premium";
-import { identifyUser, resetUser } from "@/lib/analytics";
+import { handleAuthIdentity } from "@/lib/analytics";
 
 const webProvider = new GoogleAuthProvider();
 
@@ -43,11 +43,7 @@ export function onAuthChange(callback: (user: User | null) => void): Unsubscribe
   const auth = getFirebaseAuth();
   if (!auth) return null;
   return onAuthStateChanged(auth, (user) => {
-    if (user) {
-      identifyUser(user.uid, { email: user.email, displayName: user.displayName });
-    } else {
-      resetUser();
-    }
+    handleAuthIdentity(user?.uid ?? null);
     callback(user);
   });
 }

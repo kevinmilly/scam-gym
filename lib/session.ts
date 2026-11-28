@@ -1,4 +1,5 @@
 import type { Drill, Attempt } from "./types";
+import { isSingleMessageDrill } from "./drillMessage";
 import { computeStats } from "./stats";
 import { selectNextDrill } from "./drillEngine";
 
@@ -9,6 +10,7 @@ export type SessionState = {
   currentIndex: number;
   attempts: string[]; // attempt IDs
   startedAt: number;
+  sessionId?: string; // analytics ID for this 10-drill practice session
 };
 
 export type SessionSummary = {
@@ -26,7 +28,9 @@ export function buildSessionDrills(
   attempts: Attempt[],
   contextDrills: Drill[]
 ): Drill[] {
-  const pool = contextDrills.length > 0 ? contextDrills : allDrills;
+  // Session mode renders one MessageCard per drill, so thread/comparison drills can't be
+  // shown faithfully (a comparison half would be scored against its pair's answer key).
+  const pool = (contextDrills.length > 0 ? contextDrills : allDrills).filter(isSingleMessageDrill);
   const stats = computeStats(attempts, allDrills);
   const weakFamilies = stats.topVulnerabilities
     .filter((f) => f.totalAttempts >= 2)

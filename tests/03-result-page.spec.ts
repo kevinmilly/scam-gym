@@ -17,7 +17,7 @@ test.describe("Result page — after completing a drill", () => {
 
   test("shows safe/risky banner", async ({ page }) => {
     await expect(
-      page.getByText(/You were safe|You were at risk/)
+      page.getByText(/You were (safe|at risk|overcautious)/)
     ).toBeVisible();
   });
 
@@ -28,8 +28,8 @@ test.describe("Result page — after completing a drill", () => {
   });
 
   test("shows XP earned breakdown", async ({ page }) => {
-    await expect(page.getByText(/\+ \d+ base|\+\d+ base/i)).toBeVisible();
-    await expect(page.getByText(/XP/)).toBeVisible();
+    await expect(page.getByText(/^\+\d+ XP$/)).toBeVisible();
+    await expect(page.getByText(/\d+ \/ \d+ XP/)).toBeVisible();
   });
 
   test("shows consequence card", async ({ page }) => {
@@ -40,53 +40,52 @@ test.describe("Result page — after completing a drill", () => {
     await expect(label).toBeVisible();
   });
 
-  test("footer shows See Explanation and Skip buttons before reveal", async ({
+  test("footer shows Show Full Picture and Skip buttons before reveal", async ({
     page,
   }) => {
     await expect(
-      page.getByRole("button", { name: /See Explanation/i })
+      page.getByRole("button", { name: "Show Full Picture" })
     ).toBeVisible();
     await expect(
       page.getByRole("button", { name: /Skip/i })
     ).toBeVisible();
   });
 
-  test("See Explanation reveals calibration verdict", async ({ page }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
+  test("Show Full Picture reveals calibration verdict", async ({ page }) => {
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
     // One of the three verdicts must appear
     await expect(
-      page.getByText(/Overconfident|Underconfident|Well-calibrated/)
+      page.getByText(/^(Overconfident Miss|Self-Aware Miss|Cautious Win|Well-calibrated)$/).first()
     ).toBeVisible();
   });
 
-  test("after reveal: shows pattern family tag", async ({ page }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
-    // Pattern family is rendered as a pill span alongside the SCAM/LEGIT tag
+  test("after reveal: shows The Tells section", async ({ page }) => {
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await expect(page.getByText("The Tells")).toBeVisible();
+  });
+
+  test("after reveal: shows What To Do section", async ({ page }) => {
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await page.getByRole("button", { name: /See full breakdown/ }).click();
+    await expect(page.getByText("What To Do")).toBeVisible();
+  });
+
+  test("after reveal: shows Red Flags or Green Flags review", async ({ page }) => {
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await page.getByRole("button", { name: /See full breakdown/ }).click();
+    await expect(page.getByText(/^(Red Flags Review|Green Flags)$/).first()).toBeVisible();
+  });
+
+  test("after reveal: footer shows Next Round button", async ({ page }) => {
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
     await expect(
-      page.getByText(/SCAM|LEGIT/).first()
+      page.getByRole("button", { name: /Next Round/i })
     ).toBeVisible();
   });
 
-  test("after reveal: shows Safe Move section", async ({ page }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
-    await expect(page.getByText("Safe Move")).toBeVisible();
-  });
-
-  test("after reveal: shows The Rule section", async ({ page }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
-    await expect(page.getByText("The Rule")).toBeVisible();
-  });
-
-  test("after reveal: footer shows Next Drill button", async ({ page }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
-    await expect(
-      page.getByRole("button", { name: /Next Drill/i })
-    ).toBeVisible();
-  });
-
-  test("Next Drill navigates back to drill page", async ({ page }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
-    await page.getByRole("button", { name: /Next Drill/i }).click();
+  test("Next Round navigates back to drill page", async ({ page }) => {
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await page.getByRole("button", { name: /Next Round/i }).click();
     await expect(page).toHaveURL(/\/drill/);
   });
 
@@ -98,14 +97,15 @@ test.describe("Result page — after completing a drill", () => {
   test("report issue form: opens, selects reason, and submits", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await page.getByRole("button", { name: /See full breakdown/ }).click();
     await page.getByRole("button", { name: /Report an issue/i }).click();
     await expect(
       page.getByText("What's wrong with this drill?")
     ).toBeVisible();
-    await page.getByText("The answer is wrong").click();
+    await page.getByRole("button", { name: /The answer is wrong/ }).click();
     await page.getByRole("button", { name: "Submit" }).filter({ hasText: "Submit" }).last().click();
-    await expect(page.getByText("Thanks for the report")).toBeVisible();
+    await expect(page.getByText(/Thanks for the report/)).toBeVisible();
     // Form should be gone
     await expect(
       page.getByText("What's wrong with this drill?")
@@ -115,7 +115,8 @@ test.describe("Result page — after completing a drill", () => {
   test("report issue: Submit disabled until reason selected", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: /See Explanation/i }).click();
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await page.getByRole("button", { name: /See full breakdown/ }).click();
     await page.getByRole("button", { name: /Report an issue/i }).click();
     // The submit button inside the report form (last Submit button on page)
     const reportSubmit = page
@@ -150,8 +151,8 @@ test.describe("Result page — edge cases", () => {
     const drill1 = await page.evaluate(() =>
       JSON.parse(sessionStorage.getItem("lastDrill") || "{}")
     );
-    await page.getByRole("button", { name: /See Explanation/i }).click();
-    await page.getByRole("button", { name: /Next Drill/i }).click();
+    await page.getByRole("button", { name: "Show Full Picture" }).click();
+    await page.getByRole("button", { name: /Next Round/i }).click();
     await page.waitForURL(/\/drill/, { timeout: 5_000 });
 
     // Second drill

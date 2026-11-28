@@ -15,7 +15,7 @@ import type { Verdict, Drill } from "@/lib/types";
 import { tap } from "@/lib/haptics";
 import { playCorrect, playIncorrect } from "@/lib/audio";
 import { fireDrillArrival, arrivalAnimationClass, isAlertsEnabled } from "@/lib/alerts";
-import { track } from "@/lib/analytics";
+import { track, openPractice, closePractice, markPracticeCompleted } from "@/lib/analytics";
 import { computePostDrillReward } from "@/lib/progression";
 import { allDrills } from "@/lib/DrillContext";
 import { completeDailyChallenge } from "@/lib/dailyChallenge";
@@ -31,6 +31,7 @@ export default function DrillPage() {
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [confidence, setConfidence] = useState<number | null>(null);
 const [submitting, setSubmitting] = useState(false);
+  const [practiceId, setPracticeId] = useState<string | null>(null);
 
   // New format states
   const [spotFlagPick, setSpotFlagPick] = useState<string | null>(null);
@@ -65,7 +66,18 @@ setSpotFlagPick(null);
     setComparisonPick(null);
     setSubmitting(false);
     if (currentDrill) {
-      track("drill_started", { drillId: currentDrill.id, patternFamily: currentDrill.pattern_family });
+      // One practice per drill shown; returning to /drill with the same drill reuses its ID.
+      const { practiceId: pid, isNew } = openPractice(currentDrill.id);
+      setPracticeId(pid);
+      if (isNew) {
+        track("drill_started", {
+          practice_id: pid,
+          scenario_id: currentDrill.id,
+          drillId: currentDrill.id,
+          patternFamily: currentDrill.pattern_family,
+          mode: "single",
+        });
+      }
       fireDrillArrival(currentDrill.channel);
     }
   }, [currentDrill?.id]);
@@ -127,19 +139,27 @@ drill_type: drillType === "standard" ? undefined : drillType,
         : undefined,
     };
 
-    track("drill_completed", {
-      drillId: currentDrill!.id,
-      patternFamily: currentDrill!.pattern_family,
-      isCorrect,
-      confidence: confidence!,
-      calVerdict,
-    });
     if (isCorrect) playCorrect();
     else playIncorrect();
 
     try {
       await saveAttempt(attempt);
       recordAttempt(attempt);
+
+      // Fired only after the attempt is persisted, so a failed save + retry can't double-count.
+      const completion = {
+        practice_id: practiceId,
+        scenario_id: currentDrill!.id,
+        drillId: currentDrill!.id,
+        patternFamily: currentDrill!.pattern_family,
+        mode: "single",
+        isCorrect,
+        confidence: confidence!,
+        calVerdict,
+      };
+      track("drill_completed", completion);
+      if (markPracticeCompleted(contextAttempts.length)) track("first_practice_completed", completion);
+      closePractice();
 
       const allAttempts = [...contextAttempts, attempt];
       let reward = computePostDrillReward(allAttempts, allDrills);
@@ -172,7 +192,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
       advance();
       router.push("/result");
     } catch (err) {
-      track("error_save_attempt", { message: err instanceof Error ? err.message : String(err) });
+      track("error_save_attempt", { practice_id: practiceId, error_name: err instanceof Error ? err.name : "unknown" });
       setSubmitting(false);
     }
   }

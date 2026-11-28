@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { drillMessage } from "@/lib/drillMessage";
 import { useRouter } from "next/navigation";
 import { getAllAttempts } from "@/lib/db";
 import { computeStats, familyLabel } from "@/lib/stats";
@@ -462,7 +463,7 @@ export default function StatsPage() {
                                 return (
                                   <div key={a.id} className="text-xs" style={{ color: "var(--text)" }}>
                                     <XIcon size={12} strokeWidth={2} className="inline mr-0.5" style={{ color: "var(--danger)" }} />{" "}
-                                    {drill.message.body.slice(0, 60)}… ({a.confidence}% conf)
+                                    {drillMessage(drill).body.slice(0, 60)}… ({a.confidence}% conf)
                                   </div>
                                 );
                               })}
@@ -670,7 +671,7 @@ export default function StatsPage() {
                       </span>
                     </div>
                     <p className="text-sm truncate" style={{ color: "var(--text)" }}>
-                      {drill.message.body.slice(0, 80)}…
+                      {drillMessage(drill).body.slice(0, 80)}…
                     </p>
                     <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
                       {drill.pattern_family.replace(/_/g, " ")}
@@ -769,7 +770,7 @@ export default function StatsPage() {
                           </span>
                         </div>
                         <p className="text-sm truncate" style={{ color: "var(--text)" }}>
-                          {drill.message.body.slice(0, 80)}…
+                          {drillMessage(drill).body.slice(0, 80)}…
                         </p>
                         <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
                           {drill.pattern_family.replace(/_/g, " ")}

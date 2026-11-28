@@ -1,8 +1,9 @@
 /**
  * Journey: User adjusts app settings
- * Covers: slow mode, sound toggle, theme, context change, reset (with confirmation), export
+ * Covers: slow mode, theme, analytics opt-out, reset (with confirmation), back navigation
+ * (The Training Mode / context picker was removed from the app.)
  */
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { clearAllStorage, setOnboarded } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
@@ -10,164 +11,98 @@ test.beforeEach(async ({ page }) => {
   await clearAllStorage(page);
   await setOnboarded(page);
   await page.goto("/settings");
+  await page.waitForLoadState("networkidle"); // mount effect sets toggle state from storage
 });
+
+/** The switch in the settings row whose title is `title`. */
+function rowSwitch(page: Page, title: string) {
+  return page
+    .locator("div")
+    .filter({ has: page.getByText(title, { exact: true }) })
+    .filter({ has: page.getByRole("switch") })
+    .last()
+    .getByRole("switch");
+}
 
 test("settings page renders all sections", async ({ page }) => {
-  await expect(page.getByText("Training Mode")).toBeVisible();
-  await expect(page.getByText("Larger text & spacing")).toBeVisible();
-  await expect(page.getByText("Sound effects")).toBeVisible();
-  await expect(page.getByText("Theme")).toBeVisible();
-  await expect(page.getByText("Export Data")).toBeVisible();
-  await expect(page.getByText("Reset All Data")).toBeVisible();
-  await expect(page.getByText("About Scam Gym")).toBeVisible();
+  for (const text of ["Accessibility", "Larger text & spacing", "Sound effects", "Theme", "Export Data", "Reset All Data", "About Scam Gym"]) {
+    await expect(page.getByText(text, { exact: true })).toBeVisible();
+  }
 });
 
-test("slow mode toggle: OFF by default, turns ON, persists", async ({
-  page,
-}) => {
-  // Scope to the specific card using its unique heading
-  const slowSection = page
-    .locator("div")
-    .filter({ has: page.getByText("Larger text & spacing", { exact: true }) })
-    .last();
-  const toggleBtn = slowSection.getByRole("button");
-  await expect(toggleBtn).toHaveText("OFF");
+test("slow mode toggle: OFF by default, turns ON, persists", async ({ page }) => {
+  const toggle = rowSwitch(page, "Larger text & spacing");
+  await expect(toggle).toHaveText("OFF");
 
-  await toggleBtn.click();
-  await expect(toggleBtn).toHaveText("ON");
+  await toggle.click();
+  await expect(toggle).toHaveText("ON");
+  expect(await page.evaluate(() => localStorage.getItem("scamgym_slowmode"))).toBe("1");
 
-  const val = await page.evaluate(() =>
-    localStorage.getItem("scamgym_slowmode")
-  );
-  expect(val).toBe("1");
-
-  // Toggle back
-  await toggleBtn.click();
-  await expect(toggleBtn).toHaveText("OFF");
-  const val2 = await page.evaluate(() =>
-    localStorage.getItem("scamgym_slowmode")
-  );
-  expect(val2).toBe("0");
+  await toggle.click();
+  await expect(toggle).toHaveText("OFF");
+  expect(await page.evaluate(() => localStorage.getItem("scamgym_slowmode"))).toBe("0");
 });
 
-test("theme toggle: starts dark, switches to light", async ({ page }) => {
-  const themeSection = page
-    .locator("div")
-    .filter({ hasText: /^Theme/ })
-    .first();
-  const toggleBtn = themeSection.getByRole("button");
-  // Default is dark, button shows "☀️ Light" (to switch to light)
-  await expect(toggleBtn).toHaveText(/Light/);
+test("theme toggle: starts light, switches to dark", async ({ page }) => {
+  const toggle = rowSwitch(page, "Theme");
+  // Default is light; the button offers "Dark"
+  await expect(page.getByText("Light mode")).toBeVisible();
+  await expect(toggle).toHaveText(/Dark/);
 
-  await toggleBtn.click();
-  // Now in light mode, button shows "🌙 Dark"
-  await expect(toggleBtn).toHaveText(/Dark/);
-
-  const theme = await page.evaluate(() =>
-    localStorage.getItem("scamgym_theme")
-  );
-  expect(theme).toBe("light");
-});
-
-test("training mode: can switch between contexts", async ({ page }) => {
-  // Current context is 'personal' (set in beforeEach via setOnboarded)
-  const smallBizBtn = page
-    .locator("button")
-    .filter({ hasText: "Small Business" });
-  await smallBizBtn.click();
-
-  // Should visually show as selected (checkmark appears)
-  await expect(smallBizBtn.getByText("✓")).toBeVisible();
+  await toggle.click();
+  await expect(page.getByText("Dark mode")).toBeVisible();
+  await expect(toggle).toHaveText(/Light/);
+  expect(await page.evaluate(() => localStorage.getItem("scamgym_theme"))).toBe("dark");
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("dark");
 });
 
 test("analytics toggle: turns OFF, persists", async ({ page }) => {
-  const analyticsSection = page
-    .locator("div")
-    .filter({ has: page.getByText("Usage analytics", { exact: true }) })
-    .last();
-  const toggleBtn = analyticsSection.getByRole("button");
-  // Default is ON
-  await expect(toggleBtn).toHaveText("ON");
+  const toggle = rowSwitch(page, "Help improve Scam Gym with anonymous usage data");
+  await expect(toggle).toHaveText("ON");
 
-  await toggleBtn.click();
-  await expect(toggleBtn).toHaveText("OFF");
+  await toggle.click();
+  await expect(toggle).toHaveText("OFF");
+  expect(await page.evaluate(() => localStorage.getItem("scamgym_analytics"))).toBe("0");
 
-  const val = await page.evaluate(() =>
-    localStorage.getItem("scamgym_analytics_enabled")
-  );
-  expect(val).toBe("false");
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await expect(rowSwitch(page, "Help improve Scam Gym with anonymous usage data")).toHaveText("OFF");
 });
 
 test("reset data: shows confirm step on first click", async ({ page }) => {
-  await page.getByRole("button", { name: /Reset data/i }).click();
-  await expect(
-    page.getByRole("button", { name: /Yes, reset everything/i })
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: /Cancel/i })
-  ).toBeVisible();
+  await page.getByRole("button", { name: "Reset all data" }).click();
+  await expect(page.getByRole("button", { name: "Yes, delete everything" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cancel" })).toBeVisible();
 });
 
 test("reset data: cancel hides the confirm step", async ({ page }) => {
-  await page.getByRole("button", { name: /Reset data/i }).click();
-  await page.getByRole("button", { name: /Cancel/i }).click();
-  await expect(
-    page.getByRole("button", { name: /Yes, reset everything/i })
-  ).not.toBeVisible();
-  await expect(
-    page.getByRole("button", { name: /Reset data/i })
-  ).toBeVisible();
+  await page.getByRole("button", { name: "Reset all data" }).click();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("button", { name: "Yes, delete everything" })).not.toBeVisible();
+  await expect(page.getByRole("button", { name: "Reset all data" })).toBeVisible();
 });
 
-test("reset data: confirming clears onboarded and context", async ({
-  page,
-}) => {
-  await page.getByRole("button", { name: /Reset data/i }).click();
-  await page.getByRole("button", { name: /Yes, reset everything/i }).click();
+test("reset data: confirming clears onboarded flag and streak", async ({ page }) => {
+  // The streak used to survive a reset; it's now in the cleared key list.
+  await page.evaluate(() => {
+    localStorage.setItem("scamgym_streak", JSON.stringify({ current: 5, lastDate: "2026-03-07" }));
+  });
+  await page.getByRole("button", { name: "Reset all data" }).click();
+  await page.getByRole("button", { name: "Yes, delete everything" }).click();
 
   await expect(page.getByText("All data reset.")).toBeVisible();
-
-  const onboarded = await page.evaluate(() =>
-    localStorage.getItem("scamgym_onboarded")
-  );
-  const context = await page.evaluate(() =>
-    localStorage.getItem("scamgym_context")
-  );
+  const [onboarded, streak] = await page.evaluate(() => [
+    localStorage.getItem("scamgym_onboarded"),
+    localStorage.getItem("scamgym_streak"),
+  ]);
   expect(onboarded).toBeNull();
-  expect(context).toBeNull();
-});
-
-test("reset data: REGRESSION — streak localStorage key remains after reset (known issue)", async ({
-  page,
-}) => {
-  // Pre-set a streak so we can verify it's NOT cleared (documenting the bug)
-  await page.evaluate(() => {
-    localStorage.setItem(
-      "scamgym_streak",
-      JSON.stringify({ current: 5, lastDate: "2026-03-07" })
-    );
-  });
-
-  await page.getByRole("button", { name: /Reset data/i }).click();
-  await page.getByRole("button", { name: /Yes, reset everything/i }).click();
-
-  const streak = await page.evaluate(() =>
-    localStorage.getItem("scamgym_streak")
-  );
-  // BUG: This should be null after reset, but currently it's not cleared
-  // This test documents the existing behavior — fix in settings/page.tsx handleReset
-  expect(streak).not.toBeNull(); // ← expected to FAIL once bug is fixed
+  expect(streak).toBeNull();
 });
 
 test("back button navigates away from settings", async ({ page }) => {
-  // Settings uses router.back() — from direct navigation, this goes to previous page
-  // We navigate from home to settings to ensure back works
-  await page.goto("/");
-  await setOnboarded(page);
   await page.goto("/?from=drill");
-  await page.getByRole("link", { name: "Settings" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Settings" }).click();
   await page.waitForURL(/\/settings/);
   await page.getByRole("button", { name: /← Back/ }).click();
-  // Should navigate back (not to a 404 or crash)
   await expect(page).not.toHaveURL(/\/settings/);
 });

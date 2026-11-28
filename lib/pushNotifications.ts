@@ -1,6 +1,7 @@
 "use client";
 
 import { Capacitor } from "@capacitor/core";
+import { track, markOpenedFromNotification } from "@/lib/analytics";
 
 const TOKEN_KEY = "scamgym_push_token";
 const PERMISSION_ASKED_KEY = "scamgym_push_permission_asked";
@@ -21,6 +22,8 @@ export async function initPushNotifications() {
     if (localStorage.getItem(PERMISSION_ASKED_KEY)) return;
     localStorage.setItem(PERMISSION_ASKED_KEY, "1");
     permStatus = await PushNotifications.requestPermissions();
+    // Needed to interpret returns: granted devices receive the daily 18:00 UTC reminder.
+    track("push_permission_result", { result: permStatus.receive });
   }
 
   if (permStatus.receive !== "granted") return;
@@ -40,7 +43,10 @@ export async function initPushNotifications() {
 
   // Handle notification tap while app is in background / closed
   PushNotifications.addListener("pushNotificationActionPerformed", () => {
-    // Route to drill on any notification tap
+    // Route to drill on any notification tap. The full reload starts a new JS context,
+    // so the flag lets that launch's app_opened carry trigger: "notification".
+    markOpenedFromNotification();
+    track("notification_opened", { kind: "daily_reminder" });
     if (typeof window !== "undefined") window.location.href = "/drill";
   });
 }

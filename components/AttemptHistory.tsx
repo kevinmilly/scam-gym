@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { drillMessage } from "@/lib/drillMessage";
 import type { Attempt, Drill } from "@/lib/types";
 import { familyLabel } from "@/lib/stats";
 
@@ -144,7 +145,7 @@ export default function AttemptHistory({ attempts, drills }: AttemptHistoryProps
                 </span>
               </div>
               <p className="text-sm truncate" style={{ color: "var(--text)" }}>
-                {drill.message.body.slice(0, 80)}…
+                {drillMessage(drill).body.slice(0, 80)}…
               </p>
               <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
                 {new Date(a.timestamp).toLocaleDateString()}

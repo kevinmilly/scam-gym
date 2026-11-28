@@ -15,12 +15,12 @@ test.describe("Session page — premium user", () => {
   });
 
   test("session loads and shows drill 1/10", async ({ page }) => {
-    await expect(page.getByText(/1\/10/)).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByText("1/10", { exact: true })).toBeVisible({ timeout: 5_000 });
   });
 
   test("session shows progress bar", async ({ page }) => {
     // Progress bar sits below the header — verify the session header is present
-    await expect(page.getByText(/1\/10/)).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByText("1/10", { exact: true })).toBeVisible({ timeout: 5_000 });
     // And the submit button includes the counter, confirming the drill UI loaded
     await expect(page.getByRole("button", { name: /Submit \(1\/10\)/ })).toBeVisible();
   });
@@ -45,30 +45,28 @@ test.describe("Session page — premium user", () => {
 
   test("completing a drill advances to drill 2/10", async ({ page }) => {
     // Pick verdict + confidence
-    await page.getByRole("button", { name: /🚨 Scam/ }).click();
-    await page.getByRole("button", { name: "70%" }).click();
+    await page.getByRole("button", { name: "Scam", exact: true }).click();
+    await page.getByRole("button", { name: /^70%/ }).click();
     await page.getByRole("button", { name: /Submit \(1\/10\)/ }).click();
 
     // Now on drill 2
-    await expect(page.getByText(/2\/10/)).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByText("2/10", { exact: true })).toBeVisible({ timeout: 5_000 });
   });
 
   test("exit button with cancel keeps user in session", async ({ page }) => {
-    // The Exit button uses confirm() — in Playwright, we handle the dialog
-    page.once("dialog", async (dialog) => {
-      await dialog.dismiss(); // Cancel
-    });
+    // Exit shows an inline "Leave session?" banner with Leave / Stay
     await page.getByRole("button", { name: /← Exit/ }).click();
+    await expect(page.getByText("Leave session? Progress will be lost.")).toBeVisible();
+    await page.getByRole("button", { name: "Stay" }).click();
+    await expect(page.getByText("Leave session? Progress will be lost.")).not.toBeVisible();
     // Should still be on session page
     await expect(page).toHaveURL(/\/session/);
-    await expect(page.getByText(/1\/10/)).toBeVisible();
+    await expect(page.getByText("1/10", { exact: true })).toBeVisible();
   });
 
   test("exit button with confirm navigates to home", async ({ page }) => {
-    page.once("dialog", async (dialog) => {
-      await dialog.accept(); // Confirm exit
-    });
     await page.getByRole("button", { name: /← Exit/ }).click();
+    await page.getByRole("button", { name: "Leave" }).click();
     await expect(page).toHaveURL(/\?from=drill/);
   });
 
@@ -76,17 +74,17 @@ test.describe("Session page — premium user", () => {
     page,
   }) => {
     // Do 1 drill
-    await page.getByRole("button", { name: /🚨 Scam/ }).click();
-    await page.getByRole("button", { name: "70%" }).click();
+    await page.getByRole("button", { name: "Scam", exact: true }).click();
+    await page.getByRole("button", { name: /^70%/ }).click();
     await page.getByRole("button", { name: /Submit \(1\/10\)/ }).click();
-    await expect(page.getByText(/2\/10/)).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByText("2/10", { exact: true })).toBeVisible({ timeout: 5_000 });
 
     // Navigate away and back
     await page.goto("/?from=drill");
     await page.goto("/session");
 
     // Should restore at drill 2 (not restart)
-    await expect(page.getByText(/2\/10/)).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByText("2/10", { exact: true })).toBeVisible({ timeout: 5_000 });
   });
 });
 
@@ -106,8 +104,8 @@ test.describe("Session summary screen", () => {
   });
 
   test("summary shows accuracy and XP earned", async ({ page }) => {
-    await expect(page.getByText("Accuracy")).toBeVisible();
-    await expect(page.getByText("XP Earned")).toBeVisible();
+    await expect(page.getByText("Accuracy", { exact: true })).toBeVisible();
+    await expect(page.getByText("XP Earned", { exact: true })).toBeVisible();
   });
 
   test("summary shows Keep Training and Back to Home buttons", async ({ page }) => {

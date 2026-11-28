@@ -26,11 +26,33 @@ export async function setOnboarded(page: Page, context: string = "personal") {
   }, context);
 }
 
-/** Unlock premium in localStorage */
+/**
+ * Unlock premium in localStorage. The client only checks the token's shape
+ * (base64 "premium:cs_…" + "." + signature); the server verifies real purchases.
+ */
 export async function setPremium(page: Page) {
   await page.evaluate(() => {
-    localStorage.setItem("scamgym_premium", "1");
+    localStorage.setItem("scamgym_premium_token", `${btoa("premium:cs_test")}.sig`);
   });
+}
+
+/**
+ * Answer the drill on screen and land on /result.
+ * Standard drills: pick the verdict. Comparison drills ("which one is the scam?"):
+ * pick Message A when verdict is "scam", B otherwise.
+ */
+export async function answerDrill(
+  page: Page,
+  verdict: "scam" | "legit" = "scam",
+  confidence = "70%"
+) {
+  const verdictBtn = page.getByRole("button", { name: verdict === "scam" ? "Scam" : "Legit", exact: true });
+  const comparisonBtn = page.getByRole("button", { name: verdict === "scam" ? /^A Message A/ : /^B Message B/ });
+  await verdictBtn.or(comparisonBtn).first().waitFor({ timeout: 8_000 });
+  if (await verdictBtn.isVisible()) await verdictBtn.click();
+  else await comparisonBtn.click();
+  // A selected confidence button's name gains a caption ("50% Just guessing"), so match the prefix.
+  await page.getByRole("button", { name: new RegExp(`^${confidence}`) }).click();
 }
 
 /** Complete one drill and land on result page */
@@ -39,16 +61,9 @@ export async function completeDrill(
   verdict: "scam" | "legit" = "scam",
   confidence = "70%"
 ) {
-  const verdictLabel = verdict === "scam" ? /🚨 Scam/ : /✅ Legit/;
-  await page.getByRole("button", { name: verdictLabel }).click();
-  await page.getByRole("button", { name: confidence }).click();
-  await page.getByRole("button", { name: "Submit" }).click();
+  await answerDrill(page, verdict, confidence);
+  await page.getByRole("button", { name: "Submit", exact: true }).click();
   await page.waitForURL(/\/result/, { timeout: 10_000 });
-}
-
-/** Click a context button by name in the context picker */
-export async function selectContext(page: Page, name = "Personal") {
-  await page.locator("button").filter({ hasText: name, hasNotText: "Safety" }).first().click();
 }
 
 /** Click Skip through all optional help wizard steps until they stop appearing */
@@ -61,15 +76,21 @@ export async function skipOptionalSteps(page: Page) {
 
 /** Complete all 10 drills in a session (always picks Scam + 50%) */
 export async function completeSession(page: Page) {
-  for (let i = 0; i < 10; i++) {
-    await page.waitForSelector('button:has-text("🚨 Scam")', { timeout: 8_000 });
-    await page.getByRole("button", { name: /🚨 Scam/ }).click();
-    await page.getByRole("button", { name: "50%" }).click();
-    await page.getByRole("button", { name: /Submit \(\d+\/10\)/ }).click();
-    // Wait for next drill counter or summary screen
-    await Promise.race([
-      page.waitForSelector('button:has-text("🚨 Scam")', { timeout: 8_000 }).catch(() => null),
-      page.waitForSelector("text=Session Complete", { timeout: 8_000 }).catch(() => null),
-    ]);
+  for (let i = 1; i <= 10; i++) {
+    const submit = page.getByRole("button", { name: `Submit (${i}/10)` });
+    await submit.waitFor({ timeout: 8_000 });
+    await page.getByRole("button", { name: "Scam", exact: true }).click();
+    await page.getByRole("button", { name: "50%", exact: true }).click();
+    await submit.click();
   }
+  await page.getByText("Session Complete").waitFor({ timeout: 8_000 });
+}
+
+/**
+ * Click a bottom-nav link. Under `next dev`, the Next.js dev-tools badge overlaps the
+ * bottom-left nav item on phone viewports and swallows real pointer clicks, so this
+ * dispatches the click on the link element itself. (The badge doesn't exist in builds.)
+ */
+export async function clickNav(page: Page, name: "Home" | "Practice" | "Stats" | "Settings") {
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name }).dispatchEvent("click");
 }

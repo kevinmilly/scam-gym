@@ -1,10 +1,11 @@
 import type { Drill } from "@/lib/types";
+import { drillMessage } from "@/lib/drillMessage";
 
 type Props = { drill: Drill };
 
 export default function ThreadCard({ drill }: Props) {
   const thread = drill.thread ?? [];
-  const { message } = drill;
+  const message = drillMessage(drill);
 
   return (
     <div
