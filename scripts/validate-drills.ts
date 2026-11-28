@@ -7,17 +7,28 @@
 import * as fs from "fs";
 import * as path from "path";
 
+// Kept in line with the Drill type in lib/types.ts (context is optional there).
 const REQUIRED_FIELDS = [
   "id", "channel", "pattern_family", "difficulty",
-  "ground_truth", "context", "ai_amplified",
+  "ground_truth", "ai_amplified",
   "message", "red_flags", "correct_red_flag_ids", "explanation", "tags",
 ];
-const REQUIRED_MESSAGE_FIELDS = ["from_name", "from_handle", "body"];
+// from_name is `string | null` in the type (SMS short codes have no display name).
+const REQUIRED_MESSAGE_FIELDS = ["from_handle", "body"];
 const REQUIRED_EXPLANATION_FIELDS = ["short", "tells", "safe_move", "consequence", "behavioral_reinforcement"];
-const VALID_CHANNELS = ["sms", "email", "dm"];
+const VALID_CHANNELS = ["sms", "email", "dm", "phone"];
 const VALID_VERDICTS = ["scam", "legit"];
 const VALID_DIFFICULTIES = [1, 2, 3, 4, 5];
 const VALID_CONTEXTS = ["personal", "small_business", "job_seeker", "family_safety"];
+const VALID_DRILL_TYPES = ["standard", "spot_flag", "preview", "thread", "comparison"];
+// Legacy shapes the app cannot render; scripts/migrate-drill-formats.ts converts them.
+const LEGACY_FIELDS = ["messages", "scam_label"];
+
+/** Must match the A/B slot logic in app/drill/page.tsx (comparisonPair). */
+function scamSlotForId(id: string): "A" | "B" {
+  const sum = id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+  return sum % 2 === 0 ? "A" : "B";
+}
 const MAX_BODY_LENGTH = 1000;
 const MIN_BODY_LENGTH = 20;
 const MIN_BR_LENGTH = 10;
@@ -77,8 +88,8 @@ function validateDrill(drill: AnyDrill, index: number) {
     error(id, `Invalid difficulty: ${drill.difficulty}. Must be 1–5.`);
   }
 
-  // Context
-  if (!VALID_CONTEXTS.includes(drill.context as string)) {
+  // Context (optional)
+  if (drill.context !== undefined && !VALID_CONTEXTS.includes(drill.context as string)) {
     error(id, `Invalid context: "${drill.context}". Must be: ${VALID_CONTEXTS.join(", ")}`);
   }
 
@@ -93,10 +104,31 @@ function validateDrill(drill: AnyDrill, index: number) {
     for (const field of REQUIRED_MESSAGE_FIELDS) {
       if (!msg[field]) error(id, `Missing message.${field}`);
     }
+    if (msg.from_name !== null && typeof msg.from_name !== "string") {
+      error(id, `message.from_name must be a string or null`);
+    }
     const body = msg.body as string;
     if (body) {
       if (body.length < MIN_BODY_LENGTH) warn(id, `message.body is very short (${body.length} chars)`);
       if (body.length > MAX_BODY_LENGTH) error(id, `message.body too long (${body.length} chars, max ${MAX_BODY_LENGTH})`);
+    }
+  }
+
+  // Drill type + format-specific structure
+  const drillType = (drill.drill_type as string | undefined) ?? "standard";
+  if (!VALID_DRILL_TYPES.includes(drillType)) error(id, `Invalid drill_type: "${drillType}"`);
+  for (const f of LEGACY_FIELDS) {
+    if (drill[f] !== undefined) error(id, `Legacy field "${f}" — run scripts/migrate-drill-formats.ts`);
+  }
+  if (drillType === "thread") {
+    const thread = drill.thread as { sender?: string; body?: string }[] | undefined;
+    if (!Array.isArray(thread) || thread.length === 0) {
+      error(id, `Thread drill has no thread[] items`);
+    } else {
+      thread.forEach((t, i) => {
+        if (t.sender !== "them" && t.sender !== "you") error(id, `thread[${i}].sender must be "them" or "you"`);
+        if (!t.body) error(id, `thread[${i}] missing body`);
+      });
     }
   }
 
@@ -159,6 +191,36 @@ function validateDrill(drill: AnyDrill, index: number) {
   }
 }
 
+/** Comparison drills must form mutual scam/legit pairs or the pool drops them. */
+function validatePairs(drills: AnyDrill[]) {
+  const byId = new Map(drills.map((d) => [d.id as string, d]));
+  for (const d of drills) {
+    if (d.drill_type !== "comparison") continue;
+    const id = d.id as string;
+    const role = d.comparison_role as string | undefined;
+    const pairId = d.paired_drill_id as string | undefined;
+    if (role !== "scam" && role !== "legit") { error(id, `comparison_role must be "scam" or "legit"`); continue; }
+    if (role !== d.ground_truth) error(id, `comparison_role "${role}" does not match ground_truth "${d.ground_truth}"`);
+    const pair = pairId ? byId.get(pairId) : undefined;
+    if (!pair) { error(id, `paired_drill_id "${pairId}" does not resolve to a drill`); continue; }
+    if (pair.paired_drill_id !== id) error(id, `Pair ${pairId} does not point back`);
+    if (pair.comparison_role === role) error(id, `Pair ${pairId} has the same comparison_role`);
+    // Texts that name messages "A:"/"B:" only read correctly if the scam lands in that slot.
+    if (role === "scam") {
+      const correct = new Set(d.correct_red_flag_ids as string[]);
+      const letters = new Set(
+        (d.red_flags as { id: string; label: string }[])
+          .filter((f) => correct.has(f.id))
+          .map((f) => f.label.trim().match(/^([AB]):/)?.[1])
+          .filter(Boolean),
+      );
+      if (letters.size === 1 && !letters.has(scamSlotForId(id))) {
+        error(id, `Red flags call the scam "${[...letters][0]}" but the app shows it in slot ${scamSlotForId(id)}`);
+      }
+    }
+  }
+}
+
 function main() {
   const drillsPath = path.join(process.cwd(), "data", "drills.json");
 
@@ -192,6 +254,7 @@ function main() {
 
   // Validate each drill
   drills.forEach((drill, i) => validateDrill(drill, i));
+  validatePairs(drills);
 
   // Content balance report
   const scamCount = drills.filter((d) => d.ground_truth === "scam").length;
