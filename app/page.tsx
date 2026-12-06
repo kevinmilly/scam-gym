@@ -18,7 +18,7 @@ import { getDailyChallengeDrill, getDailyChallengeState, secondsUntilMidnight, f
 import { initPushNotifications } from "@/lib/pushNotifications";
 import PremiumGate from "@/components/PremiumGate";
 import SignInPromo from "@/components/SignInPromo";
-import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap } from "lucide-react";
+import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, Settings as SettingsIcon } from "lucide-react";
 
 const ONBOARDED_KEY = "scamgym_onboarded";
 
@@ -589,7 +589,7 @@ function HomePageInner() {
               Start Practice →
             </button>
 
-            <div className="flex justify-center gap-6 pt-1">
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
               {isPremium() && (
                 <button
                   onClick={() => {
@@ -609,8 +609,7 @@ function HomePageInner() {
                       handleStart();
                     }
                   }}
-                  className="text-sm"
-                  style={{ color: "var(--text-muted)" }}
+                  className="chip-btn"
                 >
                   Weak Spots
                 </button>
@@ -618,16 +617,17 @@ function HomePageInner() {
               {isPremium() && (
                 <button
                   onClick={() => { tap(); router.push("/session"); }}
-                  className="text-sm"
-                  style={{ color: "var(--text-muted)" }}
+                  className="chip-btn"
                 >
                   10-Drill Session
                 </button>
               )}
-              <Link href="/stats" className="text-sm" style={{ color: "var(--text-muted)" }}>
+              <Link href="/stats" className="chip-btn">
+                <BarChart3 size={16} strokeWidth={2} aria-hidden="true" />
                 My Stats
               </Link>
-              <Link href="/settings" className="text-sm" style={{ color: "var(--text-muted)" }}>
+              <Link href="/settings" className="chip-btn">
+                <SettingsIcon size={16} strokeWidth={2} aria-hidden="true" />
                 Settings
               </Link>
             </div>

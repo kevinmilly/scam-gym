@@ -211,6 +211,47 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
+/* Secondary actions that must read as tappable (QA: plain grey text looked inert to 50+ users) */
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 150ms ease, background 150ms ease;
+}
+.chip-btn:active {
+  transform: scale(0.97);
+  background: var(--surface-2);
+}
+
+/* Header back/quit controls: bold, high-contrast, button-shaped, 48px target */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition: transform 150ms ease, background 150ms ease;
+}
+.back-btn:active {
+  transform: scale(0.97);
+  background: var(--surface-2);
+}
+
 /* ── Micro-interactions ── */
 .btn-press {
   transition: transform 150ms ease, opacity 150ms ease;

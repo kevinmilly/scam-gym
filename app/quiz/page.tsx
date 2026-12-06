@@ -84,8 +84,7 @@ export default function QuizPage() {
       <div className="flex flex-col min-h-dvh px-5 py-8">
         <button
           onClick={() => router.back()}
-          className="text-sm mb-8 min-h-[44px] flex items-center self-start px-2"
-          style={{ color: "var(--text-muted)" }}
+          className="back-btn mb-8 self-start"
         >
           ← Back
         </button>
@@ -236,8 +235,7 @@ export default function QuizPage() {
       >
         <button
           onClick={() => { tap(); router.back(); }}
-          className="min-h-[44px] px-3 flex items-center text-sm"
-          style={{ color: "var(--text-muted)" }}
+          className="back-btn"
         >
           ← Quit
         </button>

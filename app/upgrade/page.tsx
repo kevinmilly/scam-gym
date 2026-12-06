@@ -124,8 +124,7 @@ export default function UpgradePage() {
       >
         <button
           onClick={() => router.back()}
-          className="min-h-[44px] px-3 flex items-center text-sm"
-          style={{ color: "var(--text-muted)" }}
+          className="back-btn"
         >
           ← Back
         </button>

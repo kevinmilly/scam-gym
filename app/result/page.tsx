@@ -423,8 +423,7 @@ export default function ResultPage() {
       >
         <button
           onClick={() => router.push("/?from=drill")}
-          className="min-h-[44px] px-3 flex items-center text-sm"
-          style={{ color: "var(--text-muted)" }}
+          className="back-btn"
         >
           ← Home
         </button>

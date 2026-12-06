@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { v4 as uuidv4 } from "uuid";
 import { useDrillContext } from "@/lib/DrillContext";
@@ -19,7 +19,7 @@ import { track, openPractice, closePractice, markPracticeCompleted } from "@/lib
 import { computePostDrillReward } from "@/lib/progression";
 import { allDrills } from "@/lib/DrillContext";
 import { completeDailyChallenge } from "@/lib/dailyChallenge";
-import { Loader2, ShieldAlert, ShieldCheck, Lock, Inbox, X as XIcon } from "lucide-react";
+import { Loader2, ShieldAlert, ShieldCheck, Lock, Inbox, X as XIcon, ChevronDown } from "lucide-react";
 
 const CONFIDENCE_OPTIONS = [50, 60, 70, 85, 95];
 
@@ -30,6 +30,9 @@ export default function DrillPage() {
 
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [confidence, setConfidence] = useState<number | null>(null);
+  // Below-the-fold cue: the answer controls start under the message, which can fill the screen.
+  const answersRef = useRef<HTMLDivElement>(null);
+  const [answersSeen, setAnswersSeen] = useState(true);
 const [submitting, setSubmitting] = useState(false);
   const [practiceId, setPracticeId] = useState<string | null>(null);
 
@@ -80,6 +83,26 @@ setSpotFlagPick(null);
       }
       fireDrillArrival(currentDrill.channel);
     }
+  }, [currentDrill?.id]);
+
+  // Show the "Scroll to answer" cue until the answer controls have come into view once.
+  // The bottom margin covers the fixed Submit bar + nav (~150px) plus the first row of answer buttons,
+  // so a heading peeking above the bar doesn't count as seen.
+  useEffect(() => {
+    const el = answersRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") { setAnswersSeen(true); return; }
+    setAnswersSeen(false);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          setAnswersSeen(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -260px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, [currentDrill?.id]);
 
   if (!currentDrill) {
@@ -274,6 +297,9 @@ drill_type: drillType === "standard" ? undefined : drillType,
           )}
         </div>
 
+        {/* Marks where the answer controls begin; drives the "answer below" cue. */}
+        <div ref={answersRef} aria-hidden="true" className="h-0 -mt-5" />
+
         {/* Spot the flag — shown only after user commits to "scam", so we don't bias them */}
         {drillType === "spot_flag" && verdict === "scam" && currentDrill.spot_flag_options && (
           <SpotFlagPicker
@@ -408,6 +434,18 @@ drill_type: drillType === "standard" ? undefined : drillType,
 
       {/* Sticky submit */}
       <div className="fixed bottom-[57px] left-0 right-0" style={{ background: "var(--background)" }}>
+        {!answersSeen && (
+          <div className="absolute bottom-full left-0 right-0 flex justify-center pb-3 pt-10 pointer-events-none"
+            style={{ background: "linear-gradient(to bottom, transparent, var(--background))" }}>
+            <button
+              onClick={() => { tap(); answersRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+              className="chip-btn pointer-events-auto shadow-md"
+            >
+              Scroll to answer
+              <ChevronDown size={18} strokeWidth={2.25} aria-hidden="true" className="animate-bounce" />
+            </button>
+          </div>
+        )}
         <div
           className="max-w-lg mx-auto px-4 py-3 border-t"
           style={{ borderColor: "var(--border)" }}
