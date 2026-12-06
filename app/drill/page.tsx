@@ -403,6 +403,9 @@ drill_type: drillType === "standard" ? undefined : drillType,
 
       </div>
 
+      {/* Room to scroll the last of the drill clear of the fixed Submit bar (it sits above the 57px nav). */}
+      <div aria-hidden="true" className="h-24 shrink-0" />
+
       {/* Sticky submit */}
       <div className="fixed bottom-[57px] left-0 right-0" style={{ background: "var(--background)" }}>
         <div

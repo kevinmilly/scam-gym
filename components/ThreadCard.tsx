@@ -19,7 +19,7 @@ export default function ThreadCard({ drill }: Props) {
       >
         <div
           className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
-          style={{ background: "var(--accent)", color: "#fff" }}
+          style={{ background: "var(--accent)", color: "var(--on-accent)" }}
         >
           {(message.from_name || "?")[0].toUpperCase()}
         </div>
@@ -54,7 +54,7 @@ export default function ThreadCard({ drill }: Props) {
                 }`}
                 style={{
                   background: isYou ? "var(--accent)" : "var(--surface-2)",
-                  color: isYou ? "#fff" : "var(--text)",
+                  color: isYou ? "var(--on-accent)" : "var(--text)",
                 }}
               >
                 <p className="whitespace-pre-line">{msg.body}</p>

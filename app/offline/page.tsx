@@ -19,7 +19,7 @@ export default function OfflinePage() {
       <button
         onClick={() => window.location.reload()}
         className="px-6 py-3 rounded-2xl font-semibold text-sm transition-all active:scale-95"
-        style={{ background: "var(--accent)", color: "#fff" }}
+        style={{ background: "var(--accent)", color: "var(--on-accent)" }}
       >
         Retry
       </button>

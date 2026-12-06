@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { shareText, PUBLIC_SITE } from "@/lib/share";
 import { useRouter } from "next/navigation";
 import { v4 as uuidv4 } from "uuid";
 import { useDrillContext, allDrills } from "@/lib/DrillContext";
@@ -235,15 +236,11 @@ export default function SessionPage() {
   async function shareSessionSummary() {
     if (!summary) return;
     tap();
-    const text = `Just completed a 10-drill session on Scam Gym!\n${summary.correct}/${summary.total} correct (${Math.round(summary.accuracy * 100)}%)\n${summary.xpEarned} XP earned\nCalibration: ${summary.wellCalibrated} well-calibrated, ${summary.overconfident} overconfident, ${summary.underconfident} underconfident\n\nTry it yourself: ${window.location.origin}`;
-    if (navigator.share) {
-      try { await navigator.share({ text }); return; } catch { /* fall through */ }
-    }
-    try {
-      await navigator.clipboard.writeText(text);
+    const text = `Just completed a 10-drill session on Scam Gym!\n${summary.correct}/${summary.total} correct (${Math.round(summary.accuracy * 100)}%)\n${summary.xpEarned} XP earned\nCalibration: ${summary.wellCalibrated} well-calibrated, ${summary.overconfident} overconfident, ${summary.underconfident} underconfident\n\nTry it yourself: ${PUBLIC_SITE}`;
+    if ((await shareText(text)) === "copied") {
       setShareToast("Copied!");
       setTimeout(() => setShareToast(null), 2000);
-    } catch { /* clipboard not available */ }
+    }
   }
 
   // Summary screen
@@ -338,7 +335,7 @@ export default function SessionPage() {
             <button
               onClick={() => router.push("/drill")}
               className="w-full py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-accent)" }}
             >
               Keep Training
             </button>
@@ -539,7 +536,7 @@ export default function SessionPage() {
           className="w-full py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
           style={{
             background: canSubmit ? "var(--accent)" : "var(--surface-2)",
-            color: canSubmit ? "#fff" : "var(--text-muted)",
+            color: canSubmit ? "var(--on-accent)" : "var(--text-muted)",
             cursor: canSubmit ? "pointer" : "not-allowed",
           }}
         >

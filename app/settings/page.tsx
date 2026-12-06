@@ -14,6 +14,7 @@ import { isAudioEnabled, setAudioEnabled } from "@/lib/audio";
 import { isAlertsEnabled, setAlertsEnabled } from "@/lib/alerts";
 import { isAnalyticsEnabled, setAnalyticsEnabled, track, getPilotCode, setPilotCode } from "@/lib/analytics";
 import { getVacationMode, setVacationMode } from "@/lib/streak";
+import { isNative } from "@/lib/platform";
 import { Sparkles, Sun, Moon, Share, Plus, Smartphone, Crown, Target } from "lucide-react";
 import dynamic from "next/dynamic";
 import {
@@ -29,6 +30,13 @@ export default function SettingsPage() {
   const router = useRouter();
   const { focusFamilies, setFocusFamilies, setFocusLabel } = useDrillContext();
   const [status, setStatus] = useState<string | null>(null);
+
+  // Status snackbar auto-dismisses so it doesn't sit over later content.
+  useEffect(() => {
+    if (!status) return;
+    const t = setTimeout(() => setStatus(null), 4000);
+    return () => clearTimeout(t);
+  }, [status]);
   const [confirmReset, setConfirmReset] = useState(false);
   const [slowMode, setSlowMode] = useState(false);
   const [premium, setPremium] = useState(false);
@@ -108,10 +116,12 @@ export default function SettingsPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `scamgym-backup-${Date.now()}.json`;
+      const filename = `scamgym-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("Data exported.");
+      // Android WebView may ignore blob downloads, so don't claim a location there until verified on device.
+      setStatus(isNative() ? `Backup started: ${filename}` : `Saved ${filename} to your Downloads folder.`);
     } catch {
       setStatus("Export failed.");
     }
@@ -220,7 +230,7 @@ export default function SettingsPage() {
               </div>
               <span
                 className="inline-block px-5 py-2 rounded-full text-sm font-bold"
-                style={{ background: "var(--accent)", color: "#fff" }}
+                style={{ background: "var(--accent)", color: "var(--on-accent)" }}
               >
                 Upgrade to unlock
               </span>
@@ -239,7 +249,8 @@ export default function SettingsPage() {
         <AuthButton />
 
         {/* ── INSTALL APP ── */}
-        {!installState.standalone && (
+        {/* Hidden in the Android app: it is already installed, and the PWA install flow only applies to browsers. */}
+        {!installState.standalone && !isNative() && (
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.15em] mb-3 px-1" style={{ color: "var(--text-subtle)" }}>
               App
@@ -261,7 +272,7 @@ export default function SettingsPage() {
               <button
                 onClick={() => { tap(); handleInstallClick(); }}
                 className="px-5 py-2 rounded-full text-sm font-semibold"
-                style={{ background: "var(--accent)", color: "#fff" }}
+                style={{ background: "var(--accent)", color: "var(--on-accent)" }}
               >
                 {installState.ios ? "Show install steps" : installState.canPrompt ? "Install app" : "How to install"}
               </button>
@@ -435,7 +446,7 @@ export default function SettingsPage() {
             </div>
             <div className="px-4 py-4">
               <p className="font-semibold text-sm mb-1" style={{ color: "var(--text)" }}>Import Data</p>
-              <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>Restore from a previous backup file.</p>
+              <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>Restore from a Scam Gym backup (the .json file made by Download backup).</p>
               <label className="inline-block px-4 py-2 rounded-xl text-sm font-semibold border cursor-pointer" style={{ borderColor: "var(--border)", color: "var(--text)" }}>
                 Choose file
                 <input type="file" accept=".json" onChange={handleImport} className="hidden" />

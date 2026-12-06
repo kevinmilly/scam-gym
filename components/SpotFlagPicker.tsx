@@ -36,7 +36,7 @@ export default function SpotFlagPicker({ options, selected, onSelect }: Props) {
                   background: isSelected ? "var(--accent)" : "transparent",
                 }}
               >
-                {isSelected && <Check size={12} strokeWidth={3} className="text-white" />}
+                {isSelected && <Check size={12} strokeWidth={3} style={{ color: "var(--on-accent)" }} />}
               </div>
               <span className="text-sm font-medium" style={{ color: isSelected ? "var(--accent)" : "var(--text)" }}>
                 {label}

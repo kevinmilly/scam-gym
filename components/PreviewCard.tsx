@@ -32,7 +32,7 @@ export default function PreviewCard({ drill }: Props) {
         <div className="flex items-start gap-3">
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-            style={{ background: "var(--accent)", color: "#fff" }}
+            style={{ background: "var(--accent)", color: "var(--on-accent)" }}
           >
             {(message.from_name || "?")[0].toUpperCase()}
           </div>

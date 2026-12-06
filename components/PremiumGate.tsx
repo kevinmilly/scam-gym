@@ -104,7 +104,7 @@ export default function PremiumGate({
         href="/upgrade"
         onClick={() => track("upgrade_clicked", { label })}
         className="inline-block px-4 py-2 rounded-xl text-sm font-bold transition-all active:scale-95"
-        style={{ background: "var(--accent)", color: "#fff" }}
+        style={{ background: "var(--accent)", color: "var(--on-accent)" }}
       >
         Upgrade to unlock
       </Link>

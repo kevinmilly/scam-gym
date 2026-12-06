@@ -17,6 +17,7 @@
   --text-subtle: #8a93a8;
 
   --accent: #0d1f3c;
+  --on-accent: #ffffff; /* text/icons on var(--accent) backgrounds */
   --accent-hover: #1a3058;
   --accent-subtle: rgba(13,31,60,0.06);
 
@@ -83,6 +84,7 @@
   --text-subtle: #6a7590;
 
   --accent: #ffffff;
+  --on-accent: #0d1f3c; /* accent is white in dark mode, so text on it must be dark */
   --accent-hover: #e8eefa;
   --accent-subtle: rgba(255,255,255,0.08);
 

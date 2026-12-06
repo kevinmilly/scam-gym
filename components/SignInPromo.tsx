@@ -95,7 +95,7 @@ export default function SignInPromo({ variant = "card" }: Props) {
             onClick={handleSignIn}
             disabled={loading}
             className="px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap"
-            style={{ background: "var(--accent)", color: "#fff" }}
+            style={{ background: "var(--accent)", color: "var(--on-accent)" }}
           >
             {loading ? "…" : "Sign in"}
           </button>

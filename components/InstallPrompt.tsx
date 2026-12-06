@@ -164,7 +164,7 @@ export default function InstallPrompt() {
         <button
           onClick={handleInstall}
           className="flex-1 py-2.5 rounded-xl font-semibold text-sm transition-all active:scale-95"
-          style={{ background: "var(--accent)", color: "#fff" }}
+          style={{ background: "var(--accent)", color: "var(--on-accent)" }}
         >
           Install
         </button>

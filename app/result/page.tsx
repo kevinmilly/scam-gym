@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
+import { shareText } from "@/lib/share";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Attempt, Drill, CalibrationVerdict, DrillType } from "@/lib/types";
@@ -268,14 +269,10 @@ export default function ResultPage() {
     const pct = Math.round(overallAccuracy * 100);
     const text = `I'm training to spot scams on Scam Gym — ${pct}% accuracy so far. Try it free: https://scamgym.com/?ref=share_result_v1`;
     track("result_shared", { drillId: drill.id, accuracy: overallAccuracy });
-    if (navigator.share) {
-      try { await navigator.share({ text }); return; } catch { /* cancelled */ }
-    }
-    try {
-      await navigator.clipboard.writeText(text);
+    if ((await shareText(text)) === "copied") {
       setShareStatus("copied");
       setTimeout(() => setShareStatus("idle"), 2500);
-    } catch { /* ignore */ }
+    }
   }
 
   if (!attempt || !drill || !calVerdict) {
@@ -539,7 +536,7 @@ export default function ResultPage() {
               href="/upgrade"
               onClick={() => track("upgrade_trigger_contextual_shown", { drillId: drill.id, missRate: getCohortMissRate(drill) })}
               className="inline-block px-4 py-2 rounded-xl text-sm font-bold"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-accent)" }}
             >
               See what Pro finds →
             </Link>
@@ -1007,7 +1004,7 @@ export default function ResultPage() {
                         className="px-4 py-2 rounded-xl text-sm font-semibold"
                         style={{
                           background: reportReason ? "var(--accent)" : "var(--border)",
-                          color: reportReason ? "#fff" : "var(--text-muted)",
+                          color: reportReason ? "var(--on-accent)" : "var(--text-muted)",
                         }}
                       >
                         Submit
@@ -1111,7 +1108,7 @@ export default function ResultPage() {
                 <Link
                   href="/upgrade"
                   className="inline-block px-5 py-2 rounded-full font-bold text-sm"
-                  style={{ background: "var(--accent)", color: "#fff" }}
+                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                 >
                   Unlock Full Breakdowns
                 </Link>
@@ -1129,7 +1126,7 @@ export default function ResultPage() {
               <button
                 onClick={() => { tap(); handleReveal(); }}
                 className="flex-1 py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
-                style={{ background: "var(--accent)", color: "#fff" }}
+                style={{ background: "var(--accent)", color: "var(--on-accent)" }}
               >
                 Show Full Picture
               </button>

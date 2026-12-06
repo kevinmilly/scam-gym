@@ -350,7 +350,7 @@ export default function VaultPage() {
                 className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95"
                 style={{
                   background: formName.trim() ? "var(--accent)" : "var(--surface-2)",
-                  color: formName.trim() ? "#fff" : "var(--text-muted)",
+                  color: formName.trim() ? "var(--on-accent)" : "var(--text-muted)",
                 }}
               >
                 {editingId ? "Save Changes" : "Add Contact"}

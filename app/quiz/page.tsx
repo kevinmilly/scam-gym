@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { shareText, PUBLIC_SITE } from "@/lib/share";
 import { useRouter } from "next/navigation";
 import { allDrills } from "@/lib/DrillContext";
 import { getDailyQuizDrills, getPercentileTier } from "@/lib/quiz";
@@ -56,22 +57,14 @@ export default function QuizPage() {
     tap();
     const pct = Math.round((finalScore / quizDrills.length) * 100);
     const tier = getPercentileTier(finalScore, quizDrills.length);
-    const text = `I scored ${finalScore}/${quizDrills.length} on the Scam IQ quiz (${tier.description}). Can you beat me?\n\nTry it free: https://scamgym.com/quiz`;
+    const text = `I scored ${finalScore}/${quizDrills.length} on the Scam IQ quiz (${tier.description}). Can you beat me?\n\nTry it free: ${PUBLIC_SITE}/quiz`;
 
     track("quiz_shared", { score: finalScore });
 
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-        return;
-      } catch { /* user cancelled */ }
-    }
-    // Fallback: copy to clipboard
-    try {
-      await navigator.clipboard.writeText(text);
+    if ((await shareText(text)) === "copied") {
       setShareStatus("copied");
       setTimeout(() => setShareStatus("idle"), 2500);
-    } catch { /* ignore */ }
+    }
   }
 
   if (quizDrills.length === 0) {
@@ -171,7 +164,7 @@ export default function QuizPage() {
           </p>
 
           {/* Answer review row */}
-          <div className="flex gap-2 mb-8" aria-label="Answer summary">
+          <div className="grid grid-cols-5 gap-2 mb-8" aria-label="Answer summary">
             {answers.map((correct, i) => (
               <div
                 key={i}
@@ -201,7 +194,7 @@ export default function QuizPage() {
             <button
               onClick={handleShare}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold min-h-[44px] transition-all active:scale-95"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-accent)" }}
             >
               <Share2 size={16} strokeWidth={1.75} />
               {shareStatus === "copied" ? "Link copied!" : "Share result"}

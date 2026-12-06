@@ -102,7 +102,7 @@ export default function ConversionInterstitial({ totalAttempts, accuracy, onDism
         <button
           onClick={handleUpgrade}
           className="w-full py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
-          style={{ background: "var(--accent)", color: "#fff" }}
+          style={{ background: "var(--accent)", color: "var(--on-accent)" }}
         >
           Unlock Pro — $9.99
         </button>

@@ -41,7 +41,7 @@ function EmailCard({ message }: { message: Drill["message"] }) {
         <div className="flex items-start gap-3">
           <div
             className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
-            style={{ background: "var(--accent)", color: "#fff" }}
+            style={{ background: "var(--accent)", color: "var(--on-accent)" }}
           >
             {avatarInitial(message)}
           </div>

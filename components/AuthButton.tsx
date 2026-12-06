@@ -89,23 +89,23 @@ export default function AuthButton() {
   if (user) {
     return (
       <div
-        className="rounded-2xl border px-4 py-4 flex items-center justify-between"
+        className="rounded-2xl border px-4 py-4 flex items-center justify-between gap-3"
         style={{ background: "var(--surface)", borderColor: "var(--border)" }}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           {user.photoURL && (
             <img
               src={user.photoURL}
               alt=""
-              className="w-8 h-8 rounded-full"
+              className="w-8 h-8 rounded-full shrink-0"
               referrerPolicy="no-referrer"
             />
           )}
-          <div>
-            <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>
               {user.displayName || "Signed in"}
             </p>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+            <p className="text-xs truncate" style={{ color: "var(--text-muted)" }} title={user.email ?? undefined}>
               {user.email}
             </p>
             {premiumSynced && (
@@ -118,7 +118,7 @@ export default function AuthButton() {
         <button
           onClick={handleSignOut}
           disabled={loading}
-          className="px-3 py-1.5 rounded-xl text-xs font-semibold border"
+          className="px-3 py-1.5 rounded-xl text-xs font-semibold border shrink-0"
           style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
         >
           Sign out

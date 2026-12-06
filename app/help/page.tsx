@@ -315,7 +315,7 @@ export default function HelpPage() {
               <Link
                 href={`/help/scripts${channel ? `?channel=${channel}` : ""}`}
                 className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl font-semibold text-sm transition-all active:scale-95"
-                style={{ background: "var(--accent)", color: "#fff" }}
+                style={{ background: "var(--accent)", color: "var(--on-accent)" }}
               >
                 <MessageCircle size={16} strokeWidth={1.75} /> Copy a Reply Script
               </Link>
@@ -362,7 +362,7 @@ export default function HelpPage() {
                 </p>
                 <span
                   className="inline-block px-4 py-2 rounded-xl text-sm font-bold"
-                  style={{ background: "var(--accent)", color: "#fff" }}
+                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                 >
                   Upgrade to unlock
                 </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { shareText as shareSystemText, PUBLIC_SITE } from "@/lib/share";
 import { drillMessage } from "@/lib/drillMessage";
 import { useRouter } from "next/navigation";
 import { getAllAttempts } from "@/lib/db";
@@ -37,20 +38,9 @@ export default function StatsPage() {
   const [activeTab, setActiveTab] = useState<StatsTab>("overview");
 
   async function shareText(text: string) {
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-        return;
-      } catch {
-        // User cancelled or share failed — fall through to clipboard
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(text);
+    if ((await shareSystemText(text)) === "copied") {
       setShareToast("Copied!");
       setTimeout(() => setShareToast(null), 2000);
-    } catch {
-      // Clipboard not available
     }
   }
 
@@ -63,7 +53,7 @@ export default function StatsPage() {
     const insights = stats.insightSummary.length > 0
       ? "\n" + stats.insightSummary.map((l) => `→ ${l}`).join("\n") + "\n"
       : "";
-    const text = `I'm training my scam detection on Scam Gym!\n${levelText}${stats.totalAttempts} drills · ${accuracy}% accuracy${medalCount}${insights}\nTry it yourself: ${window.location.origin}`;
+    const text = `I'm training my scam detection on Scam Gym!\n${levelText}${stats.totalAttempts} drills · ${accuracy}% accuracy${medalCount}${insights}\nTry it yourself: ${PUBLIC_SITE}`;
     shareText(text);
   }
 
@@ -75,7 +65,7 @@ export default function StatsPage() {
     const score = accuracyScore(a.brierScore);
     const calVerdict = calibrationVerdict(a.confidence, a.isCorrect);
     const verdictLabel = calVerdict === "well-calibrated" ? "Well-calibrated" : calVerdict === "overconfident-miss" ? "Overconfident" : "Underconfident";
-    const text = `I just completed a scam drill on Scam Gym!\nResult: ${a.isCorrect ? "Correct" : "Incorrect"} · ${a.confidence}% confidence · Score: ${score}/100\n${verdictLabel}${drill ? `\nPattern: ${drill.pattern_family.replace(/_/g, " ")}` : ""}\n\nTry it yourself: ${window.location.origin}`;
+    const text = `I just completed a scam drill on Scam Gym!\nResult: ${a.isCorrect ? "Correct" : "Incorrect"} · ${a.confidence}% confidence · Score: ${score}/100\n${verdictLabel}${drill ? `\nPattern: ${drill.pattern_family.replace(/_/g, " ")}` : ""}\n\nTry it yourself: ${PUBLIC_SITE}`;
     shareText(text);
   }
 
@@ -142,7 +132,7 @@ export default function StatsPage() {
                     className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
                     style={{
                       background: done ? "var(--accent)" : "var(--surface-2)",
-                      color: done ? "#fff" : "var(--text-muted)",
+                      color: done ? "var(--on-accent)" : "var(--text-muted)",
                     }}
                   >
                     {done ? <Check size={14} strokeWidth={2.5} /> : drills}
@@ -174,7 +164,7 @@ export default function StatsPage() {
           <button
             onClick={() => router.push("/drill")}
             className="w-full py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
-            style={{ background: "var(--accent)", color: "#fff" }}
+            style={{ background: "var(--accent)", color: "var(--on-accent)" }}
           >
             Start Your First Drill
           </button>
@@ -216,7 +206,7 @@ export default function StatsPage() {
               className="px-4 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150"
               style={{
                 background: active ? "var(--accent)" : "var(--surface-2)",
-                color: active ? "#fff" : "var(--text-muted)",
+                color: active ? "var(--on-accent)" : "var(--text-muted)",
               }}
             >
               {labels[tab]}
@@ -320,7 +310,7 @@ export default function StatsPage() {
                     <button
                       onClick={() => router.push("/upgrade")}
                       className="mt-1 px-5 py-2 rounded-full font-bold text-sm"
-                      style={{ background: "var(--accent)", color: "#fff" }}
+                      style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                     >
                       Unlock Full Trend
                     </button>
@@ -520,7 +510,7 @@ export default function StatsPage() {
                   <button
                     onClick={() => router.push("/upgrade")}
                     className="mt-1 px-5 py-2 rounded-full font-bold text-sm transition-all active:scale-95"
-                    style={{ background: "var(--accent)", color: "#fff" }}
+                    style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                   >
                     Unlock Full Profile
                   </button>
@@ -711,7 +701,7 @@ export default function StatsPage() {
                   <button
                     onClick={() => router.push("/upgrade")}
                     className="px-5 py-2 rounded-full font-bold text-sm"
-                    style={{ background: "var(--accent)", color: "#fff" }}
+                    style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                   >
                     Unlock Full History
                   </button>
@@ -806,7 +796,7 @@ export default function StatsPage() {
         <button
           onClick={() => { tap(); router.push("/drill"); }}
           className="w-full py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
-          style={{ background: "var(--accent)", color: "#fff" }}
+          style={{ background: "var(--accent)", color: "var(--on-accent)" }}
         >
           Keep Training
         </button>

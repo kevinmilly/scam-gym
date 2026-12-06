@@ -275,7 +275,7 @@ function HomePageInner() {
                   <button
                     onClick={() => { tap(); handleStart(); }}
                     className="w-full py-3 min-h-[48px] rounded-xl font-semibold text-sm transition-all active:scale-95"
-                    style={{ background: "var(--accent)", color: "#fff" }}
+                    style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                   >
                     Practice more drills →
                   </button>
@@ -343,7 +343,7 @@ function HomePageInner() {
                   <button
                     onClick={() => router.push("/settings")}
                     className="px-3 py-1.5 rounded-xl text-xs font-bold"
-                    style={{ background: "var(--accent)", color: "#fff" }}
+                    style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                   >
                     Sign in
                   </button>
@@ -500,7 +500,7 @@ function HomePageInner() {
                         router.push("/drill");
                       }}
                       className="w-full py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95"
-                      style={{ background: "var(--accent)", color: "#fff" }}
+                      style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                     >
                       Start Challenge →
                     </button>
@@ -539,7 +539,7 @@ function HomePageInner() {
                       router.push("/drill");
                     }}
                     className="w-full py-3 rounded-xl font-bold text-sm transition-all active:scale-95"
-                    style={{ background: "var(--accent)", color: "#fff" }}
+                    style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                   >
                     Train this weakness
                   </button>
@@ -573,8 +573,9 @@ function HomePageInner() {
           </div>
 
           {/* Sticky CTA */}
+          {/* -mb cancels the container's py-10 + main's pb-20 (nav padding; there's no nav on Home) so the panel rests on the screen edge. */}
           <div
-            className="sticky bottom-[57px] -mx-6 px-6 pt-6 pb-4 space-y-3"
+            className="sticky bottom-0 -mx-6 -mb-[7.5rem] px-6 pt-6 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-3"
             style={{ background: "var(--background)", boxShadow: "0 -8px 24px rgba(0,0,0,0.12)" }}
           >
             {autopilotMsg && (

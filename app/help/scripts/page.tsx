@@ -222,7 +222,7 @@ function ScriptsPageInner() {
             <button
               onClick={() => { tap(); setReadAloudId(null); }}
               className="px-6 py-3 rounded-2xl font-bold text-sm transition-all active:scale-95"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-accent)" }}
             >
               Done
             </button>

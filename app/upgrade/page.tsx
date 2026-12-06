@@ -224,7 +224,7 @@ export default function UpgradePage() {
                   disabled={playStatus !== "idle"}
                   aria-label={`Unlock Pro for ${PREMIUM_PRICE}`}
                   className="block w-full text-center py-4 rounded-2xl font-bold text-base transition-all active:scale-95 disabled:opacity-60"
-                  style={{ background: "var(--accent)", color: "#fff" }}
+                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                 >
                   {playStatus === "purchasing" ? "Opening Google Play…" : `Unlock Pro — ${PREMIUM_PRICE}`}
                 </button>
@@ -249,7 +249,7 @@ export default function UpgradePage() {
                   aria-label={`Unlock Pro for ${PREMIUM_PRICE} — opens checkout in a new tab`}
                   onClick={() => track("purchase_started", { platform: "web" })}
                   className="block w-full text-center py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
-                  style={{ background: "var(--accent)", color: "#fff" }}
+                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                 >
                   Unlock Pro — {PREMIUM_PRICE}
                 </a>
@@ -321,7 +321,7 @@ export default function UpgradePage() {
                       className="px-4 py-2 rounded-xl text-sm font-semibold transition-all active:scale-95"
                       style={{
                         background: restoreEmail.trim() ? "var(--accent)" : "var(--surface-2)",
-                        color: restoreEmail.trim() ? "#fff" : "var(--text-muted)",
+                        color: restoreEmail.trim() ? "var(--on-accent)" : "var(--text-muted)",
                       }}
                     >
                       {restoreStatus === "loading" ? "Checking..." : "Restore"}
