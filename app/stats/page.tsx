@@ -22,7 +22,7 @@ import { getBookmarks } from "@/lib/bookmarks";
 import TrendChart from "@/components/TrendChart";
 import AttemptHistory from "@/components/AttemptHistory";
 import SignInPromo from "@/components/SignInPromo";
-import { BarChart3, Flame, Share, AlertTriangle, Check, X as XIcon, Lock, Search } from "lucide-react";
+import { BarChart3, Flame, Share, AlertTriangle, Check, X as XIcon, Lock, Search, Settings as SettingsIcon } from "lucide-react";
 
 type StatsTab = "overview" | "medals" | "history";
 
@@ -180,14 +180,14 @@ export default function StatsPage() {
         className="flex items-center justify-between px-4 py-3 border-b"
         style={{ borderColor: "var(--border)" }}
       >
-        <button onClick={() => router.push("/drill")} className="min-h-[44px] px-3 flex items-center text-sm" style={{ color: "var(--text-muted)" }}>
-          ← Drill
+        <button onClick={() => router.push("/drill")} className="back-btn">
+          ← Practice
         </button>
         <span className="font-semibold text-sm" style={{ color: "var(--text)" }}>
           My Progress
         </span>
-        <button onClick={() => router.push("/settings")} className="min-h-[44px] px-3 flex items-center text-sm" style={{ color: "var(--text-muted)" }}>
-          Settings
+        <button onClick={() => router.push("/settings")} className="back-btn" aria-label="Settings">
+          <SettingsIcon size={18} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 
@@ -606,7 +606,8 @@ export default function StatsPage() {
               const diff = acc - mid;
               const isOver = diff < -0.1;
               const isUnder = diff > 0.1;
-              const barColor = isOver ? "var(--danger)" : isUnder ? "var(--info)" : "var(--success)";
+              const barColor = isOver ? "var(--danger)" : isUnder ? "var(--accent)" : "var(--success)";
+              const calLabel = isOver ? "Overconfident" : isUnder ? "Underconfident" : "Well calibrated";
 
               return (
                 <div key={bin.label}>
@@ -625,7 +626,7 @@ export default function StatsPage() {
                     />
                   </div>
                   <div className="mt-0.5 text-xs text-right" style={{ color: "var(--text-muted)" }}>
-                    Expected: {bin.midpoint}%
+                    {calLabel} · expected about {bin.midpoint}%
                   </div>
                 </div>
               );

@@ -36,6 +36,7 @@
   --success-border: rgba(47,122,74,0.28);
   --warning: #c8971a;
   --warning-bg: rgba(200,151,26,0.10);
+  --warning-strong: #8a6510; /* text-safe amber (≥4.5:1 on light surfaces) */
   --info: #1f62c9;
   --info-bg: rgba(31,98,201,0.10);
   --info-border: rgba(31,98,201,0.28);
@@ -103,6 +104,7 @@
   --success-border: rgba(74,222,128,0.35);
   --warning: #fcc858;
   --warning-bg: rgba(252,200,88,0.12);
+  --warning-strong: #fcc858;
   --info: #6fb3ff;
   --info-bg: rgba(111,179,255,0.12);
   --info-border: rgba(111,179,255,0.35);
@@ -184,8 +186,11 @@ select:focus-visible {
 }
 
 /* ── Card elevation system ── */
+/* One card look across the app: surface, 1px border, 16px radius, soft shadow.
+   Inline cards use rounded-2xl + border + var(--border), which matches this. */
 .card-base {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: var(--shadow-sm);
 }

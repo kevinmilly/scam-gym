@@ -18,7 +18,7 @@ import { getDailyChallengeDrill, getDailyChallengeState, secondsUntilMidnight, f
 import { initPushNotifications } from "@/lib/pushNotifications";
 import PremiumGate from "@/components/PremiumGate";
 import SignInPromo from "@/components/SignInPromo";
-import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, Settings as SettingsIcon } from "lucide-react";
+import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, Settings as SettingsIcon, ShieldCheck, Clock } from "lucide-react";
 
 const ONBOARDED_KEY = "scamgym_onboarded";
 
@@ -198,23 +198,17 @@ function HomePageInner() {
               <p className="text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
                 Most people only learn about scams after they get fooled. Scam Gym lets you practice safely first.
               </p>
-              <div className="flex items-center gap-2 mt-4">
-                <div className="flex -space-x-2">
-                  {["🧑", "👩", "👴", "👩‍💼", "🧓"].map((emoji, i) => (
-                    <span
-                      key={i}
-                      aria-hidden="true"
-                      className="inline-flex items-center justify-center w-7 h-7 rounded-full text-sm border-2"
-                      style={{ background: "var(--surface-2)", borderColor: "var(--background)" }}
-                    >
-                      {emoji}
-                    </span>
-                  ))}
-                </div>
-                <p className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>
-                  Thousands training to protect themselves
-                </p>
-              </div>
+              <ul className="mt-4 space-y-1.5">
+                {[
+                  { icon: <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />, text: "Built from real scam patterns" },
+                  { icon: <Clock size={16} strokeWidth={2} aria-hidden="true" />, text: "A few minutes a day" },
+                ].map((item) => (
+                  <li key={item.text} className="flex items-center gap-2 text-sm font-medium" style={{ color: "var(--text-muted)" }}>
+                    <span style={{ color: "var(--success)" }}>{item.icon}</span>
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Mini-drill demo */}
@@ -475,14 +469,14 @@ function HomePageInner() {
                     background: isCompleted ? "rgba(34,197,94,0.06)" : "rgba(13,31,60,0.06)",
                   }}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2">
+                    <div className="flex items-center gap-2 whitespace-nowrap">
                       <Zap size={16} strokeWidth={1.75} style={{ color: isCompleted ? "var(--success)" : "var(--accent)" }} />
                       <span className="text-xs font-bold uppercase tracking-widest" style={{ color: isCompleted ? "var(--success)" : "var(--accent)" }}>
                         Daily Challenge
                       </span>
                     </div>
-                    <span className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    <span className="text-xs whitespace-nowrap" style={{ color: "var(--text-muted)" }}>
                       {isCompleted ? "Done ✓" : `Resets in ${countdown}`}
                     </span>
                   </div>

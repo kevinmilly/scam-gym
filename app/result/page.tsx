@@ -353,13 +353,9 @@ export default function ResultPage() {
   // Flagging a legit message as scam = overcautious, not dangerous.
   const missedScam = !attempt.isCorrect && drill.ground_truth === "scam";
   const wasSafe = attempt.isCorrect;
-  const bannerBg = missedScam
-    ? "rgba(239,68,68,0.15)"
-    : wasSafe
-    ? "rgba(34,197,94,0.15)"
-    : "rgba(245,158,11,0.15)";
-  const bannerBorder = missedScam ? "#ef444444" : wasSafe ? "#22c55e44" : "#f59e0b44";
-  const bannerColor = missedScam ? "#ef4444" : wasSafe ? "#22c55e" : "#f59e0b";
+  const bannerBg = missedScam ? "var(--danger-bg)" : wasSafe ? "var(--success-bg)" : "var(--warning-bg)";
+  const bannerBorder = missedScam ? "var(--danger-border)" : wasSafe ? "var(--success-border)" : "var(--warning)";
+  const bannerColor = missedScam ? "var(--danger)" : wasSafe ? "var(--success)" : "var(--warning-strong)";
   const bannerIcon = missedScam ? <Zap size={22} strokeWidth={1.75} /> : wasSafe ? <ShieldCheck size={22} strokeWidth={1.75} /> : <AlertTriangle size={22} strokeWidth={1.75} />;
   const bannerText = missedScam
     ? "You were at risk"
@@ -666,23 +662,21 @@ export default function ResultPage() {
 
         {/* Scroll hint — visible before reveal */}
         {!revealed && drill.ground_truth === "scam" && drill.red_flags.length > 0 && (
-          <div className="flex flex-col items-center gap-1 py-1" style={{ color: "var(--text-muted)" }}>
-            <span className="text-xs">scroll for more</span>
-            <span
-              className="text-base"
-              style={{
-                display: "inline-block",
-                animation: "bounce 1.4s infinite",
-              }}
+          <div className="flex justify-center py-1">
+            <button
+              type="button"
+              className="chip-btn"
+              onClick={() => { tap(); document.getElementById("spot-flags")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
             >
-              ↓
-            </span>
+              See which flags you spotted
+              <ChevronDown size={18} strokeWidth={2.25} aria-hidden="true" className="animate-bounce" />
+            </button>
           </div>
         )}
 
         {/* Red flag selection (Phase 1) — only for scam drills */}
         {!revealed && drill.ground_truth === "scam" && drill.red_flags.length > 0 && (
-          <div>
+          <div id="spot-flags" className="scroll-mt-20">
             <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>
               Which of these did you spot?
             </p>

@@ -17,7 +17,7 @@ export default function LevelBadge({ levelInfo }: Props) {
         <div
           className="w-12 h-12 rounded-full flex items-center justify-center font-black text-xl shrink-0"
           style={{
-            background: "rgba(13,31,60,0.15)",
+            background: "var(--surface-2)",
             color: "var(--accent)",
             border: "2px solid var(--accent)",
           }}
@@ -33,7 +33,7 @@ export default function LevelBadge({ levelInfo }: Props) {
           </div>
         </div>
       </div>
-      <XpBar levelInfo={levelInfo} />
+      <XpBar levelInfo={levelInfo} compact />
     </div>
   );
 }

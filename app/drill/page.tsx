@@ -253,23 +253,21 @@ drill_type: drillType === "standard" ? undefined : drillType,
 
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto px-4 py-5 pb-48 space-y-8">
-        {/* Training banner */}
-        {!bannerHidden && (
-          <div
-            className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs"
-            style={{ background: "var(--surface-2)", color: "var(--text-muted)", border: "1px solid var(--border)" }}
-          >
-            <Lock size={14} strokeWidth={1.75} aria-hidden="true" />
-            <span>Simulated training message — never use any links or numbers shown</span>
-          </div>
-        )}
-
-        {/* Scenario framing */}
+        {/* Scenario framing + training notice, merged into one slim card so the message sits higher */}
         <div
-          className="px-3 py-2 rounded-xl text-sm"
+          className="px-3 py-2.5 rounded-xl"
           style={{ background: "var(--surface-2)", color: "var(--text-muted)", border: "1px solid var(--border)" }}
         >
-          <Inbox size={16} strokeWidth={1.75} className="inline mr-1.5" aria-hidden="true" /> <span>{currentDrill.framing ?? "This just hit your inbox. Scam or legit?"}</span>
+          <p className="flex items-start gap-2 text-sm">
+            <Inbox size={16} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>{currentDrill.framing ?? "This just hit your inbox. Scam or legit?"}</span>
+          </p>
+          {!bannerHidden && (
+            <p className="flex items-center gap-2 text-xs mt-1.5 pt-1.5 border-t" style={{ borderColor: "var(--border)" }}>
+              <Lock size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+              <span>Simulated training message — never use any links or numbers shown</span>
+            </p>
+          )}
         </div>
 
         {/* Message — varies by drill type. Keyed by drill.id so the entrance

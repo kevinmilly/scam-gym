@@ -89,6 +89,17 @@ export default function TrendChart({ attempts, windowSize = 5 }: TrendChartProps
         );
       })}
 
+      {/* Soft area under the line */}
+      <path
+        d={`${pathParts.join(" ")} L ${toSvg(display.length - 1, 0).sx} ${PAD_Y + chartH} L ${toSvg(0, 0).sx} ${PAD_Y + chartH} Z`}
+        fill="var(--accent)"
+        opacity={0.08}
+      />
+
+      {/* X-axis: oldest on the left, newest on the right */}
+      <text x={PAD_X} y={H - 4} fontSize={8} fill="var(--text-muted)">Earlier</text>
+      <text x={W - PAD_X} y={H - 4} fontSize={8} textAnchor="end" fill="var(--text-muted)">Latest</text>
+
       {/* Line */}
       <path
         d={pathParts.join(" ")}
