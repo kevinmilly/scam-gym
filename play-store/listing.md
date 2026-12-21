@@ -23,21 +23,24 @@ Scam Gym: Scam & Phishing Test
 
 ## Short description (max 80 chars)
 ```
-Free scam quiz: practice spotting phishing texts, emails & fraud. No signup.
+Free scam quiz: practice spotting phishing texts, emails, calls & fraud ads.
 ```
 76 chars. Deliberately uses *different* keywords than the title (quiz, texts,
-emails, fraud) so the two fields cover more search terms between them.
+emails, calls, fraud) so the two fields cover more search terms between them.
 
 ## Full description (max 4000 chars)
 ```
 Practice spotting scams safely — before a real one costs you money.
 
-Scam Gym is a free scam quiz and training app. You practice on realistic scam messages — phishing emails, fake delivery texts, fraud alerts, "your account is locked" warnings — in a safe place where a wrong answer costs you a point instead of your savings.
+Scam Gym is a free scam quiz and training app. You practice on realistic scams — phishing emails, fake delivery texts, scam phone calls you actually listen to, fake ads, fraud alerts, "your account is locked" warnings — in a safe place where a wrong answer costs you a point instead of your savings.
 
 Most people only learn what a scam looks like after they have been fooled. This flips that.
 
 WHAT YOU PRACTICE
-• 700+ realistic scam scenarios: text message scams, email phishing, social media DMs, and more
+• 800+ realistic scam scenarios: text message scams, email phishing, social media DMs, and more
+• Scam phone calls with realistic AI voices: fake bank fraud departments, tech support, government agencies and delivery companies (a transcript is always there if you prefer to read)
+• Fake ads in your social media feed: fake online stores, too-good-to-be-true giveaways, fake investment offers
+• Fake news-style articles that lead to a scam
 • Package delivery scams (fake USPS, UPS, FedEx texts)
 • Bank fraud alerts and "suspicious login" phishing emails
 • IRS, Social Security, and government impersonation scams
@@ -49,7 +52,7 @@ WHAT YOU PRACTICE
 • 24 scam categories in total
 
 HOW IT WORKS
-Open the app, read a message, decide: scam or legitimate? You get an instant explanation of the red flags you missed. Five minutes a day builds real instincts. No lectures, no jargon.
+Open the app, read a message or listen to a call, then decide: scam or legitimate? You get an instant explanation of the red flags you missed. Five minutes a day builds real instincts. No lectures, no jargon.
 
 WHY A QUIZ WORKS BETTER THAN AN ARTICLE
 Reading a "watch out for scams" article does not change what you do at 9pm when a text says your package is held up. Repeatedly seeing the patterns and making the call does. That is what fraud prevention training is for.
@@ -58,22 +61,21 @@ TRACK YOUR WEAK SPOTS
 • Confidence tracking — see when you are guessing versus genuinely sure. That gap is exactly where scammers get you.
 • A personal risk profile showing which scam types fool you most
 • Weak-spot training that automatically drills your blind spots
-• Daily streaks and milestone medals
 
 NO ACCOUNT NEEDED
-Most of the app works without signing in. Your practice history, stats, and bookmarks stay on your device — we never see them. No ads.
+Most of the app works without signing in. Your practice history and stats stay on your device. No ads.
 
 GOOD FOR OLDER ADULTS AND FAMILIES
 Scam Gym uses plain, friendly language with large, readable text — no technical background required. It is a practical scam awareness tool for seniors, for adult children helping aging parents, and for caregivers, librarians, and senior center staff who run digital safety sessions.
 
 OPTIONAL PRO ($9.99 one-time)
-Unlock accuracy trend charts, per-category deep dives, custom scam focus, full attempt history, curated 10-drill sessions, bookmarks, daily streaks, and a light theme. One-time payment. No subscription, ever.
+Find your three biggest blind spots, see a week-by-week accuracy trend, review your full attempt history, run 10-minute check-up sessions, and let weak-spot training focus on the scams that still fool you. One-time payment. No subscription, ever.
 
 IMPORTANT: Scam Gym is a training and awareness app. It does not scan, monitor, block, or filter your real messages, calls, or email. It teaches you to recognize scams yourself.
 
 Stay safer. Practice first.
 ```
-~2,600 chars. Primary keyword "scam" appears ~20 times, "phishing" 4, "fraud" 5,
+~2,900 chars (refreshed 2026-12-21 for voiced calls, fake ads and articles). Primary keyword "scam" appears ~20 times, "phishing" 4, "fraud" 5,
 "quiz" 3, "seniors/older adults" 3 — dense enough to rank, natural enough to read.
 
 > The final IMPORTANT paragraph is a **policy shield**, not filler. The listing now
