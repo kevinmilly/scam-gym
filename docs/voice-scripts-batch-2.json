@@ -1,0 +1,162 @@
+{
+  "_note": "Voice clips for audio drills, batch 2. Business callers only: family, friend, boss and coworker drills stay text, because a stock voice that does not sound like the real person gives the answer away. Stock ElevenLabs voices only; never a clone of a real person. Kevin previews every clip before it ships. 'kind' is the drill's audio.kind (call, outgoing, voicemail).",
+  "model": "eleven_multilingual_v2",
+  "clips": [
+    {
+      "id": "charity_fraud_gen_006",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "iP95p4xoKVk53GoZ742B",
+      "voice_name": "Chris (charming, down-to-earth)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Officer Ramirez calling on behalf of the Firefighters Charitable Foundation. We're raising money to support families of fallen firefighters in your area. We're asking for a small pledge of just thirty-five dollars today. Would you be willing to support our local heroes? We accept credit card donations over the phone right now, and you'll receive a tax receipt by mail."
+    },
+    {
+      "id": "otp_sim_swap_gen_005",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger (laid-back, classy)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hello, this is James Wilson from National Trust Bank Fraud Prevention. We're calling because we've flagged a suspicious twenty-four hundred dollar wire transfer from your account to an overseas account. We've temporarily paused the transfer, but we need to verify your identity to permanently reverse it. I'm sending a verification code to your phone right now... once you receive it, please read it to me so we can complete the reversal and protect your funds."
+    },
+    {
+      "id": "otp_sim_swap_gen_007",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah (reassuring)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "Hi, this is an automated call from SearchNet Account Security. We've detected that someone in Frankfurt, Germany attempted to sign in to your QuickMail account eight minutes ago. We blocked the attempt, but the actor may try again. To secure your account, we're sending a SearchNet verification code to your recovery number on file. Please listen for the code, then press one to enter it now and lock the attacker out. This will prevent further access attempts for seventy-two hours."
+    },
+    {
+      "id": "tech_support_gen_d1_001",
+      "ground_truth": "scam",
+      "kind": "voicemail",
+      "voice": "pqHfZKP75CvOlQylNhV4",
+      "voice_name": "Bill (mature, crisp)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.1
+      },
+      "text": "Hello, this is CompuOS Support. We have detected a virus on your computer. You must call us back immediately at one, eight hundred, five five five, zero one nine two to fix it, or your computer will be shut down."
+    },
+    {
+      "id": "tech_support_gen_d4_002",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "lMW8EbJLNtRqnChXMd5j",
+      "voice_name": "Joe (pleasant)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, I'm calling from FruitTech Support. We've detected that your CloudSync account has been compromised. Your photos and contacts may be at risk. I'm calling to help you secure your account. I'll need you to go to your iPhone settings and share a six-digit verification code so I can verify your identity and lock out the unauthorized user. Your case number is A, P, L, eight eight three four, twenty-two. This will only take a few minutes."
+    },
+    {
+      "id": "phone_deepfake_voice_004",
+      "ground_truth": "scam",
+      "kind": "voicemail",
+      "voice": "XrExE9yKIg1WjnnlVkGX",
+      "voice_name": "Matilda (professional)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.1
+      },
+      "text": "This is an urgent message from the CrestBank fraud prevention department. We've detected unauthorized transactions on your account ending in four eight two one. To secure your account immediately, please call us back at eight hundred, five five five, zero four one two, and have your full account number, Federal Benefits number, and online banking PIN ready for verification. Do not use your account until this is resolved."
+    },
+    {
+      "id": "deepfake_voice_004",
+      "ground_truth": "scam",
+      "kind": "voicemail",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "voice_name": "Adam (firm)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.1
+      },
+      "text": "Hi, this is Lieutenant Adams from the County Sheriff's office. We have a warrant for your arrest due to failure to appear for jury duty. This is a serious federal offense. However, you can resolve this right now by paying the fifteen hundred dollar fine over the phone. Call me back immediately at this number. If I don't hear from you by five p.m. today, deputies will be dispatched to your home."
+    },
+    {
+      "id": "gov_impersonation_gen_d4_002",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "voice_name": "Brian (deep, resonant)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "This is a call from the Federal Benefits Administration Office of Inspector General. Your Federal Benefits number ending in the digits on file has been suspended due to suspicious activity linked to a vehicle found in Texas containing narcotics and cash in your name. A federal arrest warrant has been issued. To speak with an officer before law enforcement is dispatched to your address, press one now. If you do not respond, a warrant will be executed within the hour. This is your final notification."
+    },
+    {
+      "id": "phone_deepfake_voice_009",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "voice_name": "Bella (professional, warm)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.15
+      },
+      "text": "Hi, this is Kelly calling from Maplewood Family Medicine to confirm your appointment with Doctor Patel on Thursday, April tenth at two thirty p.m. If you need to reschedule, please call us back at eight four seven, five five five, zero one nine zero during office hours. Thank you!"
+    },
+    {
+      "id": "phone_deepfake_voice_010",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "cjVigY5qzO86Huf0OWal",
+      "voice_name": "Eric (smooth, trustworthy)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "This is an automated message from GreenLeaf Pharmacy. Your prescription is ready for pickup. If you have questions, press zero to speak with the pharmacist, or call us at six three zero, five five five, zero two four four. Goodbye."
+    },
+    {
+      "id": "deepfake_voice_003",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "FGY2WhTYpPnrIDTdsKH5",
+      "voice_name": "Laura (upbeat)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.1
+      },
+      "text": "Hi Jordan, this is Priya from Doctor Patel's office at Riverside Medical. I'm calling to confirm your appointment on Thursday, April eleventh at two thirty p.m. If you need to reschedule, please call us back at five five five, seven seven two, forty-one hundred during office hours, Monday through Friday, eight a.m. to five p.m. See you Thursday!"
+    },
+    {
+      "id": "comp_government_impersonation_legit_001",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica (bright, warm)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.15
+      },
+      "text": "Hi, this is Maria Torres from the City of Westfield Parks Department. I'm calling about the community garden plot you applied for... plot number fourteen B. Good news, it's available! Please call us back at five five five, four three two, seventy-one hundred, Monday through Friday, eight a.m. to five p.m., to finalize your reservation. You can also visit us at City Hall, Room one oh four. Thanks!"
+    }
+  ]
+}

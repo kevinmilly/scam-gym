@@ -37,6 +37,40 @@ export type TrickType =
   | "social_proof"
   | "overconfidence_trap";
 
+export type AdAvatarColor = "navy" | "green" | "red" | "purple" | "orange" | "teal";
+export type AdBannerStyle = "news" | "brand" | "product" | "giveaway" | "notice";
+
+export type FeedAd = {
+  initials: string;
+  avatar_color: AdAvatarColor;
+  /** Optional follower count shown next to "Sponsored", e.g. "212 followers". */
+  followers?: string;
+  banner: { kicker: string; headline: string; sub?: string; style: AdBannerStyle; chart?: boolean };
+  link: { domain: string; title: string; cta: string };
+  reactions: string;
+  comments: string;
+};
+
+export type ArticleMastheadStyle = "tabloid" | "classic" | "local" | "business";
+
+/** A news-style web page as seen in a phone browser. Article text is message.body (paragraphs split
+ *  on blank lines), outlet name is message.from_name. Styles are named presets, never raw colors. */
+export type NewsArticle = {
+  outlet: string;
+  /** Shown in full in the mock address bar (wraps, never truncated): often the main tell. */
+  domain: string;
+  section?: string;
+  headline: string;
+  dek?: string;
+  byline: string;
+  date: string;
+  pull_quote?: { text: string; who: string };
+  comments?: { name: string; text: string; likes?: string }[];
+  /** Drawn as a static picture of a form: nothing can be typed. */
+  signup?: { title: string; fields: string[]; cta: string; fine_print?: string };
+  masthead_style: ArticleMastheadStyle;
+};
+
 export type Drill = {
   id: string;
   channel: Channel;
@@ -58,6 +92,14 @@ export type Drill = {
   comparison_role?: "scam" | "legit";
   // phone drills with a recorded clip (stock AI voice; business callers only)
   audio?: { src: string; kind: "call" | "outgoing" | "voicemail" };
+  // drills with a video clip (stock AI avatar; business senders only). Any mp4 URL.
+  // captions: URL of a WebVTT file. poster: URL of a still shown before play.
+  video?: { src: string; kind: "video_call" | "ad" | "explainer"; poster?: string; captions?: string };
+  // sponsored post in a social feed, drawn in HTML (no image). Post text is message.body,
+  // page name is message.from_name. Colors are named presets so drill data never holds hex.
+  ad?: FeedAd;
+  // news-style web page (often the page a sponsored post opens), drawn in HTML.
+  article?: NewsArticle;
   message: {
     from_name: string | null;
     from_handle: string;

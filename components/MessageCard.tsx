@@ -2,6 +2,9 @@ import type { Drill } from "@/lib/types";
 import { drillMessage } from "@/lib/drillMessage";
 import { Smartphone } from "lucide-react";
 import CallCard from "./CallCard";
+import VideoCard from "./VideoCard";
+import FeedAdCard from "./FeedAdCard";
+import ArticleCard from "./ArticleCard";
 
 type Props = { drill: Drill };
 
@@ -9,6 +12,15 @@ export default function MessageCard({ drill }: Props) {
   const { channel } = drill;
   const message = drillMessage(drill);
 
+  if (drill.video) {
+    return <VideoCard message={message} video={drill.video} />;
+  }
+  if (drill.ad) {
+    return <FeedAdCard message={message} ad={drill.ad} />;
+  }
+  if (drill.article) {
+    return <ArticleCard message={message} article={drill.article} />;
+  }
   if (channel === "email") {
     return <EmailCard message={message} />;
   }

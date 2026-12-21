@@ -1,0 +1,558 @@
+[
+  {
+    "id": "dm_ad_invest_scam_001",
+    "channel": "dm",
+    "pattern_family": "crypto_investment",
+    "difficulty": 2,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed while you scroll. The banner looks like a news story.",
+    "ad": {
+      "initials": "VL",
+      "avatar_color": "navy",
+      "banner": {
+        "kicker": "BREAKING · EXCLUSIVE INTERVIEW",
+        "headline": "Self-made investor reveals the “loophole” banks don't want you to know",
+        "sub": "“Anyone can do it from their phone in 10 minutes a day”",
+        "style": "news",
+        "chart": true
+      },
+      "link": { "domain": "quantayield-invest.co", "title": "Start with $250 · Guaranteed 12% weekly", "cta": "Sign Up" },
+      "reactions": "2.4K",
+      "comments": "312 comments"
+    },
+    "message": {
+      "from_name": "Victor Lane Wealth",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "I retired at 52. The banks HATE this. My platform turns $250 into a steady weekly income — guaranteed 12% every week. Only 37 spots left for new members today, then I close it. Don't be the one who waited."
+    },
+    "red_flags": [
+      { "id": "guaranteed_returns", "label": "Promises guaranteed 12% every week" },
+      { "id": "spots_left", "label": "\"Only 37 spots left today\" countdown" },
+      { "id": "fake_news_banner", "label": "Ad dressed up as a news story" },
+      { "id": "odd_domain", "label": "Link goes to an unknown .co site" },
+      { "id": "many_reactions", "label": "Lots of likes and comments" }
+    ],
+    "correct_red_flag_ids": ["guaranteed_returns", "spots_left", "fake_news_banner", "odd_domain"],
+    "explanation": {
+      "short": "A fake investment ad. No real investment guarantees 12% a week — that would turn $250 into over $90,000 in a year.",
+      "tells": [
+        "Guaranteed high returns are the signature of investment fraud; real investments carry risk and say so",
+        "\"Only 37 spots left\" is there to stop you from checking first",
+        "The banner imitates a news interview to borrow trust; the 'investor' and photos are often AI-made",
+        "The link goes to a newly made .co site, not a firm you can look up",
+        "Likes and comments can be bought or faked, so they prove nothing either way"
+      ],
+      "safe_move": "Scroll past. If you want to invest, go to a bank or broker you already use, or look up any adviser on your state's securities regulator site before sending money.",
+      "consequence": "Your $250 shows fake 'gains' on a dashboard, so you add more. When you try to withdraw, you're asked for 'fees' and the money never comes back.",
+      "behavioral_reinforcement": "Guaranteed returns plus a countdown is a scam every time. Real investments never promise a fixed weekly profit."
+    },
+    "tags": ["fake_ad", "social_media_ad", "investment_scam", "fake_endorsement", "ai_amplified", "urgency"],
+    "tricks": ["urgency", "authority_impersonation", "social_proof", "lookalike_domain"]
+  },
+  {
+    "id": "dm_ad_invest_legit_001",
+    "channel": "dm",
+    "pattern_family": "crypto_investment",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. You already bank with Harborview.",
+    "ad": {
+      "initials": "HB",
+      "avatar_color": "green",
+      "banner": {
+        "kicker": "HARBORVIEW BANK",
+        "headline": "12-month CD · 4.10% APY",
+        "sub": "Member FDIC · Rates may change · See terms",
+        "style": "brand"
+      },
+      "link": { "domain": "harborviewbank.com", "title": "12-Month CD Rates · Harborview Bank", "cta": "Learn More" },
+      "reactions": "86",
+      "comments": "9 comments"
+    },
+    "message": {
+      "from_name": "Harborview Bank",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "Saving for something big? Our 12-month CD is now 4.10% APY. Open it in the app or at any branch. $500 minimum. FDIC insured. Early withdrawal penalty applies."
+    },
+    "red_flags": [
+      { "id": "guaranteed_returns", "label": "Promises a guaranteed return" },
+      { "id": "urgency", "label": "Pressure to act today" },
+      { "id": "odd_domain", "label": "Link goes to an unfamiliar site" },
+      { "id": "is_an_ad", "label": "It's a paid ad in your feed" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "modest_rate", "label": "Ordinary yearly rate, not weekly profits" },
+      { "id": "fine_print", "label": "States the minimum, penalty and that rates change" },
+      { "id": "known_domain", "label": "Link goes to your own bank's website" },
+      { "id": "app_or_branch", "label": "Lets you open it in the app or a branch" }
+    ],
+    "explanation": {
+      "short": "An ordinary bank ad. The rate is a normal yearly figure, the fine print is there, and it points to the bank you already use.",
+      "tells": [
+        "4.10% a year is in line with what banks pay on CDs; it isn't a too-good-to-be-true weekly promise",
+        "It lists the catches: a $500 minimum and an early withdrawal penalty",
+        "The link goes to harborviewbank.com, your own bank's site",
+        "No countdown or 'spots left' pressure"
+      ],
+      "safe_move": "If you're interested, skip the ad link and open the Harborview app or type the bank's address yourself to check the rate.",
+      "consequence": "Nothing bad: at worst you miss a decent savings rate.",
+      "behavioral_reinforcement": "Real financial ads show modest yearly rates and their fine print. Going through your bank's own app is always a safe way to check."
+    },
+    "tags": ["fake_ad", "social_media_ad", "bank", "savings", "legitimate"]
+  },
+  {
+    "id": "dm_ad_store_scam_001",
+    "channel": "dm",
+    "pattern_family": "fake_store",
+    "difficulty": 2,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. You've never heard of this store before.",
+    "ad": {
+      "initials": "MP",
+      "avatar_color": "orange",
+      "followers": "Page created 3 weeks ago",
+      "banner": {
+        "kicker": "CLOSING FOREVER · LAST DAYS",
+        "headline": "Everything must go — 90% OFF the whole store",
+        "sub": "Solid wood rocking chair $29 · Leather sofa $59",
+        "style": "product"
+      },
+      "link": { "domain": "maplepine-outlet.shop", "title": "Final Clearance · Ends at Midnight", "cta": "Shop Now" },
+      "reactions": "5.1K",
+      "comments": "1.3K comments"
+    },
+    "message": {
+      "from_name": "Maple & Pine Home Goods",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "After 32 years, our family store is closing its doors for good. 😢 Thank you for your loyalty. We'd rather our furniture go to good homes than sit in a warehouse, so EVERYTHING is 90% off until midnight. Free shipping. Once it's gone, it's gone."
+    },
+    "red_flags": [
+      { "id": "absurd_discount", "label": "90% off: a $59 leather sofa" },
+      { "id": "new_page", "label": "\"32 years\" but the page is 3 weeks old" },
+      { "id": "odd_domain", "label": "Shop is on a .shop site you don't know" },
+      { "id": "midnight_deadline", "label": "Sale \"ends at midnight\"" },
+      { "id": "sad_story", "label": "Emotional family-closing story" }
+    ],
+    "correct_red_flag_ids": ["absurd_discount", "new_page", "odd_domain", "midnight_deadline"],
+    "explanation": {
+      "short": "A fake store. The prices are impossible, the page is brand new despite claiming 32 years, and the shop lives on an odd .shop address.",
+      "tells": [
+        "A real leather sofa can't be sold for $59 with free shipping, even at a closing sale",
+        "A 32-year-old family business wouldn't have a page made 3 weeks ago",
+        "maplepine-outlet.shop isn't a site you can find any history for",
+        "A midnight deadline pushes you to buy before you look it up",
+        "The sad goodbye story is there to make you want to help"
+      ],
+      "safe_move": "Don't click. Search the store's name plus \"reviews\" or \"scam\" in a new window. If you can't find a real address and years of history, skip it.",
+      "consequence": "Nothing arrives, or a cheap trinket does. Your card number is now in a scammer's hands and may be charged again.",
+      "behavioral_reinforcement": "\"Closing forever, 90% off\" from a store you've never heard of is a fake shop. Check how old the page is before you buy."
+    },
+    "tags": ["fake_ad", "social_media_ad", "fake_store", "online_shopping", "urgency"],
+    "tricks": ["urgency", "emotional_leverage", "lookalike_domain", "social_proof"]
+  },
+  {
+    "id": "dm_ad_store_legit_001",
+    "channel": "dm",
+    "pattern_family": "fake_store",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. You've shopped at Brightwater's store at the mall for years.",
+    "ad": {
+      "initials": "BO",
+      "avatar_color": "teal",
+      "followers": "48K followers",
+      "banner": {
+        "kicker": "WINTER SALE",
+        "headline": "25% off coats and boots",
+        "sub": "Through Jan 5 · Online and in stores · Exclusions apply",
+        "style": "product"
+      },
+      "link": { "domain": "brightwateroutfitters.com", "title": "Winter Sale · Brightwater Outfitters", "cta": "Shop Now" },
+      "reactions": "640",
+      "comments": "58 comments"
+    },
+    "message": {
+      "from_name": "Brightwater Outfitters",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "Bundle up for less. Take 25% off coats and boots through January 5, online and in our stores. Free returns in store. Clearance items excluded."
+    },
+    "red_flags": [
+      { "id": "deadline", "label": "Sale has an end date" },
+      { "id": "odd_domain", "label": "Link goes to an unfamiliar site" },
+      { "id": "absurd_discount", "label": "Discount too good to be true" },
+      { "id": "shop_now", "label": "Has a \"Shop Now\" button" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "normal_discount", "label": "Ordinary 25% seasonal discount" },
+      { "id": "known_domain", "label": "Link is the store's usual website" },
+      { "id": "exclusions_listed", "label": "Lists exclusions and a weeks-long window" },
+      { "id": "in_store_returns", "label": "Free returns at stores you know" }
+    ],
+    "explanation": {
+      "short": "A normal seasonal sale from a store you know. The discount is ordinary, it runs for weeks, and it points to the store's usual website.",
+      "tells": [
+        "25% off is a typical sale, not a fire-sale fantasy",
+        "The sale runs for weeks, so there's no midnight pressure",
+        "brightwateroutfitters.com is the same site the store has always used",
+        "Returns at physical stores you've been to are hard for a fake shop to offer"
+      ],
+      "safe_move": "If you want to shop, type the store's address yourself or use its app, and the sale will be there too.",
+      "consequence": "Nothing bad: you just miss a sale on a winter coat.",
+      "behavioral_reinforcement": "A familiar store, an ordinary discount and a real end date weeks away is what a normal sale looks like."
+    },
+    "tags": ["fake_ad", "social_media_ad", "online_shopping", "retail", "legitimate"]
+  },
+  {
+    "id": "dm_ad_health_scam_001",
+    "channel": "dm",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. Lately you've been worried about forgetting names.",
+    "ad": {
+      "initials": "NV",
+      "avatar_color": "purple",
+      "banner": {
+        "kicker": "DOCTOR-APPROVED BREAKTHROUGH",
+        "headline": "“I've never seen memory come back this fast” — Dr. Ellen Marsh",
+        "sub": "NeuroVita Focus · Results in 7 days or less",
+        "style": "news"
+      },
+      "link": { "domain": "neurovita-trial.top", "title": "Claim Your FREE Bottle · Just Pay $4.95 Shipping", "cta": "Get Offer" },
+      "reactions": "8.7K",
+      "comments": "2.2K comments"
+    },
+    "message": {
+      "from_name": "NeuroVita Health",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "Doctors are stunned. This one gummy reverses memory loss in 7 days — no prescription needed. Watch Dr. Marsh explain why drug companies want it banned. Your first bottle is FREE, you only pay $4.95 shipping. Supplies are limited."
+    },
+    "red_flags": [
+      { "id": "miracle_claim", "label": "\"Reverses memory loss in 7 days\"" },
+      { "id": "free_trial_shipping", "label": "\"Free bottle, just pay shipping\"" },
+      { "id": "doctor_endorsement", "label": "Doctor quote you can't check" },
+      { "id": "odd_domain", "label": "Link goes to a .top trial site" },
+      { "id": "they_want_it_banned", "label": "\"Drug companies want it banned\"" }
+    ],
+    "correct_red_flag_ids": ["miracle_claim", "free_trial_shipping", "doctor_endorsement", "odd_domain", "they_want_it_banned"],
+    "explanation": {
+      "short": "A miracle-cure ad with a hidden subscription. The 'free trial' signs you up for monthly charges buried in the fine print.",
+      "tells": [
+        "No pill or gummy reverses memory loss in a week; real treatments don't advertise like this",
+        "\"Free, just pay shipping\" usually enrolls you in a costly monthly plan",
+        "The 'doctor' quote and video may be an AI-made face and voice, or a real doctor's face used without permission",
+        "neurovita-trial.top is a throwaway address, not a pharmacy or company you can look up",
+        "\"They want it banned\" is a classic line to make you distrust real medical advice"
+      ],
+      "safe_move": "Scroll past. Talk to your own doctor about memory worries. If you already ordered, call your card company to block future charges.",
+      "consequence": "You pay $4.95, then $89 a month starts coming out of your card. Cancelling is made nearly impossible.",
+      "behavioral_reinforcement": "\"Free trial, just pay shipping\" for a miracle product is a subscription trap. Health questions go to your own doctor."
+    },
+    "tags": ["fake_ad", "social_media_ad", "health_scam", "subscription_trap", "fake_endorsement", "ai_amplified"],
+    "tricks": ["authority_impersonation", "small_dollar_bait", "emotional_leverage", "urgency"]
+  },
+  {
+    "id": "dm_ad_health_legit_001",
+    "channel": "dm",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. Corner Oak Pharmacy is where you fill your prescriptions.",
+    "ad": {
+      "initials": "CO",
+      "avatar_color": "red",
+      "followers": "12K followers",
+      "banner": {
+        "kicker": "CORNER OAK PHARMACY",
+        "headline": "Flu shots are here",
+        "sub": "Walk in or book ahead · Most insurance accepted",
+        "style": "brand"
+      },
+      "link": { "domain": "corneroakpharmacy.com", "title": "Book a Flu Shot · Corner Oak Pharmacy", "cta": "Book Now" },
+      "reactions": "210",
+      "comments": "17 comments"
+    },
+    "message": {
+      "from_name": "Corner Oak Pharmacy",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "Flu season is here. Get your flu shot at any Corner Oak Pharmacy — walk in or book a time in our app. No cost with most insurance plans. Ages 65+, ask your pharmacist about the higher-dose option."
+    },
+    "red_flags": [
+      { "id": "miracle_claim", "label": "Makes a miracle health claim" },
+      { "id": "free_trial_shipping", "label": "\"Free, just pay shipping\"" },
+      { "id": "health_ad", "label": "Health ad in your feed" },
+      { "id": "odd_domain", "label": "Link goes to an unfamiliar site" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "ordinary_service", "label": "An everyday service, no miracle claims" },
+      { "id": "your_pharmacy", "label": "From the pharmacy you already use" },
+      { "id": "known_domain", "label": "Link is the pharmacy's own website" },
+      { "id": "ask_pharmacist", "label": "Tells you to ask your pharmacist" }
+    ],
+    "explanation": {
+      "short": "A normal pharmacy reminder. It offers an ordinary service, makes no miracle claims, and sends you to your pharmacist.",
+      "tells": [
+        "Flu shots are a routine service, not a 'breakthrough'",
+        "It points you to a person you can ask: your pharmacist",
+        "Payment goes through your insurance at the counter, not a card number typed into a trial page",
+        "corneroakpharmacy.com is the site of the store you already use"
+      ],
+      "safe_move": "Book through the pharmacy's app or walk in. You don't need to use the ad's link.",
+      "consequence": "Nothing bad: at most you skip a flu shot reminder.",
+      "behavioral_reinforcement": "Real health ads offer ordinary services and send you to a pharmacist or doctor, not a 'free trial' checkout."
+    },
+    "tags": ["fake_ad", "social_media_ad", "health", "pharmacy", "legitimate"]
+  },
+  {
+    "id": "dm_ad_benefits_scam_001",
+    "channel": "dm",
+    "pattern_family": "government_impersonation",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. You're over 65.",
+    "ad": {
+      "initials": "SB",
+      "avatar_color": "navy",
+      "followers": "319 followers",
+      "banner": {
+        "kicker": "NEW FOR 2027 · SENIORS 64+",
+        "headline": "Unclaimed $900 grocery allowance — check if you qualify",
+        "sub": "Takes 30 seconds · Most people never claim it",
+        "style": "notice"
+      },
+      "link": { "domain": "benefitcheck-2027.top", "title": "Check Eligibility Now · Free", "cta": "Check Now" },
+      "reactions": "3.9K",
+      "comments": "880 comments"
+    },
+    "message": {
+      "from_name": "Senior Benefits Help Center",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "ATTENTION SENIORS: The government just approved a $900 grocery allowance card for Americans over 64 — but millions haven't claimed theirs. Tap below, enter your benefits ID and date of birth, and see your amount in 30 seconds. Deadline is this Friday."
+    },
+    "red_flags": [
+      { "id": "free_money", "label": "\"Unclaimed\" free money for seniors" },
+      { "id": "asks_for_id", "label": "Asks for your benefits ID and birth date" },
+      { "id": "not_gov_site", "label": "Link is a .top site, not a .gov site" },
+      { "id": "vague_sender", "label": "Vague 'help center', not an agency" },
+      { "id": "friday_deadline", "label": "\"Deadline is this Friday\"" }
+    ],
+    "correct_red_flag_ids": ["free_money", "asks_for_id", "not_gov_site", "vague_sender", "friday_deadline"],
+    "explanation": {
+      "short": "A fake benefits ad. It's built to collect your benefits ID and birth date so scammers can steal your identity or benefits.",
+      "tells": [
+        "Government benefits are not announced through 'check your eligibility' ads from unnamed help centers",
+        "Your benefits ID plus birth date is exactly what a thief needs",
+        "Real government sites end in .gov; benefitcheck-2027.top does not",
+        "\"Senior Benefits Help Center\" names no agency at all",
+        "A Friday deadline is meant to rush you past checking"
+      ],
+      "safe_move": "Don't tap. If you want to know about benefits, call the number on your benefits card or ask your local office on aging.",
+      "consequence": "Your ID number and birth date are used to open accounts in your name or redirect your benefits, and you start getting scam calls 'about your claim'.",
+      "behavioral_reinforcement": "\"Unclaimed benefits, check eligibility\" ads that ask for your ID are fishing. Real benefit sites end in .gov, and you can go there yourself."
+    },
+    "tags": ["fake_ad", "social_media_ad", "government_scam", "identity_theft", "seniors", "urgency"],
+    "tricks": ["authority_impersonation", "credential_harvest", "urgency", "lookalike_domain"]
+  },
+  {
+    "id": "dm_ad_benefits_legit_001",
+    "channel": "dm",
+    "pattern_family": "government_impersonation",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed in early October. You live in Lakeland County and you're 67.",
+    "ad": {
+      "initials": "LC",
+      "avatar_color": "teal",
+      "followers": "22K followers",
+      "banner": {
+        "kicker": "LAKELAND COUNTY OFFICE ON AGING",
+        "headline": "Health plan open enrollment: Oct 15 – Dec 7",
+        "sub": "Free, unbiased counseling · By phone or in person",
+        "style": "notice"
+      },
+      "link": { "domain": "lakelandcounty.gov", "title": "Free Plan Counseling · Office on Aging", "cta": "Learn More" },
+      "reactions": "140",
+      "comments": "23 comments"
+    },
+    "message": {
+      "from_name": "Lakeland County Office on Aging",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "Open enrollment for senior health plans runs October 15 through December 7. Our trained volunteers can help you compare plans for free — by phone or at the Lakeland Senior Center. We will never call you to ask for your ID number. Visit lakelandcounty.gov/aging or call the number in your county guide."
+    },
+    "red_flags": [
+      { "id": "free_money", "label": "Offers free money" },
+      { "id": "asks_for_id", "label": "Asks for your ID number" },
+      { "id": "deadline", "label": "Mentions a deadline" },
+      { "id": "gov_ad", "label": "A government office running an ad" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "gov_domain", "label": "Link goes to a .gov site" },
+      { "id": "named_agency", "label": "Names a real local office and center" },
+      { "id": "no_info_asked", "label": "Says they'll never ask for your ID" },
+      { "id": "known_dates", "label": "Yearly dates, not a 'this Friday' rush" }
+    ],
+    "explanation": {
+      "short": "A real public-service notice. It names a specific county office, points to a .gov site, and asks you for nothing.",
+      "tells": [
+        "lakelandcounty.gov ends in .gov, which only government bodies can use",
+        "It names a specific office and a senior center you can visit",
+        "It says outright that they won't ask for your ID number",
+        "The dates are a yearly enrollment window, not a made-up Friday deadline",
+        "It offers help comparing plans, not free cash"
+      ],
+      "safe_move": "If you want help, type lakelandcounty.gov yourself or call the number in your printed county guide.",
+      "consequence": "Nothing bad: ignoring it just means you might miss free help choosing a plan.",
+      "behavioral_reinforcement": "Real public notices name the office, use a .gov address and never ask for your ID in an ad. You can always go to the .gov site yourself."
+    },
+    "tags": ["fake_ad", "social_media_ad", "government", "seniors", "legitimate"]
+  },
+  {
+    "id": "dm_ad_giveaway_scam_001",
+    "channel": "dm",
+    "pattern_family": "prize_lottery",
+    "difficulty": 2,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. Wanderline RV is a camper maker you've heard of.",
+    "ad": {
+      "initials": "WR",
+      "avatar_color": "green",
+      "followers": "212 followers",
+      "banner": {
+        "kicker": "GIVEAWAY · 500 CAMPERS",
+        "headline": "We're giving away 500 brand-new campers!",
+        "sub": "Can't be sold with tiny scuffs — they're yours instead",
+        "style": "giveaway"
+      },
+      "link": { "domain": "wanderline-claim.top", "title": "Claim Your Camper · Small Delivery Fee", "cta": "Claim Now" },
+      "reactions": "18K",
+      "comments": "9.4K comments"
+    },
+    "message": {
+      "from_name": "Wanderline RV Giveaway Officiall",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "We have 500 campers that can't be sold because of tiny scuffs, so we're GIVING THEM AWAY! 🚐 To enter: 1) Share this post 2) Comment \"DONE\" 3) Claim yours at the link below. Winners just cover a small delivery fee. Ends tonight!"
+    },
+    "red_flags": [
+      { "id": "lookalike_page", "label": "Misspelled \"Officiall\" copycat page" },
+      { "id": "tiny_following", "label": "Only 212 followers for a big brand" },
+      { "id": "share_comment", "label": "\"Share and comment DONE\" to enter" },
+      { "id": "delivery_fee", "label": "Winners pay a \"delivery fee\"" },
+      { "id": "odd_domain", "label": "Claim link is a .top site" },
+      { "id": "big_numbers", "label": "Thousands of comments" }
+    ],
+    "correct_red_flag_ids": ["lookalike_page", "tiny_following", "share_comment", "delivery_fee", "odd_domain"],
+    "explanation": {
+      "short": "A copycat giveaway page. Real companies don't give away 500 campers, and real prizes never cost a 'delivery fee'.",
+      "tells": [
+        "\"Officiall\" with a typo and 212 followers is not a real company's page",
+        "\"Share and comment\" spreads the scam to your friends and marks you as an easy target",
+        "Any prize you have to pay to receive is not a prize",
+        "The claim link is wanderline-claim.top, not the company's own website",
+        "Thousands of 'DONE' comments come from fooled people and fake accounts"
+      ],
+      "safe_move": "Don't share, comment or click. If you're curious, go to the company's real website yourself and look for the giveaway there.",
+      "consequence": "You pay a $150 'delivery fee' for a camper that doesn't exist, and your card details are stolen. Your comment puts you on a list for more scams.",
+      "behavioral_reinforcement": "If a prize needs a fee, it's a scam. Check the page's name spelling and follower count before you share anything."
+    },
+    "tags": ["fake_ad", "social_media_ad", "prize_scam", "giveaway", "impersonation", "advance_fee"],
+    "tricks": ["advance_fee", "authority_impersonation", "social_proof", "urgency", "lookalike_domain"]
+  },
+  {
+    "id": "dm_ad_giveaway_legit_001",
+    "channel": "dm",
+    "pattern_family": "prize_lottery",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "This sponsored post shows up in your social media feed. Hillside Hardware is the store in your town you've used for years.",
+    "ad": {
+      "initials": "HH",
+      "avatar_color": "red",
+      "followers": "4,800 followers",
+      "banner": {
+        "kicker": "HOLIDAY GIVEAWAY",
+        "headline": "Win a $250 Hillside Hardware gift card",
+        "sub": "No purchase necessary · Winner drawn Jan 15",
+        "style": "giveaway"
+      },
+      "link": { "domain": "hillsidehardware.com", "title": "Enter + Official Rules · Hillside Hardware", "cta": "Enter" },
+      "reactions": "320",
+      "comments": "71 comments"
+    },
+    "message": {
+      "from_name": "Hillside Hardware",
+      "from_handle": "Sponsored post",
+      "subject": null,
+      "body": "Happy holidays from all of us at Hillside! Enter to win one of three $250 gift cards — online or at the register, no purchase necessary. One entry per person. Winners drawn January 15 and contacted by phone; you can pick up your card in the store. Official rules at hillsidehardware.com/rules."
+    },
+    "red_flags": [
+      { "id": "prize_offer", "label": "Offers a prize" },
+      { "id": "delivery_fee", "label": "Winners pay a fee" },
+      { "id": "share_comment", "label": "Must share and comment to enter" },
+      { "id": "contacted_by_phone", "label": "Winners are contacted by phone" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "no_purchase", "label": "No purchase or fee needed" },
+      { "id": "official_rules", "label": "Official rules on the store's own site" },
+      { "id": "modest_prize", "label": "Modest prize: three $250 gift cards" },
+      { "id": "pickup_in_store", "label": "Prize picked up at the store you know" }
+    ],
+    "explanation": {
+      "short": "A real local giveaway. The prize is modest, entry is free, the rules are posted on the store's own site, and you collect it in person.",
+      "tells": [
+        "Three $250 gift cards is a believable prize for a local store",
+        "No purchase, no fee, no 'share and comment' requirement",
+        "Official rules live on hillsidehardware.com, the store's usual site",
+        "Winners pick up the prize at the store, so there's nothing to pay or ship",
+        "The page has years of followers that fit a town hardware store"
+      ],
+      "safe_move": "Enter if you like, at the register or on the store's site. If someone calls saying you won and asks for money, hang up and call the store.",
+      "consequence": "Nothing bad: at most you skip a chance at a gift card.",
+      "behavioral_reinforcement": "A real giveaway has posted rules, costs nothing to enter or claim, and comes from a page whose name and history you recognize."
+    },
+    "tags": ["fake_ad", "social_media_ad", "giveaway", "local_business", "legitimate"]
+  }
+]

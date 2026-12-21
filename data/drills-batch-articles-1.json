@@ -1,0 +1,376 @@
+[
+  {
+    "id": "dm_article_invest_scam_001",
+    "channel": "dm",
+    "pattern_family": "crypto_investment",
+    "difficulty": 2,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "You tapped a sponsored post in your feed (Victor Lane's \"loophole\" ad) and it opened this page.",
+    "article": {
+      "outlet": "The Nationl Money Report",
+      "domain": "nationalmoneyreport.news-today.online/exclusive/victor-lane",
+      "section": "Exclusive Interview",
+      "headline": "Victor Lane Reveals the Platform That Made His Viewers Rich — And the Banks Are Furious",
+      "dek": "In a rare interview, the self-made investor explains how ordinary people turn $250 into a steady weekly income.",
+      "byline": "By Staff Reporter",
+      "date": "Updated today",
+      "pull_quote": {
+        "text": "I've never lost a week on QuantaYield. You get 12% every single week, guaranteed.",
+        "who": "Victor Lane"
+      },
+      "comments": [
+        { "name": "Linda R.", "text": "I started with $250 last month and just withdrew $1,900! Thank you Victor!!", "likes": "1.2K" },
+        { "name": "Gary T.", "text": "I was skeptical but it really works. Best decision I ever made!!", "likes": "980" },
+        { "name": "Pam W.", "text": "Signed up 3 weeks ago, already paid off my car. It really works!!", "likes": "876" }
+      ],
+      "signup": {
+        "title": "Register now. Only 37 spots left today",
+        "fields": ["First and last name", "Email address", "Phone number"],
+        "cta": "Start Earning · Minimum deposit $250",
+        "fine_print": "A personal account manager will call you within 15 minutes to activate your account."
+      },
+      "masthead_style": "business"
+    },
+    "message": {
+      "from_name": "The Nationl Money Report",
+      "from_handle": "nationalmoneyreport.news-today.online",
+      "subject": null,
+      "body": "Victor Lane retired at 52. Now he says anyone can do the same from a phone, and the banks are trying to stop him.\n\n\"Most people think investing is only for the rich,\" Lane told us. \"With QuantaYield, the computer does the trading for you. I've never lost a week.\"\n\nOur reporter tested the platform with $250. After seven days the account showed $280. After one month, it showed more than $500.\n\nA major bank called Lane's live interview \"dangerous\" and asked for it to be taken down. We're publishing it anyway.\n\nLane says he is only opening a few spots each day so the system isn't overloaded. Readers of this article can register below. A minimum deposit of $250 is required to activate your account."
+    },
+    "red_flags": [
+      { "id": "guaranteed_returns", "label": "\"12% every single week, guaranteed\"" },
+      { "id": "odd_domain", "label": "Address is a .online site, not a known paper" },
+      { "id": "misspelled_masthead", "label": "Paper's name is misspelled: \"Nationl\"" },
+      { "id": "same_comments", "label": "Comments all sound alike and gush" },
+      { "id": "deposit_form", "label": "Sign-up form wants a $250 deposit and your phone" },
+      { "id": "spots_left", "label": "\"Only 37 spots left today\"" },
+      { "id": "has_reporter", "label": "Says a reporter tested it" }
+    ],
+    "correct_red_flag_ids": ["guaranteed_returns", "odd_domain", "misspelled_masthead", "same_comments", "deposit_form", "spots_left"],
+    "explanation": {
+      "short": "A fake news page made to sell a fake investment. It's the second step of the Victor Lane ad: the 'article' exists only to get you to the deposit form.",
+      "tells": [
+        "No real investment guarantees 12% a week; real news stories about investing talk about risk",
+        "The address is nationalmoneyreport.news-today.online, not a newspaper you can look up",
+        "The paper's own name is misspelled at the top: \"Nationl\"",
+        "The comments all say the same thing with the same exclamation marks; they're written by the scammers",
+        "A news article doesn't end with a sign-up form that takes your money and phone number",
+        "\"Staff Reporter\" and \"Updated today\" are vague on purpose; the 'interview' quotes may be AI-made"
+      ],
+      "safe_move": "Close the page. Don't type anything into the form. If you're curious about an investment, look it up yourself on your state securities regulator's site or ask a bank you already use.",
+      "consequence": "Within minutes a 'personal account manager' calls, pushes you to deposit more, and shows fake profits. Withdrawals never come through.",
+      "behavioral_reinforcement": "A news story that ends in a deposit form is an ad in disguise. Real reporting never asks you to sign up and send money."
+    },
+    "tags": ["fake_article", "fake_news", "investment_scam", "fake_endorsement", "ai_amplified", "urgency"],
+    "tricks": ["authority_impersonation", "social_proof", "urgency", "lookalike_domain"]
+  },
+  {
+    "id": "dm_article_health_scam_001",
+    "channel": "dm",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "You tapped a sponsored post about a memory gummy in your feed and it opened this page.",
+    "article": {
+      "outlet": "Health & Wellness Daily Report",
+      "domain": "neurovita-trial.top/health-news/dr-marsh-memory",
+      "section": "Health Breakthrough",
+      "headline": "Doctor's Memory Discovery Has Drug Companies Scrambling",
+      "dek": "Dr. Ellen Marsh says one daily gummy brought back her patients' memory in as little as 7 days.",
+      "byline": "By Health Desk",
+      "date": "Updated today",
+      "pull_quote": {
+        "text": "I've never seen memory come back this fast. My patients were remembering names again within a week.",
+        "who": "Dr. Ellen Marsh"
+      },
+      "comments": [
+        { "name": "Barbara K.", "text": "I take it every morning and my memory is better than when I was 40!", "likes": "2.3K" },
+        { "name": "Ron D.", "text": "My wife noticed a difference in 5 days. Amazing product!", "likes": "1.9K" },
+        { "name": "Carol S.", "text": "Better than anything my doctor ever gave me. Amazing!", "likes": "1.7K" }
+      ],
+      "signup": {
+        "title": "Claim your FREE bottle (limited supply)",
+        "fields": ["Full name", "Shipping address", "Card number (for $4.95 shipping)"],
+        "cta": "Rush My Free Bottle",
+        "fine_print": "By claiming, you join the NeuroVita Club and will be billed $89.95 every 30 days until you cancel."
+      },
+      "masthead_style": "tabloid"
+    },
+    "message": {
+      "from_name": "Health & Wellness Daily Report",
+      "from_handle": "neurovita-trial.top",
+      "subject": null,
+      "body": "For years, forgetting names and misplacing keys was written off as \"just getting older.\" Dr. Ellen Marsh says that's no longer true.\n\nIn her clinic, patients who took one NeuroVita Focus gummy a day said their memory improved in as little as 7 days. \"It's the most exciting thing I've seen in 30 years of practice,\" she says.\n\nBig drug companies are not happy. A gummy that costs pennies to make could replace expensive prescriptions, and some want it pulled from the market.\n\nTo get the word out, the makers are giving readers a FREE bottle. You only pay $4.95 shipping. Supplies are limited, and the offer may end at any time."
+    },
+    "red_flags": [
+      { "id": "product_domain", "label": "The \"news\" page is on the product's own .top site" },
+      { "id": "miracle_claim", "label": "Memory restored in 7 days" },
+      { "id": "hidden_subscription", "label": "Fine print: $89.95 every 30 days" },
+      { "id": "card_for_free", "label": "Wants your card number for a \"free\" bottle" },
+      { "id": "same_comments", "label": "Comments all gush in the same way" },
+      { "id": "they_want_it_banned", "label": "\"Drug companies\" want it pulled" },
+      { "id": "doctor_quote", "label": "Quotes a doctor" }
+    ],
+    "correct_red_flag_ids": ["product_domain", "miracle_claim", "hidden_subscription", "card_for_free", "same_comments", "they_want_it_banned"],
+    "explanation": {
+      "short": "A product ad dressed up as health news. The page lives on the seller's own trial site and the 'free' bottle starts an $89.95 monthly charge.",
+      "tells": [
+        "Look at the address: neurovita-trial.top is the seller's site, not a news outlet",
+        "No gummy restores memory in a week; real health news says what the studies actually showed",
+        "The fine print under the button signs you up for $89.95 every 30 days",
+        "A free sample that needs your card number isn't free",
+        "The 'doctor' and her quotes can't be checked and may be AI-made; the comments are all the same cheerful voice"
+      ],
+      "safe_move": "Close the page without entering anything. Bring memory worries to your own doctor. If you already ordered, call your card company and ask them to block future charges.",
+      "consequence": "You pay $4.95, then $89.95 a month comes out of your card. The cancel number rings and rings.",
+      "behavioral_reinforcement": "Check the address bar: a 'news' story on the seller's own site is an ad. A free trial that wants your card is a subscription."
+    },
+    "tags": ["fake_article", "fake_news", "health_scam", "subscription_trap", "fake_endorsement", "ai_amplified"],
+    "tricks": ["authority_impersonation", "small_dollar_bait", "social_proof", "urgency"]
+  },
+  {
+    "id": "dm_article_benefits_scam_001",
+    "channel": "dm",
+    "pattern_family": "government_impersonation",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "You tapped a sponsored post about a \"$900 grocery allowance\" in your feed and it opened this page. You're over 65.",
+    "article": {
+      "outlet": "Senior Benefits News",
+      "domain": "seniorbenefits-news.benefitcheck-2027.top",
+      "section": "Breaking",
+      "headline": "Seniors Over 64 Can Now Claim a $900 Grocery Allowance — Most Haven't Yet",
+      "dek": "The new card is loaded every month. Here's how to see if you qualify before Friday's deadline.",
+      "byline": "By News Team",
+      "date": "Updated today",
+      "comments": [
+        { "name": "Dorothy M.", "text": "I just checked and I got $900! Thank you for sharing!!", "likes": "642" },
+        { "name": "Frank L.", "text": "Got my card in the mail already. Everyone over 64 should do this!!", "likes": "511" },
+        { "name": "Joan P.", "text": "Thank you! I qualified in 30 seconds!!", "likes": "498" }
+      ],
+      "signup": {
+        "title": "Check your eligibility now",
+        "fields": ["Full name", "Date of birth", "Benefits ID number", "Phone number"],
+        "cta": "See My Amount",
+        "fine_print": "Deadline: this Friday. Unclaimed funds are returned to the government."
+      },
+      "masthead_style": "local"
+    },
+    "message": {
+      "from_name": "Senior Benefits News",
+      "from_handle": "benefitcheck-2027.top",
+      "subject": null,
+      "body": "Millions of Americans over 64 are missing out on a new grocery allowance card worth up to $900, according to a benefits expert we spoke with.\n\nThe card can be used at most grocery stores and is reloaded each month. But the program isn't being advertised, and most seniors have never heard of it.\n\n\"Officials don't want everyone to claim it,\" said one benefits adviser. \"If you don't check, you simply won't get it.\"\n\nChecking takes about 30 seconds. Enter your name, date of birth and benefits ID below to see your amount. The deadline for this round is Friday, and unclaimed money goes back to the government."
+    },
+    "red_flags": [
+      { "id": "not_gov_site", "label": "Address ends in .top, not .gov" },
+      { "id": "asks_for_id", "label": "Form wants your benefits ID and birth date" },
+      { "id": "no_agency", "label": "No agency named, just \"officials\" and an \"expert\"" },
+      { "id": "friday_deadline", "label": "\"Deadline this Friday\"" },
+      { "id": "same_comments", "label": "Comments all say the same thing" },
+      { "id": "secret_program", "label": "\"The program isn't being advertised\"" },
+      { "id": "news_layout", "label": "Looks like a local news site" }
+    ],
+    "correct_red_flag_ids": ["not_gov_site", "asks_for_id", "no_agency", "friday_deadline", "same_comments", "secret_program"],
+    "explanation": {
+      "short": "A fake news page built to collect your benefits ID and birth date. There is no secret $900 grocery card.",
+      "tells": [
+        "The address is benefitcheck-2027.top, the same throwaway site as the ad, not a .gov site",
+        "Real benefits are run by a named agency; this page names none",
+        "Your benefits ID plus birth date is what an identity thief needs",
+        "A 'secret' program with a Friday deadline is meant to rush you",
+        "The comments are all thank-yous with double exclamation marks, written by the same people"
+      ],
+      "safe_move": "Close the page. If you want to know about benefits, call the number on your own benefits card or your local office on aging.",
+      "consequence": "Your ID and birth date are used to redirect your benefits or open accounts in your name, and you start getting calls 'about your claim'.",
+      "behavioral_reinforcement": "A news story that asks for your benefits ID is a trap. Real benefits come from a named agency on a .gov site you go to yourself."
+    },
+    "tags": ["fake_article", "fake_news", "government_scam", "identity_theft", "seniors", "urgency"],
+    "tricks": ["authority_impersonation", "credential_harvest", "urgency", "social_proof"]
+  },
+  {
+    "id": "dm_article_savings_legit_001",
+    "channel": "dm",
+    "pattern_family": "crypto_investment",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "You open this article from the news section of your phone. You get the Midland Daily Ledger delivered on Sundays.",
+    "article": {
+      "outlet": "Midland Daily Ledger",
+      "domain": "midlanddailyledger.com/business/personal-finance",
+      "section": "Personal Finance",
+      "headline": "CD rates tick up again. Here's what savers should know",
+      "dek": "Some local banks now pay over 4% on one-year CDs, but experts say to read the fine print.",
+      "byline": "By Dana Okafor, Business Reporter",
+      "date": "Dec 19, 2026",
+      "pull_quote": {
+        "text": "A CD is a good fit for money you won't need for a year. It's not a way to get rich.",
+        "who": "Rosa Whitfield, economist, Midland State University"
+      },
+      "masthead_style": "classic"
+    },
+    "message": {
+      "from_name": "Midland Daily Ledger",
+      "from_handle": "midlanddailyledger.com",
+      "subject": null,
+      "body": "Savers are getting a little more for their money this winter. Several banks in the Midland area raised their one-year certificate of deposit rates this month, with a few now paying just over 4% a year.\n\n\"That's welcome news for people who keep money in savings,\" said Rosa Whitfield, an economist at Midland State University. \"But rates can fall again, and you usually pay a penalty if you take the money out early.\"\n\nWhitfield suggests comparing rates at banks and credit unions you already use, and checking that any account is federally insured.\n\nShe also warned readers to be wary of ads promising much higher returns. \"If someone promises 10% a week, that isn't a savings product. That's a scam.\""
+    },
+    "red_flags": [
+      { "id": "guaranteed_returns", "label": "Promises guaranteed returns" },
+      { "id": "deposit_form", "label": "Asks you to sign up and deposit money" },
+      { "id": "odd_domain", "label": "Web address you don't recognize" },
+      { "id": "expert_quote", "label": "Quotes an expert you've never heard of" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "known_paper", "label": "Your own local paper's .com site" },
+      { "id": "modest_rates", "label": "Ordinary rates, with risks and penalties" },
+      { "id": "named_reporter", "label": "Named reporter and a real date" },
+      { "id": "no_form", "label": "No sign-up form or company to buy from" }
+    ],
+    "explanation": {
+      "short": "An ordinary money article. It reports modest yearly rates, explains the catches, and sends you to banks you already use.",
+      "tells": [
+        "midlanddailyledger.com is the site of the paper you already get",
+        "About 4% a year is a normal CD rate, and the article says rates can fall",
+        "It names the reporter, the date and the economist's university",
+        "There's no sign-up form, no product to buy and no deadline",
+        "It even warns readers about too-good-to-be-true investment ads"
+      ],
+      "safe_move": "Nothing to avoid. If you want a CD, check rates in your own bank's app or at a branch.",
+      "consequence": "Nothing bad: it's just information.",
+      "behavioral_reinforcement": "Real news about money gives modest numbers, names its sources and sells you nothing. No form, no deposit, no deadline."
+    },
+    "tags": ["fake_article", "news", "savings", "bank", "legitimate"]
+  },
+  {
+    "id": "dm_article_flu_legit_001",
+    "channel": "dm",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "You open this story from the local news section of your phone. You live in Harbor County.",
+    "article": {
+      "outlet": "The Harbor Gazette",
+      "domain": "harborgazette.com/local/health",
+      "section": "Local · Health",
+      "headline": "Flu cases rising in Harbor County; free shots offered at library clinics",
+      "dek": "The county health department will hold walk-in clinics on three Saturdays in January.",
+      "byline": "By Marcus Bell",
+      "date": "Dec 18, 2026",
+      "comments": [
+        { "name": "Elaine Fortier", "text": "Do I need to bring my insurance card if I have one?", "likes": "4" },
+        { "name": "Tom Reyes", "text": "Went last year. Long line but the nurses were great.", "likes": "11" },
+        { "name": "J. Hammond", "text": "Wish they had a weekday option for people who work Saturdays.", "likes": "7" }
+      ],
+      "masthead_style": "local"
+    },
+    "message": {
+      "from_name": "The Harbor Gazette",
+      "from_handle": "harborgazette.com",
+      "subject": null,
+      "body": "Flu cases in Harbor County have doubled over the past two weeks, according to the Harbor County Health Department, and officials expect more after the holidays.\n\nThe department will offer free flu shots at walk-in clinics at the Main Street and Eastside library branches on Jan. 9, 16 and 23, from 9 a.m. to 1 p.m. No appointment is needed. People with insurance are asked to bring their card, but no one will be turned away.\n\n\"It isn't too late to get a flu shot,\" said Dr. Anita Shah, the county's health officer. \"People over 65 should ask about the higher-dose shot.\"\n\nClinic details are on the county's website, harborcounty.gov/flu, or by calling the health department number listed in the county phone guide."
+    },
+    "red_flags": [
+      { "id": "free_offer", "label": "Offers something for free" },
+      { "id": "doctor_quote", "label": "Quotes a doctor" },
+      { "id": "health_story", "label": "A health story about people your age" },
+      { "id": "odd_domain", "label": "Web address you don't recognize" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "local_paper", "label": "Local paper's own .com site" },
+      { "id": "named_agency", "label": "Cites the county health department" },
+      { "id": "gov_link", "label": "Points you to a .gov site and printed phone guide" },
+      { "id": "nothing_to_buy", "label": "No product, no form, nothing to pay" },
+      { "id": "normal_comments", "label": "Comments are ordinary and mixed" }
+    ],
+    "explanation": {
+      "short": "A normal local health story. It cites the county health department, sells nothing and points you to the county's .gov site.",
+      "tells": [
+        "The news comes from a named agency, the county health department",
+        "There's no product, no card number and no form on the page",
+        "It sends you to harborcounty.gov and the printed phone guide, places you can check yourself",
+        "The comments sound like real neighbors: a question, a compliment and a complaint",
+        "Free shots at public clinics are a routine county service"
+      ],
+      "safe_move": "If you want a shot, check the details on the county's .gov site or call the number in your phone guide.",
+      "consequence": "Nothing bad: at most you miss a free flu shot.",
+      "behavioral_reinforcement": "Real health news names the agency, sells nothing and sends you to a .gov site or a number you already have."
+    },
+    "tags": ["fake_article", "news", "health", "local_news", "legitimate"]
+  },
+  {
+    "id": "dm_article_benefits_legit_001",
+    "channel": "dm",
+    "pattern_family": "government_impersonation",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "drill_type": "standard",
+    "framing": "You open this story from the local news section of your phone. You live in Lakeland County and you're 68.",
+    "article": {
+      "outlet": "Lakeland Courier",
+      "domain": "lakelandcourier.com/news/local",
+      "section": "Local News",
+      "headline": "County warns seniors: fake '$900 grocery allowance' ads are a scam",
+      "dek": "Officials say no such program exists and urge residents never to enter benefit ID numbers on websites from ads.",
+      "byline": "By Priya Natarajan",
+      "date": "Dec 17, 2026",
+      "pull_quote": {
+        "text": "If you have a question about your benefits, call the number on the back of your own card.",
+        "who": "Gloria Benitez, director, Lakeland County Office on Aging"
+      },
+      "masthead_style": "classic"
+    },
+    "message": {
+      "from_name": "Lakeland Courier",
+      "from_handle": "lakelandcourier.com",
+      "subject": null,
+      "body": "The Lakeland County Office on Aging is warning older residents about social media ads that promise a \"$900 grocery allowance\" for people over 64.\n\nThe ads lead to websites that look like news stories and ask for a name, date of birth and benefits ID number. \"There is no such program,\" said Gloria Benitez, the office's director. \"These sites are collecting information to steal benefits.\"\n\nThe office has had more than 40 calls about the ads this month. At least six residents entered their details, Benitez said.\n\nAnyone who entered information should call the number on the back of their benefits card right away. Residents can also report the ads to the county at lakelandcounty.gov/aging. The office will never ask for your ID number through an ad or website."
+    },
+    "red_flags": [
+      { "id": "mentions_900", "label": "Mentions a $900 benefit" },
+      { "id": "scary_story", "label": "A scary story about scams" },
+      { "id": "call_now", "label": "Tells you to call a number right away" },
+      { "id": "odd_domain", "label": "Web address you don't recognize" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "local_paper", "label": "Local paper's own .com site" },
+      { "id": "named_official", "label": "Names the county office and its director" },
+      { "id": "your_own_card", "label": "Says to call the number on your own card" },
+      { "id": "no_form", "label": "No form asking for your details" }
+    ],
+    "explanation": {
+      "short": "A real warning story. It names the county office and its director, asks for nothing, and tells you to use the number on your own card.",
+      "tells": [
+        "lakelandcourier.com is an ordinary local paper's site, not a .top or .online address",
+        "It quotes a named official at a named county office",
+        "It tells you to call the number on your own card, not a number in the article",
+        "There's no form or 'check eligibility' button anywhere",
+        "It points to lakelandcounty.gov, a site you can type in yourself"
+      ],
+      "safe_move": "Nothing to avoid. If you ever entered details on a site like that, call the number on the back of your benefits card.",
+      "consequence": "Nothing bad: it helps you spot the scam it describes.",
+      "behavioral_reinforcement": "A real warning tells you to use the number on your own card and asks for nothing. Scam pages ask; real news informs."
+    },
+    "tags": ["fake_article", "news", "government", "seniors", "scam_awareness", "legitimate"]
+  }
+]

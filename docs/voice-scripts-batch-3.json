@@ -1,0 +1,266 @@
+{
+  "_note": "Voice clips for audio drills, batch 3 (phone-call pairs: 10 scam + 10 legit on the same topics, same voice within each pair so the voice is never the tell). Business callers only. Stock ElevenLabs voices plus public-library voices added to the account (marked 'library'); never a clone of a real person. Kevin previews every clip before it ships. 'kind' is the drill's audio.kind (call, outgoing, voicemail).",
+  "model": "eleven_multilingual_v2",
+  "clips": [
+    {
+      "id": "phone_power_shutoff_scam_001",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger (laid-back, classy; male, middle-aged, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Mark with Suncoast Electric's disconnection department. Our records show your last two payments didn't go through, and a crew is scheduled to shut off power at your address in the next forty-five minutes. I can stop the order right now if you settle the four hundred eighty-six dollar balance. Because the account is in disconnect status, we can't take a regular card. You'll need to pay with a prepaid utility card, or at the crypto kiosk in your nearest pharmacy. Stay on the line, and I'll walk you through it."
+    },
+    {
+      "id": "phone_power_outage_legit_001",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "CwhRBWXzGAHq8TQ4Fs17",
+      "voice_name": "Roger (laid-back, classy; male, middle-aged, American)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "Hello, this is Suncoast Electric with a planned outage notice for your street. To replace equipment on the line, power will be off this Thursday from nine in the morning to about one in the afternoon. You don't need to do anything, and there's no charge. If you use medical equipment that needs power, please call the customer service number on your bill. Details are also posted under Outages on our website. Thank you for your patience."
+    },
+    {
+      "id": "phone_water_refund_scam_001",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "q1Hhtkt94vkD6q7p50hW",
+      "voice_name": "Alese Johnston (library; female, older, Southern US)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi there, this is Donna from Clearbrook Water Utility billing. Good news... an audit found your meter was misread, so you've been overcharged, and you're owed a refund of two hundred twelve dollars and forty cents. I can send it today by direct deposit. I'll just need your bank's routing number and your account number to put it through, and then I'll give you a confirmation number. If we don't process it by Friday, it goes back into the general fund."
+    },
+    {
+      "id": "phone_water_main_legit_001",
+      "ground_truth": "legit",
+      "kind": "call",
+      "voice": "q1Hhtkt94vkD6q7p50hW",
+      "voice_name": "Alese Johnston (library; female, older, Southern US)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "This is an important message from Clearbrook Water Utility. A water main broke this morning on Cedar Avenue. Crews are working on it now, and water pressure may be low in your neighborhood until this evening. As a precaution, please boil water for one minute before drinking or cooking, until we announce the all-clear. There is nothing you need to pay or provide. Updates will be posted on our website and on local news. Thank you."
+    },
+    {
+      "id": "phone_car_warranty_scam_001",
+      "ground_truth": "scam",
+      "kind": "voicemail",
+      "voice": "pqHfZKP75CvOlQylNhV4",
+      "voice_name": "Bill (mature, crisp; male, older, American)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "This is a final courtesy call from the Vehicle Service Department about your car's extended warranty. Our records show your factory coverage has expired, or is about to expire. This is your last chance to reactivate coverage before your file is closed. Press one now to speak with a warranty specialist, or call us back at seven two seven, five five five, zero one seven one. Don't be left paying for costly repairs."
+    },
+    {
+      "id": "phone_dealer_recall_legit_001",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "pqHfZKP75CvOlQylNhV4",
+      "voice_name": "Bill (mature, crisp; male, older, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Walt in the service department at Harborview Motors. The manufacturer has issued a safety recall on your vehicle for the passenger airbag sensor, and the repair is free. You should also get a letter in the mail about it. Give us a call at seven two seven, five five five, zero one eight three, to set up a time, or book online on our website. You can also look up your car's recall status by its VIN on the federal recall lookup site. Thanks, have a good day."
+    },
+    {
+      "id": "phone_prize_fees_scam_001",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "6qLJLqdzRE6t7bBteQDJ",
+      "voice_name": "Jon (library; male, middle-aged, Hispanic-accented English)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Congratulations! This is Daniel Ortiz with the National Prize Center. Your number was selected as our second-place winner. That's three hundred fifty thousand dollars, and a brand-new SUV. To release your winnings, you'll need to cover the twelve hundred dollar tax and delivery fee today. Most winners use gift cards from any grocery store, and once you read me the numbers, your check goes out by courier tomorrow. And please keep this quiet until delivery. It's company policy, for winner security."
+    },
+    {
+      "id": "phone_raffle_winner_legit_001",
+      "ground_truth": "legit",
+      "kind": "call",
+      "voice": "6qLJLqdzRE6t7bBteQDJ",
+      "voice_name": "Jon (library; male, middle-aged, Hispanic-accented English)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Luis with the Lakeview County Fair Association. I'm calling because your ticket was drawn in our 4-H raffle. You won the handmade quilt. Congratulations! There's nothing to pay. You can pick it up at the fairgrounds office on Main Street, weekdays, nine to four. Just bring your ticket stub or a photo ID. The winners list is also posted on the fair's website, if you'd like to double-check. Thanks for supporting the kids."
+    },
+    {
+      "id": "phone_store_order_scam_001",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "MwUMLXurEzSN7bIfIdXF",
+      "voice_name": "Tripti (library; female, middle-aged, Indian English)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "This is an automated call from CartWay Order Security. An order for a sixty-five-inch television, totaling twelve hundred forty-nine dollars and ninety-nine cents, was placed on your CartWay account, and will ship today to an address in Ohio. If you did not authorize this purchase, press one now to speak with a fraud specialist, who will cancel the order and verify your account. If we don't hear from you, the charge will be finalized within two hours."
+    },
+    {
+      "id": "phone_delivery_driver_legit_001",
+      "ground_truth": "legit",
+      "kind": "call",
+      "voice": "MwUMLXurEzSN7bIfIdXF",
+      "voice_name": "Tripti (library; female, middle-aged, Indian English)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Anita, the driver with Swift Courier, delivering your package today. I'm at the Birchwood Apartments, but I can't find building C. The GPS keeps sending me behind the shopping center. Could you call or text me back at this number with a landmark? If I don't hear from you, I'll leave it at the front office, or try again tomorrow. You'll see the update in your tracking. Thanks!"
+    },
+    {
+      "id": "phone_health_card_scam_001",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "8fwYhwfiWkLjR4FKLHSQ",
+      "voice_name": "Elise Hart (library; female, older, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Good morning, this is Linda Myers with Federal Health Benefits. We're mailing new member cards with a security chip this month, and your old card stops working on the first. I just need to confirm a few things so your new card isn't delayed. Can you read me the member number on the front of your current card? And so there's no gap in your coverage, we'll also confirm the bank account your premium comes out of. It only takes a minute."
+    },
+    {
+      "id": "phone_health_plan_line_legit_001",
+      "ground_truth": "legit",
+      "kind": "outgoing",
+      "voice": "8fwYhwfiWkLjR4FKLHSQ",
+      "voice_name": "Elise Hart (library; female, older, American)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "Thank you for calling Federal Health Benefits. Calls may be recorded for quality. Please remember, we will never call you unexpectedly to ask for your member number or bank information. To check on a replacement card, press two. So we can find your record, please enter or say the member number on the front of your card, followed by the pound key."
+    },
+    {
+      "id": "phone_insurance_refund_scam_001",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "cjVigY5qzO86Huf0OWal",
+      "voice_name": "Eric (smooth, trustworthy; male, middle-aged, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Greg Hollins from the policy services team at Keystone Mutual Insurance. I'm calling with good news. Our annual review found you were overcharged on your premium, and you're due a refund of three hundred eighteen dollars. To send it, I just need to confirm your date of birth, and then the routing and account number for the checking account you'd like it deposited into. It'll be in your account within two business days."
+    },
+    {
+      "id": "phone_insurance_adjuster_legit_001",
+      "ground_truth": "legit",
+      "kind": "call",
+      "voice": "cjVigY5qzO86Huf0OWal",
+      "voice_name": "Eric (smooth, trustworthy; male, middle-aged, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Tom Reyes, the field adjuster assigned to your roof claim with Keystone Mutual, claim number ending four four seven one. I'd like to come out and inspect the damage. I have openings Tuesday morning or Thursday afternoon. If either works, just let me know, or you can pick a time in the claims section of the Keystone app. I'll have my company ID with me, and there's nothing to pay at the inspection."
+    },
+    {
+      "id": "phone_student_loan_scam_001",
+      "ground_truth": "scam",
+      "kind": "voicemail",
+      "voice": "h2sm0NbeIZXHBzJOMYcQ",
+      "voice_name": "Natasha (library; female, middle-aged, African American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Monique with the Federal Student Relief Center, calling about your student loan account. Under a new federal forgiveness program, you've been pre-approved to have your balance reduced to zero, but enrollment closes this Friday. To lock in your spot, call me back at eight eight eight, five five five, zero one nine three. Please have your federal student aid login ready. There's a one-time four hundred ninety-nine dollar enrollment fee."
+    },
+    {
+      "id": "phone_loan_servicer_legit_001",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "h2sm0NbeIZXHBzJOMYcQ",
+      "voice_name": "Natasha (library; female, middle-aged, African American)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "Hi, this is Brightpath Loan Servicing with a courtesy reminder that a payment is coming due on your student loan account. For your privacy, we can't share account details in a voicemail. You can view your balance and payment options by logging in to your account on our website, or by calling the number on your billing statement. If you're having trouble making payments, ask us about income-driven plans. There's never a fee to apply. Thank you."
+    },
+    {
+      "id": "phone_medical_bill_scam_001",
+      "ground_truth": "scam",
+      "kind": "outgoing",
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "voice_name": "Brian (deep, resonant; male, middle-aged, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Patient Account Recovery, this is Kyle, thanks for calling back. I have your file here. It's for the emergency room visit at St. Anne's Regional. The balance is eight hundred sixty-four dollars, and it's scheduled to report to all three credit bureaus at five o'clock today. The good news is, the hospital has authorized me to settle it for five hundred forty dollars if it's paid on this call. I can take a debit card or a bank transfer. Do you want to take care of that now?"
+    },
+    {
+      "id": "phone_hospital_billing_legit_001",
+      "ground_truth": "legit",
+      "kind": "voicemail",
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "voice_name": "Brian (deep, resonant; male, middle-aged, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Jeff from the patient billing office at St. Anne's Regional, calling about a statement we mailed for your visit in March. After insurance, your balance is eighty-six dollars. There's no rush. You can pay through the patient portal, by mail, or by calling the number printed on your statement. If you think insurance should have covered more, or you'd like a payment plan, just call us, and we'll go over it. Thanks, and have a good day."
+    },
+    {
+      "id": "phone_isp_discount_scam_001",
+      "ground_truth": "scam",
+      "kind": "call",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "voice_name": "Bella (professional, warm; female, middle-aged, American)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Jenna from Bayview Broadband's loyalty team. You've been with us a long time, so you qualify for our customer appreciation rate... half off your bill for the next twelve months. To lock it in, the system just needs you to prepay the first three months at the discounted price. That's one hundred forty-two dollars. Because it's a promotional rate, it has to be paid with an electronic payment card, which you can pick up at any pharmacy or grocery store. The offer expires when we hang up."
+    },
+    {
+      "id": "phone_isp_appointment_legit_001",
+      "ground_truth": "legit",
+      "kind": "call",
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "voice_name": "Bella (professional, warm; female, middle-aged, American)",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0
+      },
+      "text": "Hello, this is Bayview Broadband with a reminder about your service appointment tomorrow, between eight and ten in the morning. Your technician will arrive in a Bayview van and show a company ID badge. There's no charge for this repair visit. To confirm, press one. To reschedule, press two, or manage your appointment anytime in the Bayview app. Thank you for being a Bayview customer."
+    }
+  ]
+}

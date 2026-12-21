@@ -1,0 +1,186 @@
+[
+  {
+    "id": "phone_video_deepfake_ceo_001",
+    "channel": "phone",
+    "pattern_family": "deepfake_voice",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "context": "small_business",
+    "ai_amplified": true,
+    "tricks": ["authority_impersonation", "secrecy", "urgency", "payment_redirect"],
+    "framing": "Your CEO, Robert Hale, pulls you into a surprise video call. He looks and sounds exactly like himself.",
+    "video": {
+      "src": "https://www.scamgym.com/video/drills/phone_video_deepfake_ceo_001.mp4",
+      "kind": "video_call",
+      "poster": "https://www.scamgym.com/video/drills/phone_video_deepfake_ceo_001.jpg",
+      "captions": "https://www.scamgym.com/video/drills/phone_video_deepfake_ceo_001.vtt"
+    },
+    "message": {
+      "from_name": "Robert Hale (CEO)",
+      "from_handle": "Invite sent from r.hale.exec@privmail-secure.com",
+      "subject": null,
+      "body": "\"Hi, thanks for jumping on so fast. I'm between meetings, so I'll keep this short. We're closing an acquisition today and it is not public yet, so this stays between you and me. Not even your manager. I need two hundred forty thousand dollars wired to the escrow account I'm emailing you from my personal address, before the bank cutoff at three. Mark it as consulting fees for now. I'll sign the paperwork Monday. Can I count on you?\""
+    },
+    "red_flags": [
+      { "id": "secret_deal", "label": "Told to keep it from everyone, even your manager" },
+      { "id": "urgent_wire", "label": "Large wire transfer needed today" },
+      { "id": "mislabel_payment", "label": "Told to label the payment as something else" },
+      { "id": "outside_invite", "label": "Invite and account details come from a personal address" },
+      { "id": "looks_ai", "label": "The video might be made with AI" }
+    ],
+    "correct_red_flag_ids": ["secret_deal", "urgent_wire", "mislabel_payment", "outside_invite"],
+    "explanation": {
+      "short": "A deepfake video call. Companies have lost millions this way. Seeing your boss's face is no longer proof it's your boss.",
+      "tells": [
+        "Secrecy plus urgency plus a wire transfer is the classic executive-fraud combination",
+        "Cutting out your manager and mislabeling the payment both skip normal approval",
+        "The invite and the bank details come from a personal, outside address",
+        "You can't tell a good deepfake by looking, so judge the request, not the face"
+      ],
+      "safe_move": "Say you'll call back, end the call, and phone the CEO on a number you already have, or walk to their office. Run any wire through your company's normal approval, whoever asks.",
+      "consequence": "$240,000 is wired to criminals and is usually gone within hours.",
+      "behavioral_reinforcement": "No real executive minds you checking a secret, urgent wire. Hang up and confirm on a channel you choose, every time."
+    },
+    "tags": ["video_drill", "deepfake_video", "executive_impersonation", "wire_fraud"]
+  },
+  {
+    "id": "email_video_hr_benefits_legit_001",
+    "channel": "email",
+    "pattern_family": "ai_generated",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "context": "small_business",
+    "ai_amplified": true,
+    "framing": "Your company's People team emails everyone a short video about open enrollment. The presenter is an AI avatar.",
+    "video": {
+      "src": "https://www.scamgym.com/video/drills/email_video_hr_benefits_legit_001.mp4",
+      "kind": "explainer",
+      "poster": "https://www.scamgym.com/video/drills/email_video_hr_benefits_legit_001.jpg",
+      "captions": "https://www.scamgym.com/video/drills/email_video_hr_benefits_legit_001.vtt"
+    },
+    "message": {
+      "from_name": "Brightline People Team",
+      "from_handle": "people@brightlineco.com",
+      "subject": "Open enrollment: 60-second video",
+      "body": "\"Hi everyone, I'm Dana, the AI benefits guide for the Brightline People team. Open enrollment runs from November 1st to November 15th. To review your health, dental and vision choices, sign in to the employee portal the way you always do and open the Benefits tab. If you don't change anything, your current plans roll over automatically. Questions? Use the chat in the portal or stop by the HR desk. There's nothing to pay here, and we'll never ask for your password.\""
+    },
+    "red_flags": [
+      { "id": "ai_presenter", "label": "The presenter is an AI avatar" },
+      { "id": "deadline", "label": "There's a deadline" },
+      { "id": "asks_payment", "label": "Asks you to pay or send money" },
+      { "id": "new_link", "label": "Sends you to an unfamiliar site to sign in" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "known_portal", "label": "Sends you to the portal you already use, the usual way" },
+      { "id": "no_money", "label": "No money, codes or passwords requested" },
+      { "id": "ordinary_deadline", "label": "An ordinary two-week window with a safe default" },
+      { "id": "open_about_ai", "label": "Says openly that the presenter is AI" }
+    ],
+    "explanation": {
+      "short": "Legit. An AI presenter isn't a warning sign on its own. This video asks for nothing and points you to the portal you already use.",
+      "tells": [
+        "It sends you to the employee portal you already sign in to, not a new link",
+        "No payment, gift cards, codes or passwords",
+        "The deadline is a normal enrollment window, and doing nothing is safe",
+        "Questions go to channels you already know: portal chat or the HR desk"
+      ],
+      "safe_move": "Sign in to the employee portal the way you normally do and review your benefits before November 15.",
+      "consequence": "Treating every AI video as a scam means missing real deadlines, like choosing your health plan for next year.",
+      "behavioral_reinforcement": "Made with AI ≠ scam. Asking for secret, urgent money = scam. Judge what a video asks you to do, not how it was made."
+    },
+    "tags": ["video_drill", "ai_avatar", "hr", "benefits", "legitimate"]
+  },
+  {
+    "id": "dm_video_crypto_ad_001",
+    "channel": "dm",
+    "pattern_family": "crypto_investment",
+    "difficulty": 2,
+    "ground_truth": "scam",
+    "context": "personal",
+    "ai_amplified": true,
+    "tricks": ["social_proof", "urgency", "overconfidence_trap"],
+    "framing": "This video ad shows up in your social media feed while you scroll.",
+    "video": {
+      "src": "https://www.scamgym.com/video/drills/dm_video_crypto_ad_001.mp4",
+      "kind": "ad",
+      "poster": "https://www.scamgym.com/video/drills/dm_video_crypto_ad_001.jpg",
+      "captions": "https://www.scamgym.com/video/drills/dm_video_crypto_ad_001.vtt"
+    },
+    "message": {
+      "from_name": "QuantaYield",
+      "from_handle": "quantayield-pro.app",
+      "subject": null,
+      "body": "\"I turned five hundred dollars into a quarter of a million, and I'm done keeping it a secret. QuantaYield's AI trades for you while you sleep. Guaranteed twelve percent a week. No risk, no experience needed. The big banks don't want you to know about this. I'm only opening two hundred spots, and the timer on your screen is real. Tap the link, deposit at least two hundred fifty dollars in crypto, and watch your balance grow. Don't sit this one out.\"\n\nOn screen: VICTOR LANE · SELF-MADE INVESTOR · GUARANTEED 12% A WEEK · 37 SPOTS LEFT · 09:59"
+    },
+    "red_flags": [
+      { "id": "guaranteed_returns", "label": "Guaranteed returns with no risk" },
+      { "id": "countdown", "label": "Countdown timer and limited spots" },
+      { "id": "crypto_deposit", "label": "Asks you to deposit crypto through an ad link" },
+      { "id": "famous_investor", "label": "A \"famous investor\" you can't verify vouches for it" },
+      { "id": "looks_ai", "label": "The video might be made with AI" }
+    ],
+    "correct_red_flag_ids": ["guaranteed_returns", "countdown", "crypto_deposit", "famous_investor"],
+    "explanation": {
+      "short": "A scam. No real investment guarantees 12% a week, and the countdown is there to stop you thinking.",
+      "tells": [
+        "\"Guaranteed\" plus \"no risk\" is never true of real investing",
+        "The timer and \"37 spots left\" create fake urgency",
+        "Money goes in as crypto through an ad link, so it can't be pulled back",
+        "Scam ads use AI-made or stolen faces of \"famous\" investors. A face proves nothing"
+      ],
+      "safe_move": "Scroll past and report the ad. If you want to invest, talk to a licensed advisor you found yourself, not one who found you through an ad.",
+      "consequence": "The \"balance\" grows on a fake dashboard until you try to withdraw. Then come fees, then silence, and the deposit is gone.",
+      "behavioral_reinforcement": "Guaranteed returns and a countdown mean scam, whoever is smiling in the ad. Real investments never promise a fixed weekly payout."
+    },
+    "tags": ["video_drill", "deepfake_video", "crypto", "investment_ad"]
+  },
+  {
+    "id": "email_video_bank_explainer_legit_001",
+    "channel": "email",
+    "pattern_family": "bank_fraud_alert",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "context": "personal",
+    "ai_amplified": true,
+    "framing": "Your bank's monthly newsletter includes a short video. The narrator is an AI assistant.",
+    "video": {
+      "src": "https://www.scamgym.com/video/drills/email_video_bank_explainer_legit_001.mp4",
+      "kind": "explainer",
+      "poster": "https://www.scamgym.com/video/drills/email_video_bank_explainer_legit_001.jpg",
+      "captions": "https://www.scamgym.com/video/drills/email_video_bank_explainer_legit_001.vtt"
+    },
+    "message": {
+      "from_name": "Harborview Bank",
+      "from_handle": "newsletter@harborviewbank.com",
+      "subject": "A 30-second security reminder",
+      "body": "\"Hi, I'm Sam, Harborview Bank's AI assistant, with a quick reminder about a scam we're seeing. Harborview will never ask you to move your money to a 'safe account,' buy gift cards, or read us a code we text you. If someone calls claiming to be us and asks for any of that, hang up. Then call the number on the back of your card, or open the Harborview app yourself. Taking a minute to check is always okay with us. Thanks for banking with Harborview.\""
+    },
+    "red_flags": [
+      { "id": "ai_narrator", "label": "The narrator is an AI assistant" },
+      { "id": "asks_move_money", "label": "Asks you to move money" },
+      { "id": "callback_number", "label": "Gives you a new phone number to call" },
+      { "id": "urgent_action", "label": "Pushes you to act right away" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "no_request", "label": "Asks you to do nothing except stay alert" },
+      { "id": "card_number", "label": "Points you to the number on your own card" },
+      { "id": "welcomes_checking", "label": "Says checking is always okay" },
+      { "id": "open_about_ai", "label": "Says openly that the narrator is AI" }
+    ],
+    "explanation": {
+      "short": "Legit. An AI narrator, but the message asks for nothing and sends you to the number on your own card.",
+      "tells": [
+        "No request for money, codes, gift cards or a callback to a new number",
+        "It points you to the number on your card and the app, channels you already trust",
+        "It welcomes checking instead of rushing you",
+        "Real banks really do send reminders like this"
+      ],
+      "safe_move": "Nothing to do. Remember the rule: if anyone asks you to move money to a \"safe account,\" hang up and call the number on your card.",
+      "consequence": "Dismissing real warnings because they're AI-narrated means missing advice that can stop a real scam.",
+      "behavioral_reinforcement": "Made with AI ≠ scam. Asking for secret, urgent money = scam. A real bank sends you to the number on your card, never a new one."
+    },
+    "tags": ["video_drill", "ai_avatar", "bank", "safe_account", "legitimate"]
+  }
+]

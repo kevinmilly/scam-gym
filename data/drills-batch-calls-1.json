@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "phone_power_shutoff_scam_001",
+    "channel": "phone",
+    "pattern_family": "account_verification",
+    "difficulty": 2,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "It's a hot July afternoon. Your electric bill is on autopay.",
+    "message": {
+      "from_name": "Suncoast Electric",
+      "from_handle": "Caller ID: Suncoast Electric +1 (813) 555-0134",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi, this is Mark with Suncoast Electric's disconnection department. Our records show your last two payments didn't go through, and a crew is scheduled to shut off power at your address in the next 45 minutes. I can stop the order right now if you settle the $486 balance. Because the account is in disconnect status, we can't take a regular card. You'll need to pay with a prepaid utility card or at the crypto kiosk in your nearest pharmacy. Stay on the line and I'll walk you through it.\""
+    },
+    "red_flags": [
+      {
+        "id": "shutoff_in_minutes",
+        "label": "Power cut off within the hour"
+      },
+      {
+        "id": "odd_payment",
+        "label": "Only prepaid card or crypto kiosk accepted"
+      },
+      {
+        "id": "stay_on_line",
+        "label": "Wants you to stay on the line"
+      },
+      {
+        "id": "knows_utility",
+        "label": "Knows which power company you use"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "shutoff_in_minutes",
+      "odd_payment",
+      "stay_on_line"
+    ],
+    "explanation": {
+      "short": "Utilities don't cut power with 45 minutes' warning, and they never demand prepaid cards or crypto. The deadline is there to stop you from checking.",
+      "tells": [
+        "Real shutoffs come after written notices, not a surprise call",
+        "No utility refuses a normal card and asks for prepaid cards or a crypto kiosk",
+        "Staying on the line keeps you from calling the real company",
+        "Caller ID names can be faked, and which utility serves your street is public knowledge"
+      ],
+      "safe_move": "Hang up and call the number on your printed bill, or log in to your account. If you really owe anything, it will show there.",
+      "consequence": "Money loaded onto a prepaid card or put into a crypto kiosk is gone in minutes and can't be refunded.",
+      "behavioral_reinforcement": "A real utility sends written notice before a shutoff. A demand for prepaid cards or crypto within the hour is always a scam."
+    },
+    "tags": [
+      "utility_impersonation",
+      "shutoff_threat",
+      "crypto_kiosk"
+    ],
+    "tricks": [
+      "urgency",
+      "authority_impersonation",
+      "fear_lockout"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_power_shutoff_scam_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_power_outage_legit_001",
+    "channel": "phone",
+    "pattern_family": "account_verification",
+    "difficulty": 1,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Your electricity comes from Suncoast Electric.",
+    "message": {
+      "from_name": "Suncoast Electric",
+      "from_handle": "Caller ID: Suncoast Electric +1 (813) 555-0134",
+      "subject": "Voicemail transcript",
+      "body": "\"Hello, this is Suncoast Electric with a planned outage notice for your street. To replace equipment on the line, power will be off this Thursday from 9 AM to about 1 PM. You don't need to do anything, and there's no charge. If you use medical equipment that needs power, please call the customer service number on your bill. Details are also posted under Outages on our website. Thank you for your patience.\""
+    },
+    "red_flags": [
+      {
+        "id": "shutoff_threat",
+        "label": "Says your power will be turned off"
+      },
+      {
+        "id": "odd_payment",
+        "label": "Asks for an unusual payment"
+      },
+      {
+        "id": "stay_on_line",
+        "label": "Wants you to stay on the line"
+      },
+      {
+        "id": "unexpected_call",
+        "label": "Call you weren't expecting"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "no_action",
+        "label": "Asks you to do nothing"
+      },
+      {
+        "id": "no_payment",
+        "label": "No payment or personal details requested"
+      },
+      {
+        "id": "points_to_bill",
+        "label": "Points to the number on your bill"
+      },
+      {
+        "id": "days_notice",
+        "label": "Gives notice days ahead"
+      }
+    ],
+    "explanation": {
+      "short": "A real planned-outage notice: days of warning, nothing to pay, nothing to provide, and it points you to the number on your bill.",
+      "tells": [
+        "No payment, codes or personal details requested",
+        "Gives a date and time window days in advance",
+        "Sends you to the number on your own bill or the company website",
+        "Planned outages for equipment work are routine"
+      ],
+      "safe_move": "Note the date. If you want to confirm it, check the outage page on the company's website or call the number on your bill.",
+      "consequence": "Ignoring it just means you might be caught without power Thursday morning.",
+      "behavioral_reinforcement": "A notice that asks for nothing and points you to your own bill is safe. The danger sign is a demand for money, not the call itself."
+    },
+    "tags": [
+      "utility",
+      "planned_outage",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_power_outage_legit_001.mp3",
+      "kind": "voicemail"
+    }
+  },
+  {
+    "id": "phone_water_refund_scam_001",
+    "channel": "phone",
+    "pattern_family": "payment_reversal",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Your water bill went up last year after the town replaced the meters.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (352) 555-0158",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi there, this is Donna from Clearbrook Water Utility billing. Good news: an audit found your meter was misread, so you've been overcharged, and you're owed a refund of $212.40. I can send it today by direct deposit. I'll just need your bank's routing number and your account number to put it through, and then I'll give you a confirmation number. If we don't process it by Friday, it goes back into the general fund.\""
+    },
+    "red_flags": [
+      {
+        "id": "bank_numbers",
+        "label": "Asks for your bank routing and account numbers"
+      },
+      {
+        "id": "refund_by_phone",
+        "label": "Refund arranged on an unexpected call"
+      },
+      {
+        "id": "friday_deadline",
+        "label": "Refund 'disappears' after Friday"
+      },
+      {
+        "id": "exact_amount",
+        "label": "Gives an exact refund amount"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "bank_numbers",
+      "refund_by_phone",
+      "friday_deadline"
+    ],
+    "explanation": {
+      "short": "Utilities return overcharges as a bill credit or a mailed check. A caller who needs your bank numbers to 'deposit' a refund is after your account.",
+      "tells": [
+        "A refund never requires you to read out bank numbers to a caller",
+        "The exact amount and confirmation number are props to sound official",
+        "'Gone after Friday' pushes you to act before checking",
+        "A higher bill after new meters makes the story feel believable"
+      ],
+      "safe_move": "Hang up and call the number on your water bill. Ask whether any refund is due and how it will be paid.",
+      "consequence": "With your routing and account numbers, scammers can set up withdrawals or print checks against your account.",
+      "behavioral_reinforcement": "Refunds never need your bank numbers over the phone. Call the number on your bill to check."
+    },
+    "tags": [
+      "utility_impersonation",
+      "refund_scam",
+      "bank_details"
+    ],
+    "tricks": [
+      "trust_then_pivot",
+      "credential_harvest",
+      "urgency"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_water_refund_scam_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_water_main_legit_001",
+    "channel": "phone",
+    "pattern_family": "payment_reversal",
+    "difficulty": 1,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Your water comes from Clearbrook Water Utility. This automated call comes in mid-morning.",
+    "message": {
+      "from_name": "Clearbrook Water",
+      "from_handle": "Caller ID: Clearbrook Water +1 (352) 555-0150",
+      "subject": "Incoming call — transcript",
+      "body": "\"This is an important message from Clearbrook Water Utility. A water main broke this morning on Cedar Avenue. Crews are working on it now, and water pressure may be low in your neighborhood until this evening. As a precaution, please boil water for one minute before drinking or cooking until we announce the all-clear. There is nothing you need to pay or provide. Updates will be posted on our website and on local news. Thank you.\""
+    },
+    "red_flags": [
+      {
+        "id": "bank_numbers",
+        "label": "Asks for bank details"
+      },
+      {
+        "id": "urgent_deadline",
+        "label": "Gives a deadline"
+      },
+      {
+        "id": "automated_voice",
+        "label": "Automated voice"
+      },
+      {
+        "id": "unexpected_call",
+        "label": "Call you weren't expecting"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "no_request",
+        "label": "Asks only that you take care"
+      },
+      {
+        "id": "public_updates",
+        "label": "Points to the website and local news"
+      },
+      {
+        "id": "practical_advice",
+        "label": "Gives practical safety steps"
+      },
+      {
+        "id": "no_payment",
+        "label": "Says there's nothing to pay or provide"
+      }
+    ],
+    "explanation": {
+      "short": "A real emergency notice. It gives safety advice, asks for nothing, and points to public sources you can check yourself.",
+      "tells": [
+        "No money, account numbers or codes requested",
+        "Advice you can follow without trusting the caller",
+        "Points to the utility's website and local news",
+        "Automated mass calls are how utilities reach a whole neighborhood fast"
+      ],
+      "safe_move": "Boil your drinking water as advised and check the utility's website or local news for the all-clear.",
+      "consequence": "Ignoring a genuine boil-water notice could make someone in your home sick.",
+      "behavioral_reinforcement": "A call that only gives advice and points to public sources is safe to follow. Scams always end with a request."
+    },
+    "tags": [
+      "utility",
+      "boil_water_notice",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_water_main_legit_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_car_warranty_scam_001",
+    "channel": "phone",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 1,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "You bought your car used three years ago.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (727) 555-0171",
+      "subject": "Voicemail transcript",
+      "body": "\"This is a final courtesy call from the Vehicle Service Department about your car's extended warranty. Our records show your factory coverage has expired or is about to expire. This is your last chance to reactivate coverage before your file is closed. Press 1 now to speak with a warranty specialist, or call us back at 727-555-0171. Don't be left paying for costly repairs.\""
+    },
+    "red_flags": [
+      {
+        "id": "final_notice",
+        "label": "'Final notice' pressure"
+      },
+      {
+        "id": "vague_details",
+        "label": "Never names your car, dealer or warranty company"
+      },
+      {
+        "id": "robocall",
+        "label": "Prerecorded robocall"
+      },
+      {
+        "id": "polite_tone",
+        "label": "Polite, professional tone"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "final_notice",
+      "vague_details",
+      "robocall"
+    ],
+    "explanation": {
+      "short": "The classic car warranty robocall. It doesn't know your car, your dealer or your coverage, because it's sent to millions of numbers at once.",
+      "tells": [
+        "'Vehicle Service Department' isn't a company, and no car is named",
+        "'Final notice' and 'last chance' are invented deadlines",
+        "Prerecorded sales calls like this are illegal without your written consent",
+        "Pressing 1 marks your number as live and leads to a high-pressure sales pitch"
+      ],
+      "safe_move": "Delete it and don't call back. If you want to know about your coverage, check your purchase paperwork or call your dealer.",
+      "consequence": "Callers sell overpriced or worthless 'coverage' and take a large card payment up front.",
+      "behavioral_reinforcement": "A message that can't name your car or the company calling isn't about your car. Delete it."
+    },
+    "tags": [
+      "robocall",
+      "car_warranty",
+      "final_notice"
+    ],
+    "tricks": [
+      "urgency",
+      "fear_lockout",
+      "callback_trap"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_car_warranty_scam_001.mp3",
+      "kind": "voicemail"
+    }
+  },
+  {
+    "id": "phone_dealer_recall_legit_001",
+    "channel": "phone",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You bought your car new at Harborview Motors and get it serviced there.",
+    "message": {
+      "from_name": "Harborview Motors",
+      "from_handle": "Caller ID: Harborview Motors Service +1 (727) 555-0183",
+      "subject": "Voicemail transcript",
+      "body": "\"Hi, this is Walt in the service department at Harborview Motors. The manufacturer has issued a safety recall on your vehicle for the passenger airbag sensor, and the repair is free. You should also get a letter in the mail about it. Give us a call at 727-555-0183 to set up a time, or book online on our website. You can also look up your car's recall status by its VIN on the federal recall lookup site. Thanks, have a good day.\""
+    },
+    "red_flags": [
+      {
+        "id": "callback_number",
+        "label": "Leaves a number to call back"
+      },
+      {
+        "id": "safety_worry",
+        "label": "Raises a safety concern"
+      },
+      {
+        "id": "pay_up_front",
+        "label": "Asks for payment up front"
+      },
+      {
+        "id": "final_notice",
+        "label": "'Final notice' pressure"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "names_dealer",
+        "label": "Names the dealer you actually use"
+      },
+      {
+        "id": "free_repair",
+        "label": "Recall repair is free"
+      },
+      {
+        "id": "independent_check",
+        "label": "Points you to an independent recall lookup"
+      },
+      {
+        "id": "letter_coming",
+        "label": "Says a letter is coming by mail"
+      }
+    ],
+    "explanation": {
+      "short": "A real recall reminder from your own dealer. Recall repairs are free, and it invites you to verify the recall yourself.",
+      "tells": [
+        "Names a dealer you actually do business with",
+        "Recall repairs cost nothing, and no payment is mentioned",
+        "Points to the federal recall lookup so you can check by VIN",
+        "No deadline, no pressure, and a letter to back it up"
+      ],
+      "safe_move": "Look up the recall by your VIN on the government recall site or call the dealer from their website, then book the free repair.",
+      "consequence": "Skipping a real airbag recall leaves a safety defect unrepaired.",
+      "behavioral_reinforcement": "Real recalls are free and can be checked by your VIN. Anyone charging you to fix a recall is not legitimate."
+    },
+    "tags": [
+      "auto",
+      "safety_recall",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_dealer_recall_legit_001.mp3",
+      "kind": "voicemail"
+    }
+  },
+  {
+    "id": "phone_prize_fees_scam_001",
+    "channel": "phone",
+    "pattern_family": "prize_lottery",
+    "difficulty": 2,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You don't remember entering any sweepstakes.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (702) 555-0142",
+      "subject": "Incoming call — transcript",
+      "body": "\"Congratulations! This is Daniel Ortiz with the National Prize Center. Your number was selected as our second-place winner. That's $350,000 and a brand-new SUV. To release your winnings, you'll need to cover the $1,200 tax and delivery fee today. Most winners use gift cards from any grocery store, and once you read me the numbers, your check goes out by courier tomorrow. And please keep this quiet until delivery. It's company policy, for winner security.\""
+    },
+    "red_flags": [
+      {
+        "id": "pay_to_win",
+        "label": "Must pay to collect a prize"
+      },
+      {
+        "id": "gift_cards",
+        "label": "Fee paid with gift cards"
+      },
+      {
+        "id": "never_entered",
+        "label": "You never entered"
+      },
+      {
+        "id": "keep_quiet",
+        "label": "Told to keep it secret"
+      },
+      {
+        "id": "upbeat_caller",
+        "label": "Caller is upbeat and friendly"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "pay_to_win",
+      "gift_cards",
+      "never_entered",
+      "keep_quiet"
+    ],
+    "explanation": {
+      "short": "You can't win a contest you never entered, and real prizes never cost money to collect. Gift cards are the giveaway.",
+      "tells": [
+        "Legitimate sweepstakes never charge fees or 'taxes' up front",
+        "Gift card numbers are how scammers take untraceable cash",
+        "'Keep it quiet' stops family from talking you out of it",
+        "There is no prize you didn't enter for"
+      ],
+      "safe_move": "Hang up. Don't read out any card numbers. If you're unsure, ask someone you trust before doing anything.",
+      "consequence": "You lose $1,200, then get called again for 'insurance' or 'customs' fees until you stop paying.",
+      "behavioral_reinforcement": "If you have to pay to get a prize, there is no prize. Hang up."
+    },
+    "tags": [
+      "prize_scam",
+      "advance_fee",
+      "gift_cards"
+    ],
+    "tricks": [
+      "advance_fee",
+      "urgency",
+      "secrecy"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_prize_fees_scam_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_raffle_winner_legit_001",
+    "channel": "phone",
+    "pattern_family": "prize_lottery",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Last month you bought raffle tickets at the Lakeview County Fair to support the 4-H club.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (863) 555-0119",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi, this is Luis with the Lakeview County Fair Association. I'm calling because your ticket was drawn in our 4-H raffle. You won the handmade quilt. Congratulations! There's nothing to pay. You can pick it up at the fairgrounds office on Main Street, weekdays nine to four. Just bring your ticket stub or a photo ID. The winners list is also posted on the fair's website if you'd like to double-check. Thanks for supporting the kids.\""
+    },
+    "red_flags": [
+      {
+        "id": "pay_to_win",
+        "label": "Must pay to collect a prize"
+      },
+      {
+        "id": "gift_cards",
+        "label": "Asks for gift cards"
+      },
+      {
+        "id": "never_entered",
+        "label": "A contest you never entered"
+      },
+      {
+        "id": "keep_quiet",
+        "label": "Told to keep it secret"
+      },
+      {
+        "id": "unknown_number",
+        "label": "Call from an unfamiliar number"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "you_entered",
+        "label": "Matches a raffle you really entered"
+      },
+      {
+        "id": "nothing_to_pay",
+        "label": "Nothing to pay"
+      },
+      {
+        "id": "pickup_in_person",
+        "label": "Pick up in person at a public office"
+      },
+      {
+        "id": "public_list",
+        "label": "Winners list posted publicly"
+      }
+    ],
+    "explanation": {
+      "short": "Real winners hear about raffles they entered, pay nothing, and can check the result themselves. That's all here.",
+      "tells": [
+        "You actually bought tickets for this raffle",
+        "No fee, tax or gift card is mentioned",
+        "Pick-up is in person at a public office during business hours",
+        "Invites you to check the posted winners list"
+      ],
+      "safe_move": "If you want to be sure, check the fair's website or call the fair office from its listed number, then pick up your quilt.",
+      "consequence": "Treating it as a scam just means someone else gets your quilt.",
+      "behavioral_reinforcement": "A real prize is one you entered for and costs nothing to collect. Check the result through the organizer's own website."
+    },
+    "tags": [
+      "raffle",
+      "local_event",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_raffle_winner_legit_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_store_order_scam_001",
+    "channel": "phone",
+    "pattern_family": "package_delivery",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "You shop online at CartWay a few times a year.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (888) 555-0127",
+      "subject": "Incoming call — transcript",
+      "body": "\"This is an automated call from CartWay Order Security. An order for a 65-inch television, totaling $1,249.99, was placed on your CartWay account and will ship today to an address in Ohio. If you did not authorize this purchase, press 1 now to speak with a fraud specialist, who will cancel the order and verify your account. If we don't hear from you, the charge will be finalized within two hours.\""
+    },
+    "red_flags": [
+      {
+        "id": "press_1",
+        "label": "'Press 1' to reach a fraud specialist"
+      },
+      {
+        "id": "two_hour_deadline",
+        "label": "Charge 'finalized' in two hours"
+      },
+      {
+        "id": "scary_order",
+        "label": "Big order you didn't place"
+      },
+      {
+        "id": "names_store",
+        "label": "Names a store you shop at"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "press_1",
+      "two_hour_deadline",
+      "scary_order"
+    ],
+    "explanation": {
+      "short": "A fake order alert. The expensive order is invented to scare you into pressing 1, where a 'specialist' asks for your login or card.",
+      "tells": [
+        "Stores show orders in your account; they don't need you to press 1",
+        "A two-hour deadline stops you from checking the app first",
+        "A big, alarming purchase is bait",
+        "Popular store names are used because many people shop there"
+      ],
+      "safe_move": "Hang up. Open the store's app or type its website yourself and look at your orders. If there's no order, there's nothing to cancel.",
+      "consequence": "The 'specialist' asks you to verify your password, read a code or install an app, then empties your card or account.",
+      "behavioral_reinforcement": "Check a suspicious order in the store's own app, never through a call that says 'press 1'."
+    },
+    "tags": [
+      "fake_order_alert",
+      "robocall",
+      "press_1"
+    ],
+    "tricks": [
+      "urgency",
+      "fear_lockout",
+      "callback_trap"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_store_order_scam_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_delivery_driver_legit_001",
+    "channel": "phone",
+    "pattern_family": "package_delivery",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You ordered an office chair online. Tracking says it's out for delivery today, and you live in an apartment complex.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (407) 555-0166",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi, this is Anita, the driver with Swift Courier delivering your package today. I'm at the Birchwood Apartments, but I can't find building C. The GPS keeps sending me behind the shopping center. Could you call or text me back at this number with a landmark? If I don't hear from you, I'll leave it at the front office or try again tomorrow. You'll see the update in your tracking. Thanks!\""
+    },
+    "red_flags": [
+      {
+        "id": "unknown_number",
+        "label": "Call from an unknown mobile number"
+      },
+      {
+        "id": "asks_callback",
+        "label": "Asks you to call or text back"
+      },
+      {
+        "id": "fee_request",
+        "label": "Asks for a redelivery fee"
+      },
+      {
+        "id": "link_request",
+        "label": "Sends a link to 'confirm' your address"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "expected_delivery",
+        "label": "You're expecting a delivery today"
+      },
+      {
+        "id": "no_payment",
+        "label": "No payment or personal details requested"
+      },
+      {
+        "id": "simple_request",
+        "label": "Only needs directions"
+      },
+      {
+        "id": "fallback_plan",
+        "label": "Has a normal fallback: front office or tomorrow"
+      }
+    ],
+    "explanation": {
+      "short": "A real driver who needs directions. It matches a delivery you're expecting, and all she wants is a landmark.",
+      "tells": [
+        "You have a package out for delivery today",
+        "No fee, link, code or card number requested",
+        "Telling her where building C is can't hurt you",
+        "Her fallback, leaving it at the office or trying tomorrow, costs you nothing"
+      ],
+      "safe_move": "Text back a landmark, or check your tracking page if you want to confirm the delivery is in progress.",
+      "consequence": "Ignoring it just means your chair arrives a day late or waits at the office.",
+      "behavioral_reinforcement": "Giving directions is safe. A 'driver' asking for fees, codes or card numbers is not."
+    },
+    "tags": [
+      "delivery",
+      "driver_call",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_delivery_driver_legit_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_health_card_scam_001",
+    "channel": "phone",
+    "pattern_family": "government_impersonation",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "You're 67 and covered by federal health insurance for seniors.",
+    "message": {
+      "from_name": "Federal Health Benefits",
+      "from_handle": "Caller ID: Federal Health Benefits +1 (202) 555-0108",
+      "subject": "Incoming call — transcript",
+      "body": "\"Good morning, this is Linda Myers with Federal Health Benefits. We're mailing new member cards with a security chip this month, and your old card stops working on the first. I just need to confirm a few things so your new card isn't delayed. Can you read me the member number on the front of your current card? And so there's no gap in your coverage, we'll also confirm the bank account your premium comes out of. It only takes a minute.\""
+    },
+    "red_flags": [
+      {
+        "id": "asks_member_number",
+        "label": "Asks you to read your member number"
+      },
+      {
+        "id": "asks_bank",
+        "label": "Wants your bank account details"
+      },
+      {
+        "id": "card_stops",
+        "label": "Old card 'stops working' soon"
+      },
+      {
+        "id": "calm_caller",
+        "label": "Calm, polite caller"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "asks_member_number",
+      "asks_bank",
+      "card_stops"
+    ],
+    "explanation": {
+      "short": "Federal health programs mail new cards automatically and don't call to collect your number. Your member number lets scammers bill for care you never got.",
+      "tells": [
+        "Replacement cards are mailed to you without a phone call",
+        "Nobody legitimate calls you to ask for your member number",
+        "'Stops working on the first' creates a deadline that doesn't exist",
+        "A warm, unhurried voice is part of the script, and may be AI-generated"
+      ],
+      "safe_move": "Hang up. Call the number on the back of your card and ask whether anything is needed.",
+      "consequence": "Your number is used to bill fake services and equipment in your name, and your bank details are used to drain your account.",
+      "behavioral_reinforcement": "Treat your health insurance number like a credit card. Never read it to someone who called you."
+    },
+    "tags": [
+      "health_insurance",
+      "senior_target",
+      "identity_theft"
+    ],
+    "tricks": [
+      "authority_impersonation",
+      "credential_harvest",
+      "fear_lockout"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_health_card_scam_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_health_plan_line_legit_001",
+    "channel": "phone",
+    "pattern_family": "government_impersonation",
+    "difficulty": 4,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Your new member card hasn't arrived, so you called the phone number printed on the back of your current card.",
+    "message": {
+      "from_name": "Federal Health Benefits",
+      "from_handle": "You called: +1 (800) 555-0102 (from the back of your card)",
+      "subject": "Your call — transcript",
+      "body": "\"Thank you for calling Federal Health Benefits. Calls may be recorded for quality. Please remember, we will never call you unexpectedly to ask for your member number or bank information. To check on a replacement card, press 2. So we can find your record, please enter or say the member number on the front of your card, followed by the pound key.\""
+    },
+    "red_flags": [
+      {
+        "id": "asks_member_number",
+        "label": "Asks for your member number"
+      },
+      {
+        "id": "automated_voice",
+        "label": "Automated voice"
+      },
+      {
+        "id": "recorded_call",
+        "label": "Says the call is recorded"
+      },
+      {
+        "id": "asks_bank",
+        "label": "Wants your bank account details"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "you_called",
+        "label": "You dialed the number on your card"
+      },
+      {
+        "id": "scam_warning",
+        "label": "Warns about unexpected calls"
+      },
+      {
+        "id": "standard_menu",
+        "label": "Ordinary phone menu"
+      },
+      {
+        "id": "no_bank",
+        "label": "No request for bank details"
+      }
+    ],
+    "explanation": {
+      "short": "You dialed the number on your own card, so being asked for your member number is normal. Who started the call matters as much as what's asked.",
+      "tells": [
+        "You called a number you got from your card, not from a message",
+        "Asking for your ID is how a help line finds your record",
+        "It warns you that it will never call you asking for this",
+        "No bank details, payments or deadlines"
+      ],
+      "safe_move": "Go ahead and enter your member number. You reached the real line because you used the number on your card.",
+      "consequence": "Hanging up just delays finding out where your card is.",
+      "behavioral_reinforcement": "Sharing your ID is fine when you called the number on your card. It's not fine when someone calls you and asks for it."
+    },
+    "tags": [
+      "health_insurance",
+      "you_called",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_health_plan_line_legit_001.mp3",
+      "kind": "outgoing"
+    }
+  },
+  {
+    "id": "phone_insurance_refund_scam_001",
+    "channel": "phone",
+    "pattern_family": "payment_reversal",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "You have homeowners insurance with Keystone Mutual.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (614) 555-0139",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi, this is Greg Hollins from the policy services team at Keystone Mutual Insurance. I'm calling with good news. Our annual review found you were overcharged on your premium, and you're due a refund of $318. To send it, I just need to confirm your date of birth, and then the routing and account number for the checking account you'd like it deposited into. It'll be in your account within two business days.\""
+    },
+    "red_flags": [
+      {
+        "id": "bank_numbers",
+        "label": "Asks for routing and account numbers"
+      },
+      {
+        "id": "unexpected_refund",
+        "label": "Refund out of the blue"
+      },
+      {
+        "id": "asks_dob",
+        "label": "Asks you to confirm your date of birth"
+      },
+      {
+        "id": "names_insurer",
+        "label": "Names your real insurer"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "bank_numbers",
+      "unexpected_refund",
+      "asks_dob"
+    ],
+    "explanation": {
+      "short": "Insurers send refunds the way you pay them, or by check. A surprise refund that needs your birth date and bank numbers is identity theft.",
+      "tells": [
+        "An unexpected refund is bait to lower your guard",
+        "Your insurer already has your details and doesn't need you to read them out",
+        "Bank numbers plus birth date is enough to open accounts or pull money",
+        "Knowing your insurer's name proves nothing; that information leaks easily"
+      ],
+      "safe_move": "Hang up. Call the number on your policy documents or log in to your insurer's app and ask about any refund.",
+      "consequence": "Scammers use your bank and birth date to withdraw money or open credit in your name.",
+      "behavioral_reinforcement": "A real refund doesn't need your bank numbers on a surprise call. Check through your policy's own phone number or app."
+    },
+    "tags": [
+      "insurance_impersonation",
+      "refund_scam",
+      "bank_details"
+    ],
+    "tricks": [
+      "trust_then_pivot",
+      "credential_harvest",
+      "authority_impersonation"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_insurance_refund_scam_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_insurance_adjuster_legit_001",
+    "channel": "phone",
+    "pattern_family": "payment_reversal",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Last week you filed a claim with Keystone Mutual for hail damage to your roof.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (614) 555-0175",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi, this is Tom Reyes, the field adjuster assigned to your roof claim with Keystone Mutual, claim number ending 4471. I'd like to come out and inspect the damage. I have openings Tuesday morning or Thursday afternoon. If either works, just let me know, or you can pick a time in the claims section of the Keystone app. I'll have my company ID with me, and there's nothing to pay at the inspection.\""
+    },
+    "red_flags": [
+      {
+        "id": "unknown_number",
+        "label": "Call from an unfamiliar number"
+      },
+      {
+        "id": "bank_numbers",
+        "label": "Asks for bank details"
+      },
+      {
+        "id": "home_visit",
+        "label": "Wants to come to your home"
+      },
+      {
+        "id": "pay_up_front",
+        "label": "Asks for a fee"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "matches_claim",
+        "label": "Matches a claim you filed"
+      },
+      {
+        "id": "claim_number",
+        "label": "Gives part of your claim number"
+      },
+      {
+        "id": "app_option",
+        "label": "Offers scheduling in the official app"
+      },
+      {
+        "id": "no_payment",
+        "label": "Nothing to pay"
+      }
+    ],
+    "explanation": {
+      "short": "A real adjuster following up on a claim you filed. He gives your claim reference, offers the official app, and asks for nothing but a time.",
+      "tells": [
+        "You did file a roof claim last week",
+        "Gives the end of your claim number instead of asking you for it",
+        "Lets you schedule through the insurer's own app",
+        "No money, bank details or codes involved"
+      ],
+      "safe_move": "Pick a time, or schedule in the app. If you want extra reassurance, check the adjuster's name in your claim record.",
+      "consequence": "Ignoring it delays your inspection and your claim payment.",
+      "behavioral_reinforcement": "A call about something you started, that asks only for a time, is normal. Confirm in the insurer's app if unsure."
+    },
+    "tags": [
+      "insurance",
+      "claim_followup",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_insurance_adjuster_legit_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_student_loan_scam_001",
+    "channel": "phone",
+    "pattern_family": "government_impersonation",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You still owe about $18,000 on student loans from a degree you finished in your 40s.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (888) 555-0193",
+      "subject": "Voicemail transcript",
+      "body": "\"Hi, this is Monique with the Federal Student Relief Center, calling about your student loan account. Under a new federal forgiveness program, you've been pre-approved to have your balance reduced to zero, but enrollment closes this Friday. To lock in your spot, call me back at 888-555-0193. Please have your federal student aid login ready. There's a one-time $499 enrollment fee.\""
+    },
+    "red_flags": [
+      {
+        "id": "upfront_fee",
+        "label": "Charges a fee to enroll"
+      },
+      {
+        "id": "wants_login",
+        "label": "Wants your student aid login"
+      },
+      {
+        "id": "friday_deadline",
+        "label": "Enrollment 'closes Friday'"
+      },
+      {
+        "id": "pre_approved",
+        "label": "'Pre-approved' for something you never applied for"
+      },
+      {
+        "id": "knows_loans",
+        "label": "Knows you have student loans"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "upfront_fee",
+      "wants_login",
+      "friday_deadline",
+      "pre_approved"
+    ],
+    "explanation": {
+      "short": "Federal loan forgiveness never costs a fee, and nobody needs your student aid login. This is a debt relief scam using an official-sounding name.",
+      "tells": [
+        "Applying for federal repayment or forgiveness plans is free",
+        "Your login lets them change your contact info and steal your account",
+        "'Closes Friday' is a fake deadline",
+        "Millions of people have student loans, so a guess is easy"
+      ],
+      "safe_move": "Don't call back. Log in to your loan servicer's website yourself, or call the number on your statement, to ask about forgiveness options.",
+      "consequence": "You pay $499, then monthly 'fees', while your real loan payments go unpaid and fall behind.",
+      "behavioral_reinforcement": "Help with federal student loans is free. Anyone charging a fee or asking for your login is scamming you."
+    },
+    "tags": [
+      "student_loan",
+      "debt_relief",
+      "advance_fee"
+    ],
+    "tricks": [
+      "advance_fee",
+      "urgency",
+      "authority_impersonation"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_student_loan_scam_001.mp3",
+      "kind": "voicemail"
+    }
+  },
+  {
+    "id": "phone_loan_servicer_legit_001",
+    "channel": "phone",
+    "pattern_family": "government_impersonation",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Your student loans are handled by Brightpath Loan Servicing, and your payment is due on the 15th.",
+    "message": {
+      "from_name": "Brightpath Loan Servicing",
+      "from_handle": "Caller ID: Brightpath Loan Servicing +1 (888) 555-0151",
+      "subject": "Voicemail transcript",
+      "body": "\"Hi, this is Brightpath Loan Servicing with a courtesy reminder that a payment is coming due on your student loan account. For your privacy, we can't share account details in a voicemail. You can view your balance and payment options by logging in to your account on our website, or by calling the number on your billing statement. If you're having trouble making payments, ask us about income-driven plans. There's never a fee to apply. Thank you.\""
+    },
+    "red_flags": [
+      {
+        "id": "upfront_fee",
+        "label": "Charges a fee"
+      },
+      {
+        "id": "wants_login",
+        "label": "Asks for your login"
+      },
+      {
+        "id": "deadline_pressure",
+        "label": "High-pressure deadline"
+      },
+      {
+        "id": "robocall",
+        "label": "Recorded message"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "no_details",
+        "label": "Shares no account details by voicemail"
+      },
+      {
+        "id": "known_channels",
+        "label": "Points to your online account and statement"
+      },
+      {
+        "id": "no_fee",
+        "label": "Says there's never a fee to apply"
+      },
+      {
+        "id": "matches_due_date",
+        "label": "Matches a payment you know is due"
+      }
+    ],
+    "explanation": {
+      "short": "A normal servicer reminder. It shares nothing sensitive, points you to your account and statement, and says help plans are free.",
+      "tells": [
+        "Comes from the servicer you already pay",
+        "Sends you to channels you already have",
+        "Says applying for repayment plans is free",
+        "No fee, login request or deadline pressure"
+      ],
+      "safe_move": "Log in to your account the way you normally do, or call the number on your statement.",
+      "consequence": "Ignoring it risks a missed payment and a late fee.",
+      "behavioral_reinforcement": "A reminder that points you to your own account and asks for nothing is safe. Real student loan help never costs a fee."
+    },
+    "tags": [
+      "student_loan",
+      "payment_reminder",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_loan_servicer_legit_001.mp3",
+      "kind": "voicemail"
+    }
+  },
+  {
+    "id": "phone_medical_bill_scam_001",
+    "channel": "phone",
+    "pattern_family": "invoice_vendor",
+    "difficulty": 5,
+    "ground_truth": "scam",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You went to the emergency room at St. Anne's Regional in March. Yesterday a voicemail said your hospital bill was 'in collections' and left a number, so you called it back.",
+    "message": {
+      "from_name": "Patient Account Recovery",
+      "from_handle": "You called: +1 (877) 555-0138 (number from a voicemail)",
+      "subject": "Your call — transcript",
+      "body": "\"Patient Account Recovery, this is Kyle, thanks for calling back. I have your file here. It's for the emergency room visit at St. Anne's Regional. The balance is $864, and it's scheduled to report to all three credit bureaus at five o'clock today. The good news is, the hospital has authorized me to settle it for $540 if it's paid on this call. I can take a debit card or a bank transfer. Do you want to take care of that now?\""
+    },
+    "red_flags": [
+      {
+        "id": "number_from_voicemail",
+        "label": "You called a number left in a voicemail"
+      },
+      {
+        "id": "today_deadline",
+        "label": "Credit report 'at five today'"
+      },
+      {
+        "id": "discount_now",
+        "label": "Discount only if you pay on this call"
+      },
+      {
+        "id": "knows_visit",
+        "label": "Knows about your real hospital visit"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "number_from_voicemail",
+      "today_deadline",
+      "discount_now"
+    ],
+    "explanation": {
+      "short": "You called the number the scammer left, so you reached the scammer. Knowing about your ER visit only shows your data leaked.",
+      "tells": [
+        "A number left in a message reaches whoever left it",
+        "Debt collectors must send a written notice before you're expected to pay",
+        "'Settle today for less' is a pressure tactic, not a favor",
+        "Hospital and patient data is often stolen in breaches"
+      ],
+      "safe_move": "Hang up. Call the hospital billing office using the number on your statement or the hospital's website and ask what you owe. Ask any collector to send written proof of the debt.",
+      "consequence": "You pay $540 to a stranger, the real bill (if any) is still owed, and your card can be charged again.",
+      "behavioral_reinforcement": "Don't call back numbers left in messages about debts. Call the billing office from your statement and ask what you owe."
+    },
+    "tags": [
+      "medical_debt",
+      "callback_scam",
+      "data_breach"
+    ],
+    "tricks": [
+      "callback_trap",
+      "urgency",
+      "payment_redirect"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_medical_bill_scam_001.mp3",
+      "kind": "outgoing"
+    }
+  },
+  {
+    "id": "phone_hospital_billing_legit_001",
+    "channel": "phone",
+    "pattern_family": "invoice_vendor",
+    "difficulty": 4,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You went to the emergency room at St. Anne's Regional in March, and your insurance has finished processing the claim.",
+    "message": {
+      "from_name": "St. Anne's Regional",
+      "from_handle": "Caller ID: St. Anne's Regional +1 (877) 555-0112",
+      "subject": "Voicemail transcript",
+      "body": "\"Hi, this is Jeff from the patient billing office at St. Anne's Regional, calling about a statement we mailed for your visit in March. After insurance, your balance is $86. There's no rush. You can pay through the patient portal, by mail, or by calling the number printed on your statement. If you think insurance should have covered more, or you'd like a payment plan, just call us and we'll go over it. Thanks, and have a good day.\""
+    },
+    "red_flags": [
+      {
+        "id": "mentions_balance",
+        "label": "Says you owe money"
+      },
+      {
+        "id": "today_deadline",
+        "label": "Pay-today deadline"
+      },
+      {
+        "id": "discount_now",
+        "label": "Discount if you pay right now"
+      },
+      {
+        "id": "callback_new_number",
+        "label": "Gives a new number to call"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "matches_visit",
+        "label": "Matches a visit you really had"
+      },
+      {
+        "id": "no_rush",
+        "label": "No pressure or deadline"
+      },
+      {
+        "id": "statement_number",
+        "label": "Points to the number on your statement"
+      },
+      {
+        "id": "options",
+        "label": "Offers portal, mail and payment plans"
+      }
+    ],
+    "explanation": {
+      "short": "A real billing reminder. It matches a statement you were mailed, sends you to the number on that statement, and puts no pressure on you.",
+      "tells": [
+        "Refers to a statement already mailed to you",
+        "Payment options all go through channels you already have",
+        "Offers to review insurance and set up a payment plan",
+        "No deadline, threat or pay-now discount"
+      ],
+      "safe_move": "Compare it to your mailed statement and your insurer's summary, then pay through the patient portal or the number on the statement.",
+      "consequence": "Ignoring a real bill can eventually lead to late notices or collections.",
+      "behavioral_reinforcement": "A bill that sends you to your own statement and gives you time is normal. Pay through channels you already have."
+    },
+    "tags": [
+      "medical_billing",
+      "hospital",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_hospital_billing_legit_001.mp3",
+      "kind": "voicemail"
+    }
+  },
+  {
+    "id": "phone_isp_discount_scam_001",
+    "channel": "phone",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "You pay about $95 a month for internet and TV from Bayview Broadband.",
+    "message": {
+      "from_name": "Bayview Broadband",
+      "from_handle": "Caller ID: Bayview Broadband +1 (850) 555-0145",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi, this is Jenna from Bayview Broadband's loyalty team. You've been with us a long time, so you qualify for our customer appreciation rate: half off your bill for the next twelve months. To lock it in, the system just needs you to prepay the first three months at the discounted price. That's $142. Because it's a promotional rate, it has to be paid with an electronic payment card, which you can pick up at any pharmacy or grocery store. The offer expires when we hang up.\""
+    },
+    "red_flags": [
+      {
+        "id": "prepay_cards",
+        "label": "Prepay with store-bought payment cards"
+      },
+      {
+        "id": "too_good",
+        "label": "Half off for a year, out of the blue"
+      },
+      {
+        "id": "expires_now",
+        "label": "Offer ends when the call ends"
+      },
+      {
+        "id": "thanks_loyalty",
+        "label": "Thanks you for being a loyal customer"
+      }
+    ],
+    "correct_red_flag_ids": [
+      "prepay_cards",
+      "too_good",
+      "expires_now"
+    ],
+    "explanation": {
+      "short": "Your provider bills your normal account; it never needs prepaid store cards. The big discount and 'ends when we hang up' are there to rush you.",
+      "tells": [
+        "Real discounts appear on your bill, not through store-bought cards",
+        "Payment cards are untraceable, which is why scammers want them",
+        "An offer that 'expires when we hang up' stops you from checking",
+        "Caller ID showing the company's name can be faked"
+      ],
+      "safe_move": "Hang up. Call the number on your bill or check offers in your account online. If the discount is real, it will be there.",
+      "consequence": "You lose $142, your bill stays the same, and the caller may come back with another 'offer'.",
+      "behavioral_reinforcement": "No real company asks you to pay a bill with gift or payment cards. That request alone means hang up."
+    },
+    "tags": [
+      "isp_impersonation",
+      "fake_discount",
+      "payment_cards"
+    ],
+    "tricks": [
+      "urgency",
+      "payment_redirect",
+      "trust_then_pivot"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_isp_discount_scam_001.mp3",
+      "kind": "call"
+    }
+  },
+  {
+    "id": "phone_isp_appointment_legit_001",
+    "channel": "phone",
+    "pattern_family": "subscription_renewal",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Your internet keeps dropping, so you booked a Bayview Broadband technician for tomorrow morning.",
+    "message": {
+      "from_name": "Bayview Broadband",
+      "from_handle": "Caller ID: Bayview Broadband +1 (850) 555-0145",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hello, this is Bayview Broadband with a reminder about your service appointment tomorrow between 8 and 10 AM. Your technician will arrive in a Bayview van and show a company ID badge. There's no charge for this repair visit. To confirm, press 1. To reschedule, press 2, or manage your appointment anytime in the Bayview app. Thank you for being a Bayview customer.\""
+    },
+    "red_flags": [
+      {
+        "id": "press_1",
+        "label": "Asks you to press a key"
+      },
+      {
+        "id": "prepay_cards",
+        "label": "Asks for payment cards"
+      },
+      {
+        "id": "expires_now",
+        "label": "Pressure to decide on the call"
+      },
+      {
+        "id": "automated_voice",
+        "label": "Automated voice"
+      }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      {
+        "id": "matches_appointment",
+        "label": "Matches an appointment you booked"
+      },
+      {
+        "id": "no_charge",
+        "label": "No charge, no payment requested"
+      },
+      {
+        "id": "id_badge",
+        "label": "Tells you how to recognize the technician"
+      },
+      {
+        "id": "app_option",
+        "label": "Offers the official app to manage it"
+      }
+    ],
+    "explanation": {
+      "short": "An ordinary appointment reminder for a visit you booked. Pressing 1 to confirm is fine when nothing else is asked of you.",
+      "tells": [
+        "Matches the repair you scheduled",
+        "Pressing a key only confirms or reschedules",
+        "Says how to recognize the real technician",
+        "No payment, code or personal details requested"
+      ],
+      "safe_move": "Press 1 to confirm, or check the appointment in the Bayview app. Ask to see the technician's badge at the door.",
+      "consequence": "Ignoring it might mean the appointment is canceled and your internet stays broken.",
+      "behavioral_reinforcement": "Pressing a key isn't the danger; giving money or details is. A reminder about something you booked that asks for neither is safe."
+    },
+    "tags": [
+      "isp",
+      "appointment_reminder",
+      "legitimate"
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_isp_appointment_legit_001.mp3",
+      "kind": "call"
+    }
+  }
+]

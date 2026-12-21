@@ -361,3 +361,10 @@ select:focus-visible {
     box-shadow: 0 0 0 1px var(--border), var(--shadow-md);
   }
 }
+
+/* Video drill captions: browser defaults are too small on a phone-sized player.
+   (A `video::cue` selector gets dropped by the CSS pipeline; bare ::cue only matches video cues anyway.) */
+::cue {
+  font-size: 1rem;
+  line-height: 1.4;
+}
