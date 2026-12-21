@@ -1,0 +1,778 @@
+[
+  {
+    "id": "phone_ai_grandson_bail_001",
+    "channel": "phone",
+    "pattern_family": "deepfake_voice",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "family_safety",
+    "framing": "Your grandson posts videos online most weeks. This call comes in on a Saturday morning.",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (602) 555-0147",
+      "subject": "Incoming call — transcript",
+      "body": "\"Grandma? It's me, Tyler. Please don't freak out. I was in a car accident and the other guy's hurt and they arrested me. I'm so sorry. My lawyer, Mr. Daniels, says bail is $8,500 and if I pay it today it stays off my record. Please don't tell Mom and Dad, they'll kill me. Mr. Daniels can send someone to pick up the cash from your house this afternoon so it's handled fast. Here, he'll explain...\""
+    },
+    "red_flags": [
+      { "id": "secrecy_request", "label": "Asks you to keep it from other family" },
+      { "id": "cash_courier", "label": "Courier coming to collect cash" },
+      { "id": "urgent_bail", "label": "Urgent bail payment by phone" },
+      { "id": "voice_sounds_off", "label": "Voice doesn't sound like him" }
+    ],
+    "correct_red_flag_ids": ["secrecy_request", "cash_courier", "urgent_bail"],
+    "explanation": {
+      "short": "A grandparent scam powered by voice cloning. The voice can sound exactly right — it's built from his own online videos — so the request, not the voice, is the tell.",
+      "tells": [
+        "\"Don't tell Mom and Dad\" exists only to stop you from checking",
+        "Courts and lawyers don't send couriers to collect bail in cash",
+        "A handoff to a 'lawyer' keeps you on the phone and away from family",
+        "The voice sounding right proves nothing anymore — a few seconds of video is enough to clone it"
+      ],
+      "safe_move": "Hang up and call your grandson on his own number, then his parents. Ask a question only the real person would know, or use a family safe word.",
+      "consequence": "You hand $8,500 in cash to a stranger at your door. Scammers often call back for more 'fees'.",
+      "behavioral_reinforcement": "A familiar voice asking for secret, urgent money is never enough. Hang up and call back on the number you already have."
+    },
+    "tags": ["ai_generated", "family_impersonation", "voice_clone", "grandparent_scam"],
+    "tricks": ["emotional_leverage", "secrecy", "urgency"]
+  },
+  {
+    "id": "phone_ai_virtual_kidnap_001",
+    "channel": "phone",
+    "pattern_family": "deepfake_voice",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "family_safety",
+    "framing": "Your daughter left for a school trip this morning.",
+    "message": {
+      "from_name": null,
+      "from_handle": "Unknown number",
+      "subject": "Incoming call — transcript",
+      "body": "[Sobbing] \"Mom! Mom, please help me, they took me—\"\n\n[Man's voice] \"Listen carefully. We have your daughter. You do not hang up. You do not call anyone or she gets hurt. You're going to go to the store and buy $3,000 in gift cards and read me the numbers. Stay on this line the whole time. Do you understand?\""
+    },
+    "red_flags": [
+      { "id": "stay_on_line", "label": "Demands you stay on the line" },
+      { "id": "no_contact", "label": "Forbids you to contact anyone" },
+      { "id": "gift_card_ransom", "label": "Ransom paid in gift cards" },
+      { "id": "unknown_caller", "label": "Call from an unknown number" }
+    ],
+    "correct_red_flag_ids": ["stay_on_line", "no_contact", "gift_card_ransom"],
+    "explanation": {
+      "short": "A 'virtual kidnapping' with a cloned voice. Nobody has been taken; the panic is the whole scam.",
+      "tells": [
+        "Keeping you on the line stops you from calling your daughter",
+        "Real kidnappers don't ask for store gift cards",
+        "A few seconds of a crying cloned voice is designed to stop you thinking",
+        "An unknown number alone isn't proof — but combined with the rest it is"
+      ],
+      "safe_move": "If you can, keep them talking while someone else calls or texts your daughter and the school. Call 911. Never buy gift cards on a caller's instructions.",
+      "consequence": "You read out $3,000 in gift card numbers and the money is gone in minutes. Your daughter was on the bus the whole time.",
+      "behavioral_reinforcement": "Any caller who says 'don't hang up and don't call anyone' is trying to stop you checking. Check anyway."
+    },
+    "tags": ["ai_generated", "family_impersonation", "voice_clone", "virtual_kidnapping"],
+    "tricks": ["emotional_leverage", "urgency", "gift_card_pressure"]
+  },
+  {
+    "id": "phone_ai_dad_code_001",
+    "channel": "phone",
+    "pattern_family": "otp_sim_swap",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "family_safety",
+    "framing": "A text with a 6-digit code just arrived. A second later, your phone rings.",
+    "message": {
+      "from_name": "Dad",
+      "from_handle": "Caller ID: Dad",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hey kiddo, it's Dad. Dumb question — I'm locked out of my email and I put your number as the backup. They just texted you a code, right? Can you read it to me real quick? I'm at the airport and about to board.\""
+    },
+    "red_flags": [
+      { "id": "asks_for_code", "label": "Asks you to read out a code sent to you" },
+      { "id": "time_pressure", "label": "Rushed — 'about to board'" },
+      { "id": "spoofed_caller_id", "label": "Caller ID can be faked" },
+      { "id": "bad_grammar", "label": "Spelling and grammar mistakes" }
+    ],
+    "correct_red_flag_ids": ["asks_for_code", "time_pressure", "spoofed_caller_id"],
+    "explanation": {
+      "short": "The code isn't for Dad's email — it's for YOUR account. Reading it out hands someone the key.",
+      "tells": [
+        "Verification codes are sent to the account owner; reading one aloud gives that account away",
+        "Caller ID showing 'Dad' can be spoofed, and the voice can be cloned",
+        "The rush ('about to board') stops you checking which account the code belongs to",
+        "There are no typos here — AI-assisted scams usually sound completely natural"
+      ],
+      "safe_move": "Don't read the code. Hang up and call your dad back yourself, and read the text — it usually names the service the code is for.",
+      "consequence": "The caller takes over your account and uses it to reset your other passwords or to message your contacts.",
+      "behavioral_reinforcement": "Never read a verification code to anyone who calls you, even family. Codes are for the screen in front of you, not for a phone call."
+    },
+    "tags": ["ai_generated", "otp", "family_impersonation", "caller_id_spoofing"],
+    "tricks": ["impersonation", "urgency", "credential_harvest"]
+  },
+  {
+    "id": "sms_ai_new_number_family_001",
+    "channel": "sms",
+    "pattern_family": "ai_generated",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "family_safety",
+    "message": {
+      "from_name": null,
+      "from_handle": "+1 (415) 555-0183",
+      "subject": null,
+      "body": "Hi Mom, it's Jess! I dropped my phone in the lake at Kara's cabin 🙈 this is my new number, save it. Ugh, the timing is awful — my rent is due today and my banking app won't let me log in on a new phone. Could you send $1,200 to my landlord for me? I'll pay you back Friday, promise. I can't call yet, the mic on this loaner is broken. Love you ❤️"
+    },
+    "red_flags": [
+      { "id": "new_number", "label": "Unfamiliar 'new number' for a family member" },
+      { "id": "pay_third_party", "label": "Asks you to pay someone else" },
+      { "id": "cant_call", "label": "Has an excuse for not being able to talk" },
+      { "id": "lookalike_link", "label": "Lookalike link" }
+    ],
+    "correct_red_flag_ids": ["new_number", "pay_third_party", "cant_call"],
+    "explanation": {
+      "short": "The 'Hi Mom, new number' scam. Friendly, casual and believable — AI makes these sound exactly like your kid.",
+      "tells": [
+        "A new number plus a money request is the classic pattern",
+        "Paying a 'landlord' sends the money to a stranger's account",
+        "'Can't call, mic is broken' is there to stop you hearing their voice",
+        "Details like a friend's cabin are easy to pull from social media"
+      ],
+      "safe_move": "Call or text your child on their OLD number, or ask a family member to reach them. Don't send money until you've actually spoken to them.",
+      "consequence": "You pay $1,200 to a scammer's account. Your real daughter's phone is fine.",
+      "behavioral_reinforcement": "'New number' plus 'please send money' means stop. Reach the person on the number you already know."
+    },
+    "tags": ["ai_generated", "family_impersonation", "new_number"],
+    "tricks": ["impersonation", "emotional_leverage", "payment_redirect"]
+  },
+  {
+    "id": "email_ai_real_invoice_platform_001",
+    "channel": "email",
+    "pattern_family": "invoice_vendor",
+    "difficulty": 5,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "The email passed your inbox's checks. The sender is a real, well-known invoicing service.",
+    "message": {
+      "from_name": "PayBridge Invoicing",
+      "from_handle": "invoices@paybridge.com",
+      "subject": "Invoice #INV-20817 from ShieldGuard Billing Dept — $499.99",
+      "body": "You've received an invoice.\n\nShieldGuard Billing Dept\nAmount due: $499.99\nDescription: ShieldGuard Total Protection — 3-year auto-renewal\n\nNote from seller: Your subscription renews automatically today. If you did not authorize this renewal, call our billing desk within 24 hours to cancel and get a refund: +1 (888) 555-0142.\n\n[View invoice]  [Pay now]\n\nPayBridge is not responsible for the content of seller notes."
+    },
+    "red_flags": [
+      { "id": "unrecognized_charge", "label": "Charge for something you never bought" },
+      { "id": "call_to_cancel", "label": "Phone number to 'cancel' in the seller note" },
+      { "id": "deadline_24h", "label": "24-hour deadline" },
+      { "id": "fake_domain", "label": "Fake sender domain" }
+    ],
+    "correct_red_flag_ids": ["unrecognized_charge", "call_to_cancel", "deadline_24h"],
+    "explanation": {
+      "short": "The email really is from a real invoicing service — scammers just opened an account and wrote their own 'seller note'. The domain is genuine; the request is the trap.",
+      "tells": [
+        "You never bought this product",
+        "The phone number sits in the seller-written note, not in the platform's own text",
+        "The 'refund desk' will ask for remote access or bank details",
+        "'Check the domain' doesn't help here — it really is the platform's domain"
+      ],
+      "safe_move": "Don't call the number. Ignore the invoice, or log in to the platform yourself (not via the email) and report it. Unpaid invoices cost you nothing.",
+      "consequence": "The 'refund agent' takes remote control of your computer and empties your bank account while 'processing the refund'.",
+      "behavioral_reinforcement": "A real sender can still carry a fake message. Judge the request: an unexpected bill with a 'call us to cancel' number is a scam."
+    },
+    "tags": ["legit_platform_abuse", "callback_scam", "invoice"],
+    "tricks": ["callback_trap", "fake_charge", "urgency"]
+  },
+  {
+    "id": "email_ai_hacked_colleague_giftcards_001",
+    "channel": "email",
+    "pattern_family": "ai_generated",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "small_business",
+    "framing": "The email comes from your manager's real work address and replies to last week's team thread.",
+    "message": {
+      "from_name": "Linda Park",
+      "from_handle": "linda.park@meridiancreative.com",
+      "subject": "Re: Q4 team lunch + client thank-yous",
+      "body": "Hi — following up on Thursday's thread. I'd like to send the Harbor Foods team a thank-you before the holidays. Could you pick up eight $100 StoreMax gift cards on your way in, scratch the backs and send me photos of the codes? I'm in back-to-back meetings until 4, so email is best — please don't call. I'll get you reimbursed through expenses this week. Thanks so much, you're a lifesaver!\n\nLinda"
+    },
+    "red_flags": [
+      { "id": "gift_card_codes", "label": "Asks for photos of gift card codes" },
+      { "id": "avoid_calls", "label": "Says not to call" },
+      { "id": "unusual_errand", "label": "Unusual personal errand with your money" },
+      { "id": "spelling_errors", "label": "Spelling mistakes" }
+    ],
+    "correct_red_flag_ids": ["gift_card_codes", "avoid_calls", "unusual_errand"],
+    "explanation": {
+      "short": "Linda's real email account has been hacked. The address and thread are genuine, and AI wrote a message in her style. The gift card request is the giveaway.",
+      "tells": [
+        "Nobody needs photos of scratched gift card codes for a client thank-you",
+        "'Don't call, email only' stops you checking by voice",
+        "You pay with your own money, 'reimbursed later'",
+        "Replying in a real thread is a sign of a hacked account, not of safety"
+      ],
+      "safe_move": "Message or call Linda in another way you already use (Slack, desk phone, in person). Tell IT her account may be hacked.",
+      "consequence": "You spend $800 of your own money, and the codes are drained within minutes.",
+      "behavioral_reinforcement": "Gift card codes are cash. Any request to send them — even from your boss's real address — needs a check by voice or in person."
+    },
+    "tags": ["account_takeover", "gift_cards", "business_email_compromise"],
+    "tricks": ["authority_impersonation", "gift_card_pressure", "trust_then_pivot"]
+  },
+  {
+    "id": "email_ai_vendor_bank_change_001",
+    "channel": "email",
+    "pattern_family": "payment_reversal",
+    "difficulty": 5,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "small_business",
+    "framing": "You pay this supplier every month. This arrives in your existing email thread with them.",
+    "message": {
+      "from_name": "Parkway Supply Co — Accounts",
+      "from_handle": "ar@parkwaysupply.com",
+      "subject": "Re: November invoice #PS-4471",
+      "body": "Hi,\n\nThanks again for your continued business. Quick heads-up before you process #PS-4471 ($6,240.00): we have moved our banking to Crestline Credit Union after our year-end audit. Please use the updated details below for this and all future payments:\n\nAccount name: Parkway Supply Co\nRouting: 0XX-XXX-118\nAccount: XXXX-9072\n\nOur old account will be closed on Friday, so payments sent there may bounce. Happy to answer questions by email.\n\nBest,\nDana — Accounts Receivable"
+    },
+    "red_flags": [
+      { "id": "bank_details_change", "label": "Asks you to pay a new bank account" },
+      { "id": "deadline_friday", "label": "Old account 'closing Friday'" },
+      { "id": "email_only", "label": "Steers questions to email only" },
+      { "id": "unknown_sender", "label": "Sender you've never dealt with" }
+    ],
+    "correct_red_flag_ids": ["bank_details_change", "deadline_friday", "email_only"],
+    "explanation": {
+      "short": "The supplier's email account has been hacked. Everything looks normal — same thread, same invoice number — except where the money goes.",
+      "tells": [
+        "A change to bank details by email is the #1 sign of payment fraud",
+        "The Friday deadline pushes you to pay before checking",
+        "'Questions by email' keeps you talking to the attacker",
+        "The real thread and invoice number come from the hacked inbox"
+      ],
+      "safe_move": "Call the supplier on the phone number you already have on file (not one in this email) and confirm the change before paying.",
+      "consequence": "$6,240 goes to the criminal's account. The real supplier still wants paying.",
+      "behavioral_reinforcement": "Never change where you send money based on an email alone. Confirm by phone, using a number you already have."
+    },
+    "tags": ["business_email_compromise", "vendor_fraud", "account_takeover"],
+    "tricks": ["payment_redirect", "urgency", "trust_then_pivot"]
+  },
+  {
+    "id": "phone_ai_deepfake_ceo_video_001",
+    "channel": "phone",
+    "pattern_family": "deepfake_voice",
+    "difficulty": 5,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "small_business",
+    "framing": "You're on a video call with your CEO and the CFO. Both look and sound exactly like themselves.",
+    "message": {
+      "from_name": "Video call — Robert Hale (CEO)",
+      "from_handle": "Meeting link sent from an outside email address",
+      "subject": "Video call — transcript",
+      "body": "Robert: \"Thanks for jumping on. This is confidential — we're closing an acquisition and the announcement isn't public yet, so this stays between the three of us. We need $240,000 wired to the escrow account Michael is sending you, today, before the market closes. Michael, send the details. I'll sign the paperwork Monday.\"\n\nMichael (CFO): \"Sending now. Mark it as consulting fees for now so it doesn't raise questions.\""
+    },
+    "red_flags": [
+      { "id": "secret_deal", "label": "Told to keep it confidential" },
+      { "id": "urgent_wire", "label": "Urgent large wire transfer today" },
+      { "id": "mislabel_payment", "label": "Told to label the payment as something else" },
+      { "id": "outside_invite", "label": "Meeting invite came from an outside address" }
+    ],
+    "correct_red_flag_ids": ["secret_deal", "urgent_wire", "mislabel_payment", "outside_invite"],
+    "explanation": {
+      "short": "A deepfake video call. Companies have lost millions this way — every face on the call can be fake.",
+      "tells": [
+        "Secrecy plus urgency plus a wire transfer is the classic executive-fraud combination",
+        "Being told to mislabel the payment means skipping normal approval",
+        "The invite came from an address outside the company",
+        "Seeing and hearing them is no longer proof they're real"
+      ],
+      "safe_move": "End the call and contact the CEO on a known number or in person. Follow your company's normal approval process for any wire, whoever asks.",
+      "consequence": "$240,000 is wired to criminals and is usually gone within hours.",
+      "behavioral_reinforcement": "No real executive minds you checking a secret, urgent wire. Confirm on a channel you choose, every time."
+    },
+    "tags": ["deepfake_video", "executive_impersonation", "wire_fraud"],
+    "tricks": ["authority_impersonation", "secrecy", "urgency"]
+  },
+  {
+    "id": "email_ai_hacked_doc_share_001",
+    "channel": "email",
+    "pattern_family": "credential_phishing",
+    "difficulty": 5,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "The email is from a real file-sharing service. The person sharing is a friend from church you email sometimes.",
+    "message": {
+      "from_name": "CloudDrive",
+      "from_handle": "drive-shares-noreply@clouddrive.com",
+      "subject": "Carol Benson shared \"Holiday Potluck Signup.pdf\" with you",
+      "body": "Carol Benson (carol.benson@mailvault.com) shared a file with you.\n\n📄 Holiday Potluck Signup.pdf\n\n\"Hi all! Here's the signup sheet — please open and add your dish by Wednesday 😊\"\n\n[Open]\n\nWhen opened, the file shows a blurred page with a button: \"Verify your email account to view this document.\""
+    },
+    "red_flags": [
+      { "id": "login_to_view", "label": "Asks you to sign in to see a shared file" },
+      { "id": "blurred_preview", "label": "Blurred document with a 'verify' button" },
+      { "id": "unexpected_share", "label": "File you weren't expecting" },
+      { "id": "fake_sharing_domain", "label": "Fake file-sharing domain" }
+    ],
+    "correct_red_flag_ids": ["login_to_view", "blurred_preview", "unexpected_share"],
+    "explanation": {
+      "short": "Carol's account was hacked and is sharing a phishing file with all her contacts. The notification really comes from the sharing service; the trap is inside the file.",
+      "tells": [
+        "A PDF that asks for your email password to 'view' it is a phishing page",
+        "The blurred page is there to make you want to sign in",
+        "Hacked accounts send to everyone in the address book with a friendly note",
+        "The sender domain is real, so checking it gives false confidence"
+      ],
+      "safe_move": "Don't type your password into anything opened from a link. Text or call Carol to ask if she sent it, and let her know her account may be hacked.",
+      "consequence": "Your email password is stolen, your account sends the same trap to your contacts, and it can be used to reset your bank logins.",
+      "behavioral_reinforcement": "If a document asks for your password before showing itself, close it. Real shared files open without asking you to sign in again."
+    },
+    "tags": ["account_takeover", "legit_platform_abuse", "phishing"],
+    "tricks": ["credential_harvest", "trust_then_pivot"]
+  },
+  {
+    "id": "phone_ai_bank_safe_account_001",
+    "channel": "phone",
+    "pattern_family": "bank_fraud_alert",
+    "difficulty": 5,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "Your caller ID shows your bank's real phone number.",
+    "message": {
+      "from_name": "NorthStar Bank",
+      "from_handle": "Caller ID: NorthStar Bank 1-800-555-0110",
+      "subject": "Incoming call — transcript",
+      "body": "\"Hi, this is Brian from NorthStar Bank's fraud team. I can see a $2,300 transfer pending from your checking account ending 4417 — did you authorize that? ... Okay, I've paused it, but your online banking login has been compromised. To protect your money we need to move your balance into a temporary secure account while we reissue your card. I'll stay on the line while you set up the transfer. Please don't discuss this with branch staff; the breach may involve an employee.\""
+    },
+    "red_flags": [
+      { "id": "safe_account", "label": "Asks you to move money to a 'secure account'" },
+      { "id": "dont_tell_branch", "label": "Tells you not to talk to branch staff" },
+      { "id": "knows_last4", "label": "Knows your account's last 4 digits" },
+      { "id": "spoofed_number", "label": "Caller ID can be faked" }
+    ],
+    "correct_red_flag_ids": ["safe_account", "dont_tell_branch", "spoofed_number"],
+    "explanation": {
+      "short": "Banks never ask you to move money to protect it. The caller ID is spoofed, and your last 4 digits are easy to buy from data breaches.",
+      "tells": [
+        "A 'safe account' is the scammer's account — real banks freeze money, they don't ask you to move it",
+        "'Don't tell branch staff' stops you from reaching anyone real",
+        "Caller ID showing the bank's number can be faked",
+        "Knowing your last 4 digits proves nothing — that data is widely leaked"
+      ],
+      "safe_move": "Hang up. Call the number on the back of your card, or go to a branch. Your bank can see any real fraud.",
+      "consequence": "You transfer your whole balance yourself, and because you authorized it, the bank may not refund you.",
+      "behavioral_reinforcement": "If a 'bank' asks you to move money to keep it safe, it's a scam. Hang up and call the number on your card."
+    },
+    "tags": ["caller_id_spoofing", "bank_impersonation", "safe_account"],
+    "tricks": ["authority_impersonation", "fear_lockout", "secrecy"]
+  },
+  {
+    "id": "thread_dm_ai_pig_butchering_001",
+    "channel": "dm",
+    "pattern_family": "crypto_investment",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "drill_type": "thread",
+    "framing": "You've been chatting with Mei every day for five weeks. She remembers everything you tell her.",
+    "thread": [
+      { "sender": "them", "body": "Good morning! How did your knee feel after the walk yesterday? I hope you iced it like you said you would 😄" },
+      { "sender": "you", "body": "Much better, thanks for asking! What are you up to today?" },
+      { "sender": "them", "body": "Checking my trades before work. My uncle taught me a short-term strategy on GoldArc — I made about 18% this month. I never talk about money with people, but I trust you. Want me to show you? Even $500 to start, and I'll guide you step by step so you don't lose anything." },
+      { "sender": "you", "body": "I don't know much about crypto..." },
+      { "sender": "them", "body": "That's okay! Just download GoldArc from the link I send, deposit to the wallet address in the app, and I'll tell you when to buy. You can withdraw anytime 🙂" }
+    ],
+    "message": {
+      "from_name": "Mei Lin",
+      "from_handle": "@meilin.daily",
+      "subject": null,
+      "body": "Five weeks of warm daily chats, then an invitation to try a 'guided' crypto trading app with a small first deposit."
+    },
+    "red_flags": [
+      { "id": "online_only_friend", "label": "Close friendship that's only ever online" },
+      { "id": "investment_pitch", "label": "Steers the chat toward an investment" },
+      { "id": "app_from_link", "label": "Trading app installed from their link" },
+      { "id": "asks_for_money_directly", "label": "Asks you to send them money directly" }
+    ],
+    "correct_red_flag_ids": ["online_only_friend", "investment_pitch", "app_from_link"],
+    "explanation": {
+      "short": "'Pig butchering': weeks of friendship, then a fake trading platform. AI chatbots now keep these conversations going for months, remembering every detail you share.",
+      "tells": [
+        "The relationship existed only to make the investment pitch feel trustworthy",
+        "Fake trading apps show fake profits so you deposit more",
+        "Installing from their link skips the app store's checks",
+        "She never asks for money directly, which makes it feel safe — but that's the design"
+      ],
+      "safe_move": "Don't install the app or deposit anything. Stop the conversation. If you've already deposited, contact your bank and report it at reportfraud.ftc.gov.",
+      "consequence": "Early 'profits' look real, so you deposit more. When you try to withdraw, there are 'taxes' and 'fees', and then the money is gone.",
+      "behavioral_reinforcement": "When an online-only friend turns the chat to investing, it's a scam — however real the friendship feels."
+    },
+    "tags": ["ai_chatbot", "crypto", "romance_scam", "pig_butchering"],
+    "tricks": ["trust_then_pivot", "too_good_to_be_true", "rapport_building"]
+  },
+  {
+    "id": "phone_ai_search_support_number_001",
+    "channel": "phone",
+    "pattern_family": "tech_support",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "framing": "Your printer stopped working, so you searched online for the company's support number and called the top result.",
+    "message": {
+      "from_name": "Orbit Tech Support",
+      "from_handle": "+1 (877) 555-0166 (from a search ad)",
+      "subject": "Your call — transcript",
+      "body": "\"Thank you for calling Orbit Tech support, my name is Sam. I'm sorry about the printer trouble. I can see on our system that your network has been flagged for suspicious activity, which is what's blocking the printer. To fix it I'll need to connect to your computer — please go to the website I'll give you and type in the 6-digit code. Our network security plan is $199 per year; I can take payment once we're connected.\""
+    },
+    "red_flags": [
+      { "id": "remote_access", "label": "Asks to connect to your computer" },
+      { "id": "invented_problem", "label": "Claims your network is 'flagged'" },
+      { "id": "sells_protection", "label": "Sells a security plan during the call" },
+      { "id": "number_from_ad", "label": "Number came from a search ad" }
+    ],
+    "correct_red_flag_ids": ["remote_access", "invented_problem", "sells_protection", "number_from_ad"],
+    "explanation": {
+      "short": "You called the scammer. Fake support numbers are placed in search ads and AI-generated pages, so the 'agent' was waiting for you.",
+      "tells": [
+        "Search ads and AI summaries can show fake support numbers",
+        "Support can't see your home network, so a 'flagged' network is invented",
+        "Remote access plus a payment request is the tech-support scam pattern",
+        "A friendly, professional agent is part of the act"
+      ],
+      "safe_move": "Hang up. Get support contacts only from the product box, the manual, or the company's own website typed in yourself. Never allow remote access to someone you called from an ad.",
+      "consequence": "The 'technician' installs spyware, takes $199, and may come back for your bank login.",
+      "behavioral_reinforcement": "Find support numbers on the company's own website or packaging — never from ads or search snippets."
+    },
+    "tags": ["tech_support", "search_ad", "remote_access"],
+    "tricks": ["remote_access", "authority_impersonation", "fear_lockout"]
+  },
+  {
+    "id": "email_ai_deepfake_celebrity_crypto_001",
+    "channel": "email",
+    "pattern_family": "crypto_investment",
+    "difficulty": 3,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "personal",
+    "message": {
+      "from_name": "Morning Market Brief",
+      "from_handle": "news@morningmarketbrief.co",
+      "subject": "WATCH: Billionaire founder reveals the 'retirement loophole' banks hate",
+      "body": "In a leaked interview clip (watch below), a world-famous tech billionaire explains how his new AI trading platform, QuantaYield, turned $250 into $9,400 for early users in 30 days.\n\n\"I built it so regular people could finally win,\" he says in the video.\n\nRegistration closes at midnight. Minimum deposit: $250.\n\n▶ [Watch the full interview]\n[Claim your spot]"
+    },
+    "red_flags": [
+      { "id": "celebrity_endorsement", "label": "Video of a celebrity endorsing it" },
+      { "id": "guaranteed_returns", "label": "Huge, guaranteed-sounding returns" },
+      { "id": "midnight_deadline", "label": "Registration 'closes at midnight'" },
+      { "id": "spelling_errors", "label": "Spelling mistakes" }
+    ],
+    "correct_red_flag_ids": ["celebrity_endorsement", "guaranteed_returns", "midnight_deadline"],
+    "explanation": {
+      "short": "The 'interview' is a deepfake. Scammers make AI videos of famous people endorsing fake trading platforms.",
+      "tells": [
+        "Celebrity video endorsements of investments are now easy to fake",
+        "Turning $250 into $9,400 in a month isn't something real investments do",
+        "Midnight deadlines stop you from researching",
+        "Polished writing and video no longer mean it's genuine"
+      ],
+      "safe_move": "Don't click or deposit. Search for the platform's name plus 'scam', and check that any investment firm is registered with regulators.",
+      "consequence": "Your $250 deposit leads to calls from 'account managers' pushing for thousands more, and none of it can be withdrawn.",
+      "behavioral_reinforcement": "A famous face in a video is not evidence. Treat any celebrity-endorsed investment as a deepfake until proven otherwise."
+    },
+    "tags": ["deepfake_video", "crypto", "celebrity_impersonation"],
+    "tricks": ["social_proof", "too_good_to_be_true", "urgency"]
+  },
+  {
+    "id": "dm_ai_recruiter_equipment_001",
+    "channel": "dm",
+    "pattern_family": "job_seeker",
+    "difficulty": 4,
+    "ground_truth": "scam",
+    "ai_amplified": true,
+    "context": "job_seeker",
+    "framing": "You applied to a few remote jobs last week. This follows a 40-minute text 'interview' that felt professional.",
+    "message": {
+      "from_name": "Rachel Moore — Talent Acquisition, Pinnacle Software",
+      "from_handle": "@rachel.moore.hr (chat app)",
+      "subject": null,
+      "body": "Congratulations! The hiring panel reviewed your interview answers and would like to offer you the Remote Customer Success Associate role at $32/hr. Your offer letter is attached. 🎉\n\nNext step: our approved vendor will supply your work laptop. We'll mail you a check for $2,850 today — please deposit it and send $2,400 to the vendor via CashDash so your equipment ships by Monday. Keep the rest for your home office setup!"
+    },
+    "red_flags": [
+      { "id": "chat_only_interview", "label": "Interview done entirely by text chat" },
+      { "id": "check_then_send", "label": "Deposit a check, then send money on" },
+      { "id": "pay_for_equipment", "label": "You pay a 'vendor' for equipment" },
+      { "id": "low_salary", "label": "Salary is suspiciously low" }
+    ],
+    "correct_red_flag_ids": ["chat_only_interview", "check_then_send", "pay_for_equipment"],
+    "explanation": {
+      "short": "A fake-check job scam. AI makes the 'interview' feel polished, but no real employer has you pay for equipment.",
+      "tells": [
+        "Real companies interview by video or phone, not only by text chat",
+        "The check will bounce days after you've sent real money",
+        "Employers ship equipment themselves — they never route it through your bank account",
+        "A smooth, professional chat no longer means a real recruiter"
+      ],
+      "safe_move": "Look up the company's careers page yourself and contact HR through it. Never deposit a check and send money on.",
+      "consequence": "The check bounces, your bank takes back the $2,850, and the $2,400 you sent is gone.",
+      "behavioral_reinforcement": "If a job asks you to move money before your first paycheck, it isn't a job."
+    },
+    "tags": ["fake_check", "employment_scam", "ai_chatbot"],
+    "tricks": ["overpayment", "advance_fee", "authority_impersonation"]
+  },
+  {
+    "id": "phone_bank_callback_legit_001",
+    "channel": "phone",
+    "pattern_family": "bank_fraud_alert",
+    "difficulty": 4,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You used your card at a gas station in another state this morning.",
+    "message": {
+      "from_name": "NorthStar Bank",
+      "from_handle": "Caller ID: NorthStar Bank 1-800-555-0110",
+      "subject": "Voicemail transcript",
+      "body": "\"Hello, this is NorthStar Bank calling about recent activity on your debit card. We noticed a purchase that's unusual for your account. For your security we won't ask for any personal information on this call. Please call us back using the number on the back of your card, or check the alert in the NorthStar app. Thank you.\""
+    },
+    "red_flags": [
+      { "id": "safe_account", "label": "Asks you to move money" },
+      { "id": "asks_for_code", "label": "Asks for a code or PIN" },
+      { "id": "urgency", "label": "Pressure to act immediately" },
+      { "id": "callback_number_in_message", "label": "Gives a new number to call" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "no_info_requested", "label": "Asks for no personal information" },
+      { "id": "points_to_known_number", "label": "Sends you to the number on your card" },
+      { "id": "app_alternative", "label": "Offers checking in the official app" },
+      { "id": "matches_your_activity", "label": "Matches something you actually did" }
+    ],
+    "explanation": {
+      "short": "This is how real bank fraud alerts work: they don't ask for anything and they point you to a number you already trust.",
+      "tells": [
+        "No request for codes, PINs, passwords or transfers",
+        "Directs you to the number on your card, not a new one",
+        "Offers the official app as an alternative",
+        "The out-of-state purchase explains why it was flagged"
+      ],
+      "safe_move": "Call the number on the back of your card or open the bank's app and confirm the purchase was yours.",
+      "consequence": "Ignoring a genuine alert could mean your card is frozen while you're traveling.",
+      "behavioral_reinforcement": "A real bank alert sends you to a number you already have. Calling that number is always safe."
+    },
+    "tags": ["bank", "fraud_alert", "legitimate"]
+  },
+  {
+    "id": "sms_login_code_legit_001",
+    "channel": "sms",
+    "pattern_family": "otp_sim_swap",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "You just tapped 'Sign in' on your email app on a new laptop.",
+    "message": {
+      "from_name": null,
+      "from_handle": "62914",
+      "subject": null,
+      "body": "MailVault: 381204 is your sign-in code. Don't share this code with anyone. MailVault will never call or text to ask for it."
+    },
+    "red_flags": [
+      { "id": "asks_to_share", "label": "Asks you to share the code" },
+      { "id": "unrequested_code", "label": "Code you didn't request" },
+      { "id": "link_included", "label": "Includes a link to click" },
+      { "id": "urgency", "label": "Threatens your account" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "you_requested_it", "label": "Arrived right after you signed in" },
+      { "id": "warns_not_to_share", "label": "Warns you never to share it" },
+      { "id": "no_link", "label": "No link to click" },
+      { "id": "short_code", "label": "Sent from a short code" }
+    ],
+    "explanation": {
+      "short": "A genuine sign-in code you asked for. The danger isn't the text — it's someone asking you to read it to them.",
+      "tells": [
+        "It arrived seconds after you started signing in",
+        "It warns you never to share it",
+        "There's no link and no threat",
+        "It names the service, so you know which account it's for"
+      ],
+      "safe_move": "Type the code into the sign-in screen you opened yourself. Never read it to a caller.",
+      "consequence": "Ignoring it just means you won't be able to sign in.",
+      "behavioral_reinforcement": "Codes you requested are safe to type in yourself. A code you didn't request, or someone asking for one, means stop."
+    },
+    "tags": ["otp", "two_factor", "legitimate"]
+  },
+  {
+    "id": "email_vendor_invoice_legit_001",
+    "channel": "email",
+    "pattern_family": "invoice_vendor",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "small_business",
+    "framing": "You placed this order last week. Your records show the same bank details for this supplier.",
+    "message": {
+      "from_name": "Parkway Supply Co — Accounts",
+      "from_handle": "ar@parkwaysupply.com",
+      "subject": "Invoice #PS-4502 — PO 1187",
+      "body": "Hi,\n\nPlease find attached invoice #PS-4502 for PO 1187 (12 cases of shipping boxes, delivered Dec 9).\n\nAmount: $1,086.00\nTerms: Net 30\nPayment: to the account on file — no changes.\n\nIf anything doesn't match your PO, reply or call our office at the usual number.\n\nThanks,\nDana — Accounts Receivable"
+    },
+    "red_flags": [
+      { "id": "bank_details_change", "label": "New bank details" },
+      { "id": "urgency", "label": "Urgent deadline" },
+      { "id": "unknown_order", "label": "For something you didn't order" },
+      { "id": "email_only", "label": "Discourages phone calls" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "matches_po", "label": "Matches a real purchase order" },
+      { "id": "no_bank_change", "label": "Bank details unchanged" },
+      { "id": "normal_terms", "label": "Normal Net 30 terms, no rush" },
+      { "id": "invites_call", "label": "Invites a call to the usual number" }
+    ],
+    "explanation": {
+      "short": "A normal invoice: it matches a real order, uses the account on file, and isn't rushed.",
+      "tells": [
+        "It references your PO and a delivery that happened",
+        "It explicitly says the payment details haven't changed",
+        "Standard terms, no deadline pressure",
+        "It invites you to call the number you already have"
+      ],
+      "safe_move": "Match it to the PO and delivery, then pay the account already on file.",
+      "consequence": "Not paying a real invoice can damage your relationship with a supplier.",
+      "behavioral_reinforcement": "A real invoice matches what you ordered and pays where you always pay. Changes to bank details are what need checking."
+    },
+    "tags": ["invoice", "vendor", "legitimate"]
+  },
+  {
+    "id": "email_doc_share_legit_001",
+    "channel": "email",
+    "pattern_family": "credential_phishing",
+    "difficulty": 3,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "At Sunday's meeting, Carol said she'd send the potluck signup sheet out this week.",
+    "message": {
+      "from_name": "CloudDrive",
+      "from_handle": "drive-shares-noreply@clouddrive.com",
+      "subject": "Carol Benson shared \"Holiday Potluck Signup\" with you",
+      "body": "Carol Benson (carol.benson@mailvault.com) shared a spreadsheet with you.\n\n📊 Holiday Potluck Signup\n\n\"As promised on Sunday — add your dish next to your name!\"\n\n[Open]\n\nWhen opened, the spreadsheet loads straight away in CloudDrive, where you're already signed in."
+    },
+    "red_flags": [
+      { "id": "login_to_view", "label": "Asks for your password to view" },
+      { "id": "unexpected_share", "label": "File you weren't expecting" },
+      { "id": "blurred_preview", "label": "Blurred document" },
+      { "id": "fake_domain", "label": "Fake file-sharing domain" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "expected_file", "label": "You were told it was coming" },
+      { "id": "opens_normally", "label": "Opens without asking for a password" },
+      { "id": "specific_context", "label": "Mentions something only you'd know" },
+      { "id": "real_service", "label": "Comes from the real sharing service" }
+    ],
+    "explanation": {
+      "short": "A real share. Compare it with the scam version: you were expecting it, and it opens without asking you to sign in.",
+      "tells": [
+        "Carol told you in person it was coming",
+        "It opens straight into the service you're already signed in to",
+        "No 'verify your account' step",
+        "The note refers to a real conversation"
+      ],
+      "safe_move": "Open it and add your dish. If a shared file ever asks for your password, close it and check with the sender.",
+      "consequence": "Ignoring real shares just means missing out — here, on the potluck.",
+      "behavioral_reinforcement": "Expected file, opens normally, no password prompt: fine. Unexpected file asking you to sign in: check first."
+    },
+    "tags": ["file_share", "legitimate"]
+  },
+  {
+    "id": "phone_pharmacy_voicemail_legit_001",
+    "channel": "phone",
+    "pattern_family": "account_verification",
+    "difficulty": 2,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "personal",
+    "framing": "Your doctor sent in a new prescription on Monday.",
+    "message": {
+      "from_name": "NovaMart Pharmacy",
+      "from_handle": "Caller ID: NovaMart Pharmacy (your local store)",
+      "subject": "Voicemail transcript",
+      "body": "\"Hi, this is NovaMart Pharmacy on Elm Street calling for the patient on this account. Your prescription is ready for pickup. Pickup hours are 9 to 7. If you have questions, call the pharmacy at the number on your prescription label or use the NovaMart app. Have a great day.\""
+    },
+    "red_flags": [
+      { "id": "asks_for_info", "label": "Asks you to confirm personal details" },
+      { "id": "payment_request", "label": "Asks for payment by phone" },
+      { "id": "unknown_number", "label": "Number you don't recognize" },
+      { "id": "urgency", "label": "Urgent deadline" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "expected_event", "label": "Matches a prescription you're expecting" },
+      { "id": "no_info_requested", "label": "Asks for no personal information" },
+      { "id": "known_contact_points", "label": "Points to your label or the app" },
+      { "id": "no_pressure", "label": "No pressure or deadline" }
+    ],
+    "explanation": {
+      "short": "A routine pharmacy notice. It asks for nothing and points to contact details you already have.",
+      "tells": [
+        "It matches a prescription your doctor actually sent",
+        "No date of birth, insurance or payment is requested",
+        "Directs you to the number on your label or the official app",
+        "No deadline or pressure"
+      ],
+      "safe_move": "Pick it up during store hours. If unsure, call the number on your prescription label.",
+      "consequence": "Ignoring it just delays getting your medication.",
+      "behavioral_reinforcement": "Real reminders ask for nothing and send you to contacts you already trust."
+    },
+    "tags": ["healthcare", "notification", "legitimate"]
+  },
+  {
+    "id": "email_recruiter_legit_001",
+    "channel": "email",
+    "pattern_family": "job_seeker",
+    "difficulty": 4,
+    "ground_truth": "legit",
+    "ai_amplified": false,
+    "context": "job_seeker",
+    "framing": "You applied for this role through the company's own careers page two weeks ago.",
+    "message": {
+      "from_name": "Rachel Moore — Pinnacle Software",
+      "from_handle": "rachel.moore@pinnaclesoftware.com",
+      "subject": "Next steps: Customer Success Associate (Req #2291)",
+      "body": "Hi,\n\nThanks for applying for the Customer Success Associate role (Req #2291). We'd like to invite you to a 30-minute video interview with the hiring manager, Jordan Ellis.\n\nPlease pick a time on our scheduling page: careers.pinnaclesoftware.com/schedule\n\nThere's nothing to prepare or pay. If you have questions, reply here or call our recruiting line listed on our careers page.\n\nBest,\nRachel Moore\nTalent Acquisition, Pinnacle Software"
+    },
+    "red_flags": [
+      { "id": "chat_only_interview", "label": "Interview by text chat only" },
+      { "id": "pay_for_equipment", "label": "Asks you to pay for equipment" },
+      { "id": "personal_email", "label": "Sent from a personal email address" },
+      { "id": "too_good_offer", "label": "Offer before any interview" }
+    ],
+    "correct_red_flag_ids": [],
+    "green_flags": [
+      { "id": "company_domain", "label": "Sent from the company's own domain" },
+      { "id": "matches_application", "label": "Matches a job you applied for" },
+      { "id": "video_interview", "label": "Real video interview with a named manager" },
+      { "id": "nothing_to_pay", "label": "Says there's nothing to pay" }
+    ],
+    "explanation": {
+      "short": "A genuine recruiter email: company domain, a job you applied for, a real interview, and no money involved.",
+      "tells": [
+        "The address and scheduling link use the company's own domain",
+        "It references a requisition number from your application",
+        "A live video interview with a named manager",
+        "It says outright there's nothing to pay"
+      ],
+      "safe_move": "Schedule the interview. To be extra sure, open the company's careers page yourself and check the role is listed.",
+      "consequence": "Ignoring it could cost you a real job opportunity.",
+      "behavioral_reinforcement": "Real hiring involves a real interview and never asks you to pay. Money flowing from you is the line."
+    },
+    "tags": ["employment", "recruiter", "legitimate"]
+  }
+]
