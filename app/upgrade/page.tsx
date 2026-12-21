@@ -20,13 +20,13 @@ const UPGRADE_OUTCOMES = [
     icon: <TrendingUp size={24} strokeWidth={1.75} />,
     headline: "Know if you're actually getting safer",
     description: "Free practice builds your instincts. Pro shows whether those instincts are actually improving — with a trend chart and full history so you can see real progress, not just feelings.",
-    features: ["Accuracy trend chart — week over week", "Full attempt history — review every round", "10-minute check-up session mode"],
+    features: ["A chart of your progress, week by week", "Full attempt history — review every round", "10-minute check-up session mode"],
   },
   {
     icon: <Cpu size={24} strokeWidth={1.75} />,
     headline: "\"I'll train your weak spots for you\"",
-    description: "One tap and the app focuses entirely on the scam types that can still catch you. No guessing what to practice — the engine routes you straight to your vulnerabilities.",
-    features: ["Weakness autopilot — one tap, instant focus", "Train the scams that can still fool you", "Save rounds you want to show your family"],
+    description: "One tap and the app focuses entirely on the scam types that can still catch you. No guessing what to practice: the app picks the scams you miss most.",
+    features: ["Practice your weak spots in one tap", "Train the scams that can still fool you", "Save rounds you want to show your family"],
   },
 ];
 
@@ -155,7 +155,7 @@ export default function UpgradePage() {
             </p>
             {[
               { icon: <TrendingUp size={20} strokeWidth={1.75} />, label: "Accuracy trend chart", href: "/stats" },
-              { icon: <Search size={20} strokeWidth={1.75} />, label: "Full vulnerability profile", href: "/stats" },
+              { icon: <Search size={20} strokeWidth={1.75} />, label: "Your scam blind spots", href: "/stats" },
               { icon: <Target size={20} strokeWidth={1.75} />, label: "Custom practice focus", href: "/settings" },
               { icon: <Zap size={20} strokeWidth={1.75} />, label: "10-round check-up session", href: "/session" },
               { icon: <Bookmark size={20} strokeWidth={1.75} />, label: "Saved rounds", href: "/stats" },

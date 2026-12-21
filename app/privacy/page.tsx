@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <h2 className="text-base font-bold">Data stored on your device only</h2>
         <ul className="text-sm leading-relaxed space-y-1 list-disc pl-4" style={{ color: "var(--text-muted)" }}>
           <li>Your practice attempt history (correct/incorrect, confidence, timestamps)</li>
-          <li>Your accuracy stats and vulnerability profile</li>
+          <li>Your scores and which scam types catch you</li>
           <li>Bookmarked practice rounds</li>
           <li>Streak and milestone progress</li>
           <li>App settings (theme, focus families, vacation mode)</li>

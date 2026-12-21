@@ -113,7 +113,7 @@ const CALIBRATION_MEDALS: MedalDef[] = [
     name: "Honest Call",
     emoji: "🎯",
     category: "calibration",
-    description: "First well-calibrated response",
+    description: "First time right and sure",
     evaluate: (ctx) =>
       ctx.attempts.some(
         (a) => calibrationVerdict(a.confidence, a.isCorrect) === "well-calibrated"
@@ -124,7 +124,7 @@ const CALIBRATION_MEDALS: MedalDef[] = [
     name: "Tuned In",
     emoji: "📻",
     category: "calibration",
-    description: "5 well-calibrated responses in a row",
+    description: "Right and sure 5 times in a row",
     evaluate: (ctx) =>
       longestStreak(
         ctx.attempts,
@@ -136,7 +136,7 @@ const CALIBRATION_MEDALS: MedalDef[] = [
     name: "Reality Check",
     emoji: "🪞",
     category: "calibration",
-    description: "Reduce overconfidence rate by 20% (first half vs second half, 10+ attempts)",
+    description: "Be wrong-but-sure 20% less often than when you started (10+ rounds)",
     evaluate: (ctx) => {
       if (ctx.attempts.length < 10) return false;
       const mid = Math.floor(ctx.attempts.length / 2);
@@ -158,7 +158,7 @@ const CALIBRATION_MEDALS: MedalDef[] = [
     name: "Gut Check",
     emoji: "🤔",
     category: "calibration",
-    description: "3 underconfident then well-calibrated",
+    description: "Right but unsure 3 times, then right and sure",
     evaluate: (ctx) => {
       const sorted = ctx.attempts;
       for (let i = 3; i < sorted.length; i++) {

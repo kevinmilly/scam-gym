@@ -29,7 +29,7 @@ export default function LevelBadge({ levelInfo }: Props) {
             {levelInfo.title}
           </div>
           <div className="text-xs" style={{ color: "var(--text-muted)" }}>
-            Level {levelInfo.level} · {levelInfo.currentXp} XP
+            Level {levelInfo.level} · {levelInfo.currentXp} points
           </div>
         </div>
       </div>

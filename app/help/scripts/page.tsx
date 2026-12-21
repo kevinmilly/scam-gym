@@ -139,7 +139,7 @@ function ScriptsPageInner() {
         ) : (
           <PremiumGate
             label="Tone Filters"
-            pitch="Unlock firm and block-level scripts for every scenario."
+            pitch="Get stronger replies for every situation."
 
           >
             <div />

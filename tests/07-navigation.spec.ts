@@ -80,8 +80,8 @@ test.describe("Full drill loop", () => {
     await expect(page.getByText(/You were (safe|at risk|overcautious)/)).toBeVisible();
 
     // Reveal and go next
-    await page.getByRole("button", { name: "Show Full Picture" }).click();
-    await page.getByRole("button", { name: /Next Round/ }).click();
+    await page.getByRole("button", { name: /See (the warning signs|why it was safe)/ }).click();
+    await page.getByRole("button", { name: /Next round/ }).click();
     await page.waitForURL(/\/drill/, { timeout: 5_000 });
 
     // Drill 2 — verify a new drill loaded and can be answered

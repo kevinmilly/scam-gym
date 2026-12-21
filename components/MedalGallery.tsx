@@ -9,9 +9,9 @@ type Props = {
 
 const CATEGORY_ORDER: { key: MedalCategory; label: string }[] = [
   { key: "core", label: "Core Skill" },
-  { key: "calibration", label: "Calibration" },
+  { key: "calibration", label: "Knowing when you're sure" },
   { key: "volume", label: "Volume" },
-  { key: "pattern", label: "Pattern Mastery" },
+  { key: "pattern", label: "Scam types" },
   { key: "special", label: "Special" },
 ];
 

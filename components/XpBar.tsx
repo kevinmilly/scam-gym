@@ -42,7 +42,7 @@ export default function XpBar({ levelInfo, animate, compact }: Props) {
       </div>
       <div className="text-center mt-1">
         <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-          {isMaxLevel ? "MAX LEVEL" : compact ? `${xpNeeded - xpIntoLevel} XP to Level ${level + 1}` : `${xpIntoLevel} / ${xpNeeded} XP`}
+          {isMaxLevel ? "MAX LEVEL" : compact ? `${xpNeeded - xpIntoLevel} points to Level ${level + 1}` : `${xpIntoLevel} / ${xpNeeded} points`}
         </span>
       </div>
     </div>

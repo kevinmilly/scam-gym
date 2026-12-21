@@ -103,9 +103,9 @@ test.describe("Session summary screen", () => {
     await expect(page.getByText(/Here's how you did across 10 drills/)).toBeVisible();
   });
 
-  test("summary shows accuracy and XP earned", async ({ page }) => {
+  test("summary shows accuracy and points earned", async ({ page }) => {
     await expect(page.getByText("Accuracy", { exact: true })).toBeVisible();
-    await expect(page.getByText("XP Earned", { exact: true })).toBeVisible();
+    await expect(page.getByText("Points earned", { exact: true })).toBeVisible();
   });
 
   test("summary shows Keep Training and Back to Home buttons", async ({ page }) => {

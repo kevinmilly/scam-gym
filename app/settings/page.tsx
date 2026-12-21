@@ -317,7 +317,7 @@ export default function SettingsPage() {
                     <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Focus Training</p>
                   </div>
                 </div>
-                <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>Select pattern families to focus on. Only drills from selected families will appear.</p>
+                <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>Pick the scam types you want to practice. Only those will come up.</p>
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {[...new Set(allDrills.map((d) => d.pattern_family))].sort().map((fam) => {
                     const active = focusFamilies.includes(fam);

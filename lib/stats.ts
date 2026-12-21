@@ -123,13 +123,13 @@ export function computeStats(
     if (pct < 50) {
       insightSummary.push(`You miss ${label} scams more than half the time.`);
     } else if (pct < 70) {
-      insightSummary.push(`${label} is your weakest category (${pct}% accuracy).`);
+      insightSummary.push(`${label} is your weakest scam type (you get ${pct}% right).`);
     }
   }
   if (overconfidenceHotspots.length > 0) {
     const top = overconfidenceHotspots[0];
     insightSummary.push(
-      `When wrong on ${familyLabel(top.family)} messages, you tend to be highly confident about it.`
+      `When you get ${familyLabel(top.family)} messages wrong, you tend to feel very sure.`
     );
   }
 

@@ -86,8 +86,8 @@ setSpotFlagPick(null);
   }, [currentDrill?.id]);
 
   // Show the "Scroll to answer" cue until the answer controls have come into view once.
-  // The bottom margin covers the fixed Submit bar + nav (~150px) plus the first row of answer buttons,
-  // so a heading peeking above the bar doesn't count as seen.
+  // The bottom margin covers the cue + nav plus the first row of answer buttons,
+  // so a heading peeking above the cue doesn't count as seen.
   useEffect(() => {
     const el = answersRef.current;
     if (!el || typeof IntersectionObserver === "undefined") { setAnswersSeen(true); return; }
@@ -252,7 +252,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
       </div>
 
       {/* Scrollable content */}
-      <div className="flex-1 overflow-y-auto px-4 py-5 pb-48 space-y-8">
+      <div className="flex-1 overflow-y-auto px-4 py-5 pb-24 space-y-8">
         {/* Scenario framing + training notice, merged into one slim card so the message sits higher */}
         <div
           className="px-3 py-2.5 rounded-xl"
@@ -425,29 +425,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
           </div>
         </div>
 
-      </div>
-
-      {/* Room to scroll the last of the drill clear of the fixed Submit bar (it sits above the 57px nav). */}
-      <div aria-hidden="true" className="h-24 shrink-0" />
-
-      {/* Sticky submit */}
-      <div className="fixed bottom-[57px] left-0 right-0" style={{ background: "var(--background)" }}>
-        {!answersSeen && (
-          <div className="absolute bottom-full left-0 right-0 flex justify-center pb-3 pt-10 pointer-events-none"
-            style={{ background: "linear-gradient(to bottom, transparent, var(--background))" }}>
-            <button
-              onClick={() => { tap(); answersRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-              className="chip-btn pointer-events-auto shadow-md"
-            >
-              Scroll to answer
-              <ChevronDown size={18} strokeWidth={2.25} aria-hidden="true" className="animate-bounce" />
-            </button>
-          </div>
-        )}
-        <div
-          className="max-w-lg mx-auto px-4 py-3 border-t"
-          style={{ borderColor: "var(--border)" }}
-        >
+        {/* Submit sits right under the confidence row, so there's no empty gap above a pinned bar. */}
         <button
           onClick={() => { tap(); handleSubmit(); }}
           disabled={!canSubmit || submitting}
@@ -462,8 +440,22 @@ drill_type: drillType === "standard" ? undefined : drillType,
         >
           {submitting ? "Submitting…" : "Submit"}
         </button>
-        </div>
+
       </div>
+
+      {/* "Scroll to answer" cue until the answer buttons have been seen (sits above the 57px nav). */}
+      {!answersSeen && (
+        <div className="fixed bottom-[57px] left-0 right-0 flex justify-center pb-3 pt-10 pointer-events-none"
+          style={{ background: "linear-gradient(to bottom, transparent, var(--background))" }}>
+          <button
+            onClick={() => { tap(); answersRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+            className="chip-btn pointer-events-auto shadow-md"
+          >
+            Scroll to answer
+            <ChevronDown size={18} strokeWidth={2.25} aria-hidden="true" className="animate-bounce" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

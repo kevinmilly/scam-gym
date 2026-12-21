@@ -111,7 +111,7 @@ export default function StatsPage() {
               Your stats will appear here
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              Complete a few drills to start building your vulnerability profile.
+              Do a few practice rounds to see which scams could catch you.
             </p>
           </div>
 
@@ -123,9 +123,9 @@ export default function StatsPage() {
             <div className="space-y-3">
               {[
                 { drills: 1, label: "Accuracy score", done: false },
-                { drills: 3, label: "Vulnerability profile", done: false },
-                { drills: 5, label: "Calibration analysis", done: false },
-                { drills: 10, label: "Pattern breakdown", done: false },
+                { drills: 3, label: "Your scam blind spots", done: false },
+                { drills: 5, label: "How sure vs. how right", done: false },
+                { drills: 10, label: "Results by scam type", done: false },
               ].map(({ drills, label, done }) => (
                 <div key={label} className="flex items-center gap-3">
                   <div
@@ -335,7 +335,7 @@ export default function StatsPage() {
             style={{ background: "var(--danger-bg)", borderColor: "var(--danger-border)" }}
           >
             <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--danger)" }}>
-              Your vulnerability profile
+              Where scams could catch you
             </p>
             {stats.insightSummary.map((line, i) => (
               <p key={i} className="text-sm leading-relaxed" style={{ color: "var(--text)" }}>
@@ -362,7 +362,7 @@ export default function StatsPage() {
         {stats.topVulnerabilities.length > 0 && (
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
-              Where you&apos;re most vulnerable
+              Scam types you miss most
             </p>
             <div className="space-y-2">
               {stats.topVulnerabilities.map((f) => {
@@ -406,7 +406,7 @@ export default function StatsPage() {
                     {/* Tap-to-expand hint for free users */}
                     {!isPremium() && (
                       <p className="text-xs mt-1 px-1" style={{ color: "var(--text-muted)" }}>
-                        <Lock size={12} strokeWidth={1.75} className="inline mr-1" /> Tap to see your deep-dive breakdown — upgrade to unlock
+                        <Lock size={12} strokeWidth={1.75} className="inline mr-1" /> Tap for the details (Pro)
                       </p>
                     )}
 
@@ -502,7 +502,7 @@ export default function StatsPage() {
                   style={{ background: "rgba(0,0,0,0.55)" }}
                 >
                   <p className="text-sm font-bold" style={{ color: "#fff" }}>
-                    Your full vulnerability profile is ready
+                    Your scam blind spots are ready
                   </p>
                   <p className="text-xs" style={{ color: "rgba(255,255,255,0.75)" }}>
                     See exactly which scam types you&apos;re most at risk for — and train those weak spots.
@@ -524,7 +524,7 @@ export default function StatsPage() {
         {stats.overconfidenceHotspots.length > 0 && (
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
-              Where you&apos;re overconfident when wrong
+              Where you feel sure but get it wrong
             </p>
             <div className="space-y-2">
               {stats.overconfidenceHotspots.map((f) => (
@@ -543,9 +543,9 @@ export default function StatsPage() {
                   </div>
                   <div className="text-right">
                     <div className="font-bold" style={{ color: "var(--warning)" }}>
-                      <AlertTriangle size={14} strokeWidth={1.75} className="inline mr-0.5" /> {Math.round(f.avgBrierOnWrong * 100)}
+                      <AlertTriangle size={14} strokeWidth={1.75} className="inline mr-0.5" /> {Math.round((1 - f.accuracy) * f.totalAttempts)} of {f.totalAttempts}
                     </div>
-                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>risk score</div>
+                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>missed</div>
                   </div>
                 </div>
               ))}
@@ -596,7 +596,7 @@ export default function StatsPage() {
         {/* Confidence calibration */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
-            Calibration by confidence level
+            How sure you were vs. how often you were right
           </p>
           <div className="space-y-2">
             {stats.confidenceBins.map((bin) => {
@@ -607,16 +607,16 @@ export default function StatsPage() {
               const isOver = diff < -0.1;
               const isUnder = diff > 0.1;
               const barColor = isOver ? "var(--danger)" : isUnder ? "var(--accent)" : "var(--success)";
-              const calLabel = isOver ? "Overconfident" : isUnder ? "Underconfident" : "Well calibrated";
+              const calLabel = isOver ? "Too sure" : isUnder ? "Could trust yourself more" : "About right";
 
               return (
                 <div key={bin.label}>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-                      {bin.label} confidence
+                      When {bin.label} sure
                     </span>
                     <span className="text-xs font-semibold" style={{ color: barColor }}>
-                      {Math.round(acc * 100)}% accurate ({bin.count})
+                      right {Math.round(acc * 100)}% of the time ({bin.count})
                     </span>
                   </div>
                   <div className="h-2 rounded-full overflow-hidden" style={{ background: "var(--surface-2)" }}>
@@ -626,7 +626,7 @@ export default function StatsPage() {
                     />
                   </div>
                   <div className="mt-0.5 text-xs text-right" style={{ color: "var(--text-muted)" }}>
-                    {calLabel} · expected about {bin.midpoint}%
+                    {calLabel}
                   </div>
                 </div>
               );

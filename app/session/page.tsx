@@ -282,7 +282,7 @@ export default function SessionPage() {
               <div className="text-2xl font-bold" style={{ color: "var(--accent)" }}>
                 +{summary.xpEarned}
               </div>
-              <div className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>XP Earned</div>
+              <div className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>Points earned</div>
             </div>
           </div>
 
@@ -292,20 +292,20 @@ export default function SessionPage() {
             style={{ background: "var(--surface)", borderColor: "var(--border)" }}
           >
             <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--text-muted)" }}>
-              Calibration
+              How sure vs. how right
             </p>
             <div className="grid grid-cols-3 gap-2 text-center">
               <div>
                 <div className="text-lg font-bold" style={{ color: "var(--success)" }}>{summary.wellCalibrated}</div>
-                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Well-calibrated</div>
+                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Right + sure</div>
               </div>
               <div>
                 <div className="text-lg font-bold" style={{ color: "var(--danger)" }}>{summary.overconfident}</div>
-                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Overconfident</div>
+                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Wrong + sure</div>
               </div>
               <div>
                 <div className="text-lg font-bold" style={{ color: "var(--info)" }}>{summary.underconfident}</div>
-                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Underconfident</div>
+                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Right + unsure</div>
               </div>
             </div>
           </div>

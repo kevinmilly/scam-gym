@@ -13,7 +13,7 @@ export default function SpotFlagPicker({ options, selected, onSelect }: Props) {
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
-        Which tell tipped you off?
+        What gave it away?
       </p>
       <div className="space-y-2">
         {options.map(({ id, label }) => {

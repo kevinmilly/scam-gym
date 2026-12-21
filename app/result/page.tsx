@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Attempt, Drill, CalibrationVerdict, DrillType } from "@/lib/types";
 import MessageCard from "@/components/MessageCard";
-import { accuracyScore, redFlagRecall } from "@/lib/scoring";
+import { redFlagRecall } from "@/lib/scoring";
 import { trickLabel } from "@/lib/stats";
 import { saveAttempt, saveContentFlag, db } from "@/lib/db";
 import { v4 as uuidv4 } from "uuid";
@@ -14,7 +14,6 @@ import { tap, correctVibrate, wrongVibrate } from "@/lib/haptics";
 import type { PostDrillReward } from "@/lib/progression";
 import { computeXpForAttempt } from "@/lib/xp";
 import type { XpBreakdown } from "@/lib/xp";
-import XpBar from "@/components/XpBar";
 import MedalToast from "@/components/MedalToast";
 import LevelUpOverlay from "@/components/LevelUpOverlay";
 import { updateStreak } from "@/lib/streak";
@@ -66,32 +65,32 @@ type VerdictConfig = {
 
 const VERDICT_CONFIG: Record<CalibrationVerdict, VerdictConfig> = {
   "overconfident-miss": {
-    label: "Overconfident Miss",
+    label: "Wrong, and sure of it",
     color: "var(--danger)",
     bg: "var(--danger-bg)",
     icon: <AlertTriangle size={22} strokeWidth={1.75} />,
-    description: "You were certain, but wrong. This is the danger zone — slow down.",
+    description: "This is when scams get people. When something feels certain, slow down anyway.",
   },
   "self-aware-miss": {
-    label: "Self-Aware Miss",
+    label: "Wrong, but you were careful",
     color: "var(--warning)",
     bg: "var(--warning-bg)",
     icon: <Eye size={22} strokeWidth={1.75} />,
-    description: "You were wrong, but your caution would have protected you in real life.",
+    description: "You weren't sure, and in real life that caution would have protected you.",
   },
   "cautious-win": {
-    label: "Cautious Win",
+    label: "Right, but unsure",
     color: "var(--info)",
     bg: "var(--info-bg)",
     icon: <Lightbulb size={22} strokeWidth={1.75} />,
-    description: "You got it right, but didn't trust your read. Build that instinct.",
+    description: "Your instinct was correct. Trust it: when in doubt, ignore or check first.",
   },
   "well-calibrated": {
-    label: "Well-calibrated",
+    label: "Right, and you knew it",
     color: "var(--success)",
     bg: "var(--success-bg)",
     icon: <Target size={22} strokeWidth={1.75} />,
-    description: "Your confidence matched your accuracy. That's the goal.",
+    description: "You were right and sure of it. That's the goal.",
   },
 };
 
@@ -126,7 +125,6 @@ export default function ResultPage() {
   const [isFirstDrill, setIsFirstDrill] = useState(false);
   const [attemptCount, setAttemptCount] = useState(0);
   const [showFullBreakdown, setShowFullBreakdown] = useState(false);
-  const [showAllTells, setShowAllTells] = useState(false);
   const [displayedXp, setDisplayedXp] = useState(0);
   const [showInterstitial, setShowInterstitial] = useState(false);
   const [overallAccuracy, setOverallAccuracy] = useState(0.5);
@@ -284,7 +282,6 @@ export default function ResultPage() {
   }
 
   const vc = VERDICT_CONFIG[calVerdict];
-  const score = accuracyScore(attempt.brierScore);
 
   // Soft-gate explanation for free users: 3 free explanations per day,
   // then gated until the next calendar day.
@@ -308,7 +305,7 @@ export default function ResultPage() {
     if (levelInfo.xpForNextLevel !== null) {
       const xpNeeded = levelInfo.xpForNextLevel - levelInfo.currentXp;
       if (xpNeeded <= 33) {
-        return `You need ${xpNeeded} more XP to reach ${
+        return `${xpNeeded} more points to reach ${
           getLevelInfo(levelInfo.xpForNextLevel).title
         } — one more drill could do it.`;
       }
@@ -336,12 +333,12 @@ export default function ResultPage() {
 
     // Nudge 3: missed scam → train it
     if (!attempt!.isCorrect && drill!.ground_truth === "scam") {
-      return "You missed that one. Train the same category to sharpen your instinct.";
+      return "That one got past you. A few more like it will build the habit.";
     }
 
     // Nudge 4: early user encouragement
     if (attemptCount < 10) {
-      return `${10 - attemptCount} more drills to unlock your Vulnerability Profile.`;
+      return `${10 - attemptCount} more rounds to see which scams could catch you.`;
     }
 
     return null;
@@ -364,7 +361,7 @@ export default function ResultPage() {
     : "You were overcautious";
 
   // Summary line
-  const summaryText = `You said ${attempt.userVerdict.toUpperCase()} at ${attempt.confidence}% · ${attempt.isCorrect ? "Correct" : "Incorrect"}`;
+  const summaryText = `You said ${attempt.userVerdict === "scam" ? "Scam" : "Legit"}, ${attempt.confidence}% sure · ${attempt.isCorrect ? "Correct" : "Incorrect"}`;
 
   // Consequence framing
   const consequenceText =
@@ -489,11 +486,6 @@ export default function ResultPage() {
           <p className="text-sm leading-relaxed italic" style={{ color: "var(--text-muted)" }}>
             {consequenceText}
           </p>
-          {drill.ground_truth === "scam" && (
-            <p className="text-xs mt-3 leading-relaxed" style={{ color: "var(--text-muted)", opacity: 0.75 }}>
-              Scammers send this to thousands of people — betting some actually use the service. That&apos;s the trap. Even if it sounds plausible, verify through an official source before acting.
-            </p>
-          )}
         </div>
 
         {/* Cohort feedback — normalizing / encouraging */}
@@ -503,40 +495,17 @@ export default function ResultPage() {
           if (attempt.isCorrect) {
             return (
               <p className="text-sm text-center" style={{ color: "var(--text-muted)" }}>
-                Nice — this one fools <strong style={{ color: "var(--text)" }}>{pct}%</strong> of people on first try.
+                Nice. This one fools <strong style={{ color: "var(--text)" }}>{pct}%</strong> of people.
               </p>
             );
           } else {
             return (
               <p className="text-sm text-center" style={{ color: "var(--text-muted)" }}>
-                This one got you — and it gets <strong style={{ color: "var(--text)" }}>{pct}%</strong> of people. Here&apos;s the tell.
+                This one fools <strong style={{ color: "var(--text)" }}>{pct}%</strong> of people. You&apos;re not alone.
               </p>
             );
           }
         })()}
-
-        {/* Contextual upgrade trigger — after miss on a hard pattern */}
-        {!attempt.isCorrect && !isPremium() && getCohortMissRate(drill) >= 0.5 && (
-          <div
-            className="rounded-2xl p-4 border"
-            style={{ background: "var(--accent-subtle)", borderColor: "var(--accent)" + "55" }}
-          >
-            <p className="text-sm font-bold mb-1" style={{ color: "var(--text)" }}>
-              {Math.round(getCohortMissRate(drill) * 100)}% of people miss this type. You&apos;re not alone.
-            </p>
-            <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--text-muted)" }}>
-              Pro finds your 3 biggest blind spots and trains them out. $9.99 once.
-            </p>
-            <Link
-              href="/upgrade"
-              onClick={() => track("upgrade_trigger_contextual_shown", { drillId: drill.id, missRate: getCohortMissRate(drill) })}
-              className="inline-block px-4 py-2 rounded-xl text-sm font-bold"
-              style={{ background: "var(--accent)", color: "var(--on-accent)" }}
-            >
-              See what Pro finds →
-            </Link>
-          </div>
-        )}
 
         {/* Behavior feedback — only warn when the user picked something dangerous */}
         {attempt.behaviorChoice && behaviorSafety === "risky" && (
@@ -660,28 +629,14 @@ export default function ResultPage() {
           </div>
         )}
 
-        {/* Scroll hint — visible before reveal */}
-        {!revealed && drill.ground_truth === "scam" && drill.red_flags.length > 0 && (
-          <div className="flex justify-center py-1">
-            <button
-              type="button"
-              className="chip-btn"
-              onClick={() => { tap(); document.getElementById("spot-flags")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-            >
-              See which flags you spotted
-              <ChevronDown size={18} strokeWidth={2.25} aria-hidden="true" className="animate-bounce" />
-            </button>
-          </div>
-        )}
-
         {/* Red flag selection (Phase 1) — only for scam drills */}
         {!revealed && drill.ground_truth === "scam" && drill.red_flags.length > 0 && (
           <div id="spot-flags" className="scroll-mt-20">
             <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>
-              Which of these did you spot?
+              What gave it away?
             </p>
             <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
-              Optional — select any you noticed.
+              Optional: tap any you noticed, then see the answer.
             </p>
             <div className="flex flex-wrap gap-2">
               {drill.red_flags.map((flag) => {
@@ -720,9 +675,7 @@ export default function ResultPage() {
                     {vc.label}
                   </span>
                 </div>
-                <div className="text-right">
-                  <div className="text-lg font-bold" style={{ color: vc.color }}>{score}/100</div>
-                </div>
+
               </div>
               <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
                 {vc.description}
@@ -742,13 +695,13 @@ export default function ResultPage() {
                   Being wrong isn&apos;t the only danger. Being confident and wrong is.
                 </p>
                 <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--text-muted)" }}>
-                  Scam Gym tracks not just whether you got it right — it tracks how sure you were.
+                  Scam Gym looks at whether you were right and how sure you felt.
                 </p>
                 <div className="grid grid-cols-3 gap-2 text-center">
                   {[
-                    { label: "Overconfident", color: "var(--danger)", desc: "Wrong + sure" },
-                    { label: "Well-calibrated", color: "var(--success)", desc: "Confidence matches" },
-                    { label: "Underconfident", color: "var(--info)", desc: "Right but unsure" },
+                    { label: "Wrong + sure", color: "var(--danger)", desc: "The danger zone" },
+                    { label: "Right + sure", color: "var(--success)", desc: "The goal" },
+                    { label: "Right + unsure", color: "var(--info)", desc: "Trust yourself more" },
                   ].map((v) => (
                     <div key={v.label} className="rounded-xl p-2.5 flex flex-col items-center" style={{ background: "var(--surface-2)" }}>
                       <div className="text-xs font-bold mb-0.5 text-center leading-tight" style={{ color: v.color }}>{v.label}</div>
@@ -756,43 +709,6 @@ export default function ResultPage() {
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
-
-            {/* First-drill wrong answer — vulnerability upsell nudge */}
-            {isFirstDrill && !attempt.isCorrect && !isPremium() && (
-              <div
-                className="rounded-2xl p-4 border"
-                style={{ background: "var(--accent-subtle)", borderColor: "var(--accent)" }}
-              >
-                <p className="text-sm font-bold mb-1" style={{ color: "var(--text)" }}>
-                  That one caught you. You&apos;re not alone.
-                </p>
-                <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--text-muted)" }}>
-                  After a few more drills, Scam Gym can show you exactly which scam types are most likely to fool you — and let you train those weak spots specifically.
-                </p>
-                <Link
-                  href="/upgrade"
-                  className="text-xs font-bold"
-                  style={{ color: "var(--accent)" }}
-                >
-                  See what Pro unlocks →
-                </Link>
-              </div>
-            )}
-
-            {/* Underconfidence intervention */}
-            {calVerdict === "cautious-win" && attempt.isCorrect && (
-              <div
-                className="rounded-2xl p-3 border"
-                style={{ background: "var(--info-bg)", borderColor: "var(--info-border)" }}
-              >
-                <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--info)" }}>
-                  You hesitated — but were right
-                </p>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--text)" }}>
-                  You got it right — but in real life, uncertainty often leads to engaging anyway. Your instinct was correct: ignore or verify, don&apos;t engage.
-                </p>
               </div>
             )}
 
@@ -819,31 +735,50 @@ export default function ResultPage() {
               {drill.explanation.short}
             </p>
 
-            {/* Tells */}
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
-                The Tells
+            {/* Warning signs — top two; the rest sit under "More details" */}
+            {drill.explanation.tells.length > 0 && (
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
+                  {drill.ground_truth === "scam" ? "Warning signs" : "Why it was safe"}
+                </p>
+                <ul className="space-y-2">
+                  {(showFullBreakdown ? drill.explanation.tells : drill.explanation.tells.slice(0, 2)).map((tell, i) => (
+                    <li key={i} className="flex gap-3 text-sm" style={{ color: "var(--text)" }}>
+                      <span style={{ color: "var(--accent)" }}>→</span>
+                      <span>{tell}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* What to do */}
+            <div
+              className="rounded-2xl p-3 border"
+              style={{ background: "var(--surface)", borderColor: "var(--accent)" + "33" }}
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>
+                What to do
               </p>
-              <ul className="space-y-2">
-                {(showAllTells ? drill.explanation.tells : drill.explanation.tells.slice(0, 2)).map((tell, i) => (
-                  <li key={i} className="flex gap-3 text-sm" style={{ color: "var(--text)" }}>
-                    <span style={{ color: "var(--accent)" }}>→</span>
-                    <span>{tell}</span>
-                  </li>
-                ))}
-              </ul>
-              {drill.explanation.tells.length > 2 && !showAllTells && (
-                <button
-                  onClick={() => setShowAllTells(true)}
-                  className="text-xs mt-2 font-semibold"
-                  style={{ color: "var(--accent)" }}
-                >
-                  +{drill.explanation.tells.length - 2} more tells
-                </button>
-              )}
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text)" }}>
+                {drill.explanation.safe_move}
+              </p>
             </div>
 
-            {/* Secondary breakdown — collapsed by default */}
+            {/* Occasional Pro prompt: a miss on a type most people miss, every 5th round at most */}
+            {!attempt.isCorrect && !isPremium() && getCohortMissRate(drill) >= 0.5 && attemptCount % 5 === 0 && (
+              <Link
+                href="/upgrade"
+                onClick={() => track("upgrade_trigger_contextual_shown", { drillId: drill.id, missRate: getCohortMissRate(drill) })}
+                className="flex items-center gap-2 text-sm py-1"
+                style={{ color: "var(--accent)" }}
+              >
+                <Sparkles size={16} strokeWidth={1.75} />
+                <span>See which scam types fool you most. <strong>Pro, $9.99 once</strong></span>
+              </Link>
+            )}
+
+            {/* Secondary details — collapsed by default */}
             <button
               onClick={() => setShowFullBreakdown((v) => !v)}
               className="w-full py-3 rounded-xl text-sm font-semibold border transition-colors duration-150 active:scale-95"
@@ -853,7 +788,7 @@ export default function ResultPage() {
                 color: "var(--text-muted)",
               }}
             >
-              {showFullBreakdown ? "Hide breakdown ↑" : "See full breakdown ↓"}
+              {showFullBreakdown ? "Fewer details ↑" : "More details ↓"}
             </button>
 
             {showFullBreakdown && <div className="space-y-5">
@@ -862,7 +797,7 @@ export default function ResultPage() {
             {drill.ground_truth === "legit" && drill.green_flags && drill.green_flags.length > 0 && (
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--success)" }}>
-                  Green Flags
+                  Signs it was real
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {drill.green_flags.map((flag) => (
@@ -882,7 +817,7 @@ export default function ResultPage() {
             {drill.ground_truth === "scam" && drill.red_flags.length > 0 && (
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
-                  Red Flags Review
+                  What you spotted
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {drill.red_flags.map((flag) => {
@@ -894,15 +829,15 @@ export default function ResultPage() {
                     if (isCorrectFlag && wasSelected) {
                       borderColor = "#22c55e";
                       color = "#22c55e";
-                      suffix = " ✓";
+                      suffix = " ✓ you spotted it";
                     } else if (isCorrectFlag && !wasSelected) {
                       borderColor = "#f59e0b";
                       color = "#f59e0b";
-                      suffix = " (missed)";
+                      suffix = " (you missed this)";
                     } else if (!isCorrectFlag && wasSelected) {
                       borderColor = "#ef4444";
                       color = "#ef4444";
-                      suffix = " (not a tell)";
+                      suffix = " (not a sign in this message)";
                     }
                     return (
                       <span
@@ -923,25 +858,12 @@ export default function ResultPage() {
               </div>
             )}
 
-            {/* What to do */}
-            <div
-              className="rounded-2xl p-3 border"
-              style={{ background: "var(--surface)", borderColor: "var(--accent)" + "33" }}
-            >
-              <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>
-                What To Do
+            {drill.explanation.behavioral_reinforcement && drill.explanation.behavioral_reinforcement !== drill.explanation.safe_move && (
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                {drill.explanation.behavioral_reinforcement}
               </p>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--text)" }}>
-                {drill.explanation.safe_move}
-              </p>
-              {drill.explanation.behavioral_reinforcement && drill.explanation.behavioral_reinforcement !== drill.explanation.safe_move && (
-                <p className="text-sm leading-relaxed mt-2 pt-2 border-t" style={{ color: "var(--text-muted)", borderColor: "var(--border)" }}>
-                  {drill.explanation.behavioral_reinforcement}
-                </p>
-              )}
-            </div>
+            )}
 
-            {/* Contextual upsell for non-premium users */}
             {!isPremium() && (
               <Link
                 href="/upgrade"
@@ -949,7 +871,7 @@ export default function ResultPage() {
                 style={{ color: "var(--accent)" }}
               >
                 <Sparkles size={14} strokeWidth={1.75} />
-                <span>Want reply scripts &amp; more? <strong>Upgrade to Pro</strong></span>
+                <span>Want reply scripts and more? <strong>See Pro</strong></span>
               </Link>
             )}
 
@@ -962,7 +884,7 @@ export default function ResultPage() {
                     className="text-xs"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    Report an issue with this drill
+                    Report a problem with this question
                   </button>
                 ) : (
                   <div
@@ -970,13 +892,13 @@ export default function ResultPage() {
                     style={{ background: "var(--surface)", borderColor: "var(--border)" }}
                   >
                     <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>
-                      What&apos;s wrong with this drill?
+                      What&apos;s wrong with this question?
                     </p>
                     {(
                       [
                         { value: "answer_wrong", label: "The answer is wrong" },
                         { value: "question_unclear", label: "Message is unclear or ambiguous" },
-                        { value: "red_flags_wrong", label: "Red flags are incorrect" },
+                        { value: "red_flags_wrong", label: "The warning signs are wrong" },
                         { value: "other", label: "Other" },
                       ] as { value: ContentFlag["reason"]; label: string }[]
                     ).map(({ value, label }) => (
@@ -1025,29 +947,13 @@ export default function ResultPage() {
         )}
       </div>
 
-      {/* XP summary — low noise, shown after the content */}
+      {/* Points — one quiet line */}
       {xpBreakdown && (
-        <div className="px-4 pt-4 pb-3 border-t" style={{ borderColor: "var(--border)" }}>
-          <div className="flex items-center gap-2 mb-3">
-            <span
-              className="font-display text-sm font-extrabold px-3 py-1 rounded-full"
-              style={{
-                background: "var(--signature-subtle)",
-                color: "var(--signature)",
-                border: "1px solid var(--signature-border)",
-                letterSpacing: "-0.01em",
-              }}
-            >
-              +{displayedXp} XP
-            </span>
-            {typeof window !== "undefined" && sessionStorage.getItem("isDailyChallenge") === "1" && (
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: "rgba(245,158,11,0.15)", color: "var(--warning)" }}>
-                ⚡ 2× Daily Challenge Bonus!
-              </span>
-            )}
-          </div>
-          {reward && <XpBar levelInfo={reward.levelInfo} animate />}
-        </div>
+        <p className="px-4 pt-3 pb-1 text-xs text-center" style={{ color: "var(--text-muted)" }}>
+          <strong style={{ color: "var(--signature)" }}>+{displayedXp} points</strong>
+          {typeof window !== "undefined" && sessionStorage.getItem("isDailyChallenge") === "1" && " (double for the daily challenge)"}
+          {reward && ` · Level ${reward.levelInfo.level}, ${reward.levelInfo.title}`}
+        </p>
       )}
 
       {/* Sticky footer */}
@@ -1073,7 +979,7 @@ export default function ResultPage() {
                   letterSpacing: "-0.01em",
                 }}
               >
-                Next Round →
+                Next round →
               </button>
               <button
                 onClick={handleShare}
@@ -1093,17 +999,17 @@ export default function ResultPage() {
                 style={{ background: "var(--accent-subtle)", borderColor: "var(--accent)" }}
               >
                 <p className="text-sm font-bold mb-1" style={{ color: "var(--text)" }}>
-                  You&apos;ve used your 3 free breakdowns for today
+                  You&apos;ve used today&apos;s 3 free explanations
                 </p>
                 <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--text-muted)" }}>
-                  Pro unlocks unlimited breakdowns — see exactly which red flags appeared, which you caught, and which you missed. Plus your full vulnerability profile across all scam types.
+                  Pro explains every round: the warning signs, which ones you caught and which you missed. It also shows which scam types fool you most.
                 </p>
                 <Link
                   href="/upgrade"
                   className="inline-block px-5 py-2 rounded-full font-bold text-sm"
                   style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                 >
-                  Unlock Full Breakdowns
+                  Get Pro
                 </Link>
               </div>
               <button
@@ -1111,7 +1017,7 @@ export default function ResultPage() {
                 className="w-full py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
                 style={{ background: "var(--surface-2)", color: "var(--text)", border: "1px solid var(--border)", cursor: "pointer" }}
               >
-                Next Round →
+                Next round →
               </button>
             </div>
           ) : (
@@ -1121,14 +1027,14 @@ export default function ResultPage() {
                 className="flex-1 py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
                 style={{ background: "var(--accent)", color: "var(--on-accent)" }}
               >
-                Show Full Picture
+                {drill.ground_truth === "scam" ? "See the warning signs" : "See why it was safe"}
               </button>
               <button
                 onClick={() => { tap(); router.push("/drill"); }}
                 className="py-4 px-5 rounded-2xl text-sm transition-colors duration-150 active:scale-95"
                 style={{ background: "var(--surface-2)", color: "var(--text-muted)", border: "1px solid var(--border)" }}
               >
-                Skip
+                Next
               </button>
             </div>
           )

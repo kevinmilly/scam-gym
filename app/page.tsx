@@ -31,7 +31,7 @@ const VALUE_PROPS = [
   {
     icon: <Brain size={24} strokeWidth={1.75} />,
     title: "Confidence tracking",
-    desc: "See when you're guessing vs when you're truly certain. Overconfidence is the real danger.",
+    desc: "See when you're guessing and when you really know. Feeling sure and being wrong is the real danger.",
   },
   {
     icon: <BarChart3 size={24} strokeWidth={1.75} />,
@@ -279,7 +279,7 @@ function HomePageInner() {
 
             {/* Psychology cue */}
             <p className="text-sm italic text-center my-4" style={{ color: "var(--text-muted)" }}>
-              Most people are overconfident about spotting scams.
+              Most people think they'd spot a scam. Many don't.
             </p>
 
             {/* Value props */}
@@ -484,7 +484,7 @@ function HomePageInner() {
                     {challengeDrill.pattern_family.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
                   </p>
                   <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
-                    {isCompleted ? "You completed today's challenge. Come back tomorrow!" : "2× XP bonus for completing this drill."}
+                    {isCompleted ? "You completed today's challenge. Come back tomorrow!" : "Double points for today's challenge."}
                   </p>
                   {!isCompleted && (
                     <button
@@ -595,11 +595,11 @@ function HomePageInner() {
                       .map((f) => f.family);
                     if (weakFamilies.length > 0) {
                       setFocusFamilies(weakFamilies);
-                      setFocusLabel("Autopilot: Weak Spots");
+                      setFocusLabel("Practicing your weak spots");
                       localStorage.setItem("scamgym_onboarded", "1");
                       router.push("/drill");
                     } else {
-                      setAutopilotMsg("Do a few more drills first — we need more data.");
+                      setAutopilotMsg("Do a few more rounds first, so we can see your weak spots.");
                       handleStart();
                     }
                   }}

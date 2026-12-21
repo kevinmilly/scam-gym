@@ -77,8 +77,8 @@ export default function ConversionInterstitial({ totalAttempts, accuracy, onDism
             {accuracyLine}
           </h2>
           <p className="text-sm mt-2 leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            You&apos;ve completed {totalAttempts} practice rounds. Pro shows exactly where you&apos;re still
-            vulnerable — and automatically trains those blind spots for you.
+            You&apos;ve completed {totalAttempts} practice rounds. Pro shows which scams could still
+            catch you, and practices those with you.
           </p>
         </div>
 
@@ -87,8 +87,8 @@ export default function ConversionInterstitial({ totalAttempts, accuracy, onDism
         <ul className="space-y-2">
           {[
             "See yourself getting safer week by week",
-            "Weakness autopilot — trains your blind spots automatically",
-            "Unlimited full breakdowns — no daily limit",
+            "Practice your weak spots in one tap",
+            "Explanations for every round, no daily limit",
             "Full attempt history — review every round you&apos;ve done",
           ].map((line) => (
             <li key={line} className="flex items-start gap-2 text-sm" style={{ color: "var(--text)" }}>

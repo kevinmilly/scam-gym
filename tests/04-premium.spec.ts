@@ -42,8 +42,8 @@ test.describe("Free user experience", () => {
   test("result page shows an upgrade link for free user (after reveal)", async ({ page }) => {
     await page.goto("/drill");
     await completeDrill(page);
-    await page.getByRole("button", { name: "Show Full Picture" }).click();
-    await page.getByRole("button", { name: /See full breakdown/ }).click();
+    await page.getByRole("button", { name: /See (the warning signs|why it was safe)/ }).click();
+    await page.getByRole("button", { name: /More details/ }).click();
     await expect(page.locator('main a[href="/upgrade"]').first()).toBeVisible();
   });
 
