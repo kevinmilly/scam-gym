@@ -1,0 +1,54 @@
+{
+  "_note": "Voice clips for audio drills, batch 1. Business callers only: family/friend drills stay text, because a stock voice that does not sound like the real relative gives the answer away. Stock ElevenLabs voices only; never a clone of a real person. Kevin previews every clip before it ships.",
+  "model": "eleven_multilingual_v2",
+  "clips": [
+    {
+      "id": "phone_ai_bank_safe_account_001",
+      "ground_truth": "scam",
+      "voice": "cjVigY5qzO86Huf0OWal",
+      "voice_name": "Eric (smooth, trustworthy)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Hi, this is Brian from NorthStar Bank's fraud team. I can see a twenty-three hundred dollar transfer pending from your checking account ending four four one seven. Did you authorize that? ... Okay. I've paused it, but your online banking login has been compromised. To protect your money, we need to move your balance into a temporary secure account while we reissue your card. I'll stay on the line while you set up the transfer. And please don't discuss this with branch staff. The breach may involve an employee."
+    },
+    {
+      "id": "phone_ai_search_support_number_001",
+      "ground_truth": "scam",
+      "voice": "lMW8EbJLNtRqnChXMd5j",
+      "voice_name": "Joe (pleasant)",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.8,
+        "style": 0.2
+      },
+      "text": "Thank you for calling Orbit Tech support, my name is Sam. I am sorry about the printer trouble. I can see on our system that your network has been flagged for suspicious activity, which is what is blocking the printer. To fix it, I will need to connect to your computer. Please go to the website I will give you and type in the six-digit code. Our network security plan is one ninety-nine per year, and I can take payment once we are connected."
+    },
+    {
+      "id": "phone_bank_callback_legit_001",
+      "ground_truth": "legit",
+      "voice": "XrExE9yKIg1WjnnlVkGX",
+      "voice_name": "Matilda (professional)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.1
+      },
+      "text": "Hello, this is NorthStar Bank calling about recent activity on your debit card. We noticed a purchase that's unusual for your account. For your security, we won't ask for any personal information on this call. Please call us back using the number on the back of your card, or check the alert in the NorthStar app. Thank you."
+    },
+    {
+      "id": "phone_pharmacy_voicemail_legit_001",
+      "ground_truth": "legit",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah (reassuring)",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.15
+      },
+      "text": "Hi, this is NovaMart Pharmacy on Elm Street, calling for the patient on this account. Your prescription is ready for pickup. Pickup hours are nine to seven. If you have questions, call the pharmacy at the number on your prescription label, or use the NovaMart app. Have a great day."
+    }
+  ]
+}

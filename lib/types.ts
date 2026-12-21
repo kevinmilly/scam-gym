@@ -56,6 +56,8 @@ export type Drill = {
   // comparison format
   paired_drill_id?: string;
   comparison_role?: "scam" | "legit";
+  // phone drills with a recorded clip (stock AI voice; business callers only)
+  audio?: { src: string; kind: "call" | "outgoing" | "voicemail" };
   message: {
     from_name: string | null;
     from_handle: string;

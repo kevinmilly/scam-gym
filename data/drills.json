@@ -47624,7 +47624,11 @@
       "authority_impersonation",
       "fear_lockout",
       "secrecy"
-    ]
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_ai_bank_safe_account_001.mp3",
+      "kind": "call"
+    }
   },
   {
     "id": "thread_dm_ai_pig_butchering_001",
@@ -47771,7 +47775,11 @@
       "remote_access",
       "authority_impersonation",
       "fear_lockout"
-    ]
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_ai_search_support_number_001.mp3",
+      "kind": "outgoing"
+    }
   },
   {
     "id": "email_ai_deepfake_celebrity_crypto_001",
@@ -47962,7 +47970,11 @@
       "bank",
       "fraud_alert",
       "legitimate"
-    ]
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_bank_callback_legit_001.mp3",
+      "kind": "voicemail"
+    }
   },
   {
     "id": "sms_login_code_legit_001",
@@ -48241,7 +48253,11 @@
       "healthcare",
       "notification",
       "legitimate"
-    ]
+    ],
+    "audio": {
+      "src": "/audio/drills/phone_pharmacy_voicemail_legit_001.mp3",
+      "kind": "voicemail"
+    }
   },
   {
     "id": "email_recruiter_legit_001",

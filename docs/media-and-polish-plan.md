@@ -57,7 +57,7 @@ Legit twins for each scam clip:
 |---|---|
 | Deepfake CEO video call: secret wire today | AI-avatar company **training video** from HR about benefits enrollment, a portal you already use, no deadline pressure |
 | Celebrity-style ad for a crypto platform | Bank's AI-narrated **explainer** ("We'll never ask you to move money to a safe account") |
-| Cloned grandson voice: bail, cash courier | Grandson's voicemail from **his saved number**: "Call me back when you can, nothing urgent" |
+| Tech-support callback scam: remote access + $199 plan | Pharmacy "prescription ready" voicemail (already written) |
 | "Bank fraud team" call: move your money | Real bank alert voicemail: "Call the number on your card" (already written) |
 
 Teaching line for the explanation screen: **"Made with AI ≠ scam. Asking for secret, urgent money = scam."**
@@ -69,7 +69,8 @@ Teaching line for the explanation screen: **"Made with AI ≠ scam. Asking for s
 1. **Made-up people only.** Stock AI avatars and stock voices. Never clone or imitate a real person: no relatives, no celebrities, no real executives.
 2. **Visible label on every clip:** "TRAINING SIMULATION · Scam Gym", so a clip can't be reused as a real scam if it leaks.
 3. **Check each tool's terms.** HeyGen and ElevenLabs restrict deceptive use. Educational simulations with a visible label should be fine, but read their acceptable-use policy before publishing.
-4. **Captions and transcripts on every clip.** Many 50+ users keep their phones muted, and some are hard of hearing.
+4. **Business callers only in audio and video.** Family and friend drills (grandson, "Dad", kidnapping) stay as text. A stock voice that doesn't sound like the user's real relative gives the answer away, so those drills would teach nothing. Decided 2026-12-21.
+5. **Captions and transcripts on every clip.** Many 50+ users keep their phones muted, and some are hard of hearing.
 
 ---
 

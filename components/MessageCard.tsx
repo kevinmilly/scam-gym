@@ -1,6 +1,7 @@
 import type { Drill } from "@/lib/types";
 import { drillMessage } from "@/lib/drillMessage";
 import { Smartphone } from "lucide-react";
+import CallCard from "./CallCard";
 
 type Props = { drill: Drill };
 
@@ -13,6 +14,9 @@ export default function MessageCard({ drill }: Props) {
   }
   if (channel === "sms") {
     return <SmsCard message={message} />;
+  }
+  if (channel === "phone") {
+    return <CallCard message={message} audio={drill.audio} />;
   }
   return <DmCard message={message} />;
 }
