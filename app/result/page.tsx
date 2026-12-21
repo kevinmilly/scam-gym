@@ -835,9 +835,10 @@ export default function ResultPage() {
                       color = "#f59e0b";
                       suffix = " (you missed this)";
                     } else if (!isCorrectFlag && wasSelected) {
-                      borderColor = "#ef4444";
-                      color = "#ef4444";
-                      suffix = " (not a sign in this message)";
+                      // Non-key flags mix secondary warning signs and decoys, so stay neutral rather than "wrong".
+                      borderColor = "var(--text-muted)";
+                      color = "var(--text-muted)";
+                      suffix = " (not one of the main signs)";
                     }
                     return (
                       <span

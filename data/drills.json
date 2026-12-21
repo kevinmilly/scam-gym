@@ -17543,12 +17543,12 @@
     "message": {
       "from_name": "Horizon Bank",
       "from_handle": "+1 (800) 555-9921",
-      "body": "Dear Valued Custumer, Horizon Bank here. We have detected FRAUDULENT CHARGES on you're account ending in 0000. To stop these charges you must verify you're identity IMEDIATELY. Click link: http://wellsfrago-secure.com/stop-fraud\n\nDo NOT ignore this message or you're account will be DEBITED $499. Respond YES to confirm you received this alert."
+      "body": "Dear Valued Custumer, Horizen Bank here. We have detected FRAUDULENT CHARGES on you're account ending in 0000. To stop these charges you must verify you're identity IMEDIATELY. Click link: http://horizen-bank-secure.com/stop-fraud\n\nDo NOT ignore this message or you're account will be DEBITED $499. Respond YES to confirm you received this alert."
     },
     "red_flags": [
       {
         "id": "misspelled_bank_name",
-        "label": "Bank name misspelled as 'Wells Frago'"
+        "label": "Bank name misspelled as 'Horizen Bank'"
       },
       {
         "id": "generic_account_number",
@@ -17556,7 +17556,7 @@
       },
       {
         "id": "lookalike_domain",
-        "label": "Link uses 'wellsfrago-secure.com' not horizonbank.com"
+        "label": "Link uses 'horizen-bank-secure.com', not horizonbank.com"
       },
       {
         "id": "debit_threat",
@@ -17573,11 +17573,11 @@
       "lookalike_domain"
     ],
     "explanation": {
-      "short": "The bank name is misspelled as 'Wells Frago,' the account number is a generic '0000,' and the link goes to 'wellsfrago-secure.com' — all clear signs of a scam text.",
+      "short": "The bank's own name is misspelled as 'Horizen,' the account number is a generic '0000,' and the link goes to 'horizen-bank-secure.com' — all clear signs of a scam text.",
       "tells": [
-        "'Wells Frago' is a misspelling of Horizon Bank — real banks spell their own names correctly",
+        "'Horizen' is a misspelling of Horizon Bank — real banks spell their own names correctly",
         "Your bank knows your real account number — 'ending in 0000' is a giveaway it's fake",
-        "'wellsfrago-secure.com' is a misspelled lookalike domain, not horizonbank.com",
+        "'horizen-bank-secure.com' is a misspelled lookalike domain, not horizonbank.com",
         "Threatening a $499 charge if you don't respond is a fear tactic with no legal basis"
       ],
       "safe_move": "Delete the text. Call Horizon Bank at 1-800-555-4732 (the number on the back of your card) if you have concerns.",
@@ -17588,7 +17588,6 @@
       "bank_fraud",
       "sms",
       "smishing",
-      "wells_fargo",
       "obvious_scam",
       "beginner"
     ],
