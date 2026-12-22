@@ -163,8 +163,12 @@ test.describe("Upgrade page", () => {
   test("upgrade page shows feature list and price", async ({ page }) => {
     await page.goto("/upgrade");
     await expect(page.getByText("Know your blind spots.")).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Unlock Pro for \$9\.99/ })).toBeVisible();
-    await expect(page.getByText(/^One-time payment\./)).toBeVisible();
+    // Two buy buttons: one near the top (on screen without scrolling) and one after the feature cards.
+    const buy = page.getByRole("link", { name: /^Unlock Pro for \$9\.99/ });
+    await expect(buy).toHaveCount(2);
+    await expect(buy.first()).toBeInViewport();
+    await expect(page.getByText("$9.99 once. No subscription.")).toBeVisible();
+    await expect(page.getByText(/^Pay once, keep it\./).first()).toBeVisible();
   });
 
   test("upgrade page shows Already purchased link for restore", async ({

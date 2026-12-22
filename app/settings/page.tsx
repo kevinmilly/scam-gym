@@ -234,8 +234,8 @@ export default function SettingsPage() {
               </span>
             </Link>
             <Link
-              href="/upgrade"
-              className="block text-center text-xs py-2"
+              href="/upgrade#restore"
+              className="block text-center text-xs py-2 min-h-11"
               style={{ color: "var(--text-muted)" }}
             >
               Already purchased? Restore access →
@@ -461,7 +461,7 @@ export default function SettingsPage() {
             </div>
             <div className="px-4 py-4">
               <p className="font-semibold text-sm mb-1" style={{ color: "var(--text)" }}>Import Data</p>
-              <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>Restore from a Scam Gym backup (the .json file made by Download backup).</p>
+              <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>Load your practice history from a backup file (the .json file made by Download backup). This does not restore Pro.</p>
               <label className="inline-block px-4 py-2 rounded-xl text-sm font-semibold border cursor-pointer" style={{ borderColor: "var(--border)", color: "var(--text)" }}>
                 Choose file
                 <input type="file" accept=".json" onChange={handleImport} className="hidden" />

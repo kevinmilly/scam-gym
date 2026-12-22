@@ -6,7 +6,7 @@ import { isPremium, unlockPremiumWithToken, PREMIUM_PRICE, PREMIUM_TAGLINE, PREM
 import { isNativeAndroid } from "@/lib/platform";
 import { purchasePremium, restorePurchases } from "@/lib/playBilling";
 import { track } from "@/lib/analytics";
-import { Search, TrendingUp, Cpu, Sparkles, ChevronRight, Check, Target, Zap, Bookmark, Flame } from "lucide-react";
+import { Search, TrendingUp, Cpu, Sparkles, ChevronRight, Check, Target, Zap, Bookmark, Flame, MessageCircle, ShieldCheck } from "lucide-react";
 
 const UPGRADE_OUTCOMES = [
   {
@@ -42,6 +42,8 @@ export default function UpgradePage() {
   // Android-only purchase / restore state
   const [playStatus, setPlayStatus] = useState<"idle" | "purchasing" | "restoring">("idle");
   const [playMessage, setPlayMessage] = useState<{ kind: "success" | "error"; text: string } | null>(null);
+  // Which buy button was tapped, so its message shows next to it.
+  const [ctaWhere, setCtaWhere] = useState<"top" | "bottom" | "restore">("top");
 
   useEffect(() => {
     setPremium(isPremium());
@@ -56,6 +58,17 @@ export default function UpgradePage() {
     }
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  // Settings' "Already purchased? Restore access" links to /upgrade#restore: go straight to restoring.
+  useEffect(() => {
+    if (window.location.hash !== "#restore" || isPremium()) return;
+    if (isNativeAndroid()) {
+      handlePlayRestore();
+    } else {
+      setShowRestore(true);
+    }
+    requestAnimationFrame(() => document.getElementById("restore")?.scrollIntoView({ block: "center" }));
   }, []);
 
   async function handleRestore() {
@@ -73,7 +86,8 @@ export default function UpgradePage() {
     }
   }
 
-  async function handlePlayPurchase() {
+  async function handlePlayPurchase(where: "top" | "bottom") {
+    setCtaWhere(where);
     setPlayStatus("purchasing");
     setPlayMessage(null);
     track("purchase_started", { platform: "android" });
@@ -89,6 +103,7 @@ export default function UpgradePage() {
   }
 
   async function handlePlayRestore() {
+    setCtaWhere("restore");
     setPlayStatus("restoring");
     setPlayMessage(null);
     const result = await restorePurchases();
@@ -100,6 +115,50 @@ export default function UpgradePage() {
       setPlayMessage({ kind: "error", text: result.reason || "No previous purchase found on this account." });
     }
     setPlayStatus("idle");
+  }
+
+  function renderCta(where: "top" | "bottom") {
+    return onAndroid ? (
+              <div className="space-y-3">
+                <button
+                  onClick={() => handlePlayPurchase(where)}
+                  disabled={playStatus !== "idle"}
+                  aria-label={`Unlock Pro for ${PREMIUM_PRICE}`}
+                  className="block w-full text-center py-4 rounded-2xl font-bold text-base transition-all active:scale-95 disabled:opacity-60"
+                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
+                >
+                  {playStatus === "purchasing" && ctaWhere === where ? "Opening Google Play…" : `Unlock Pro — ${PREMIUM_PRICE}`}
+                </button>
+                <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>
+                  {PREMIUM_SUBTEXT}
+                </p>
+                {playMessage && ctaWhere === where && (
+                  <p
+                    className="text-xs text-center"
+                    style={{ color: playMessage.kind === "success" ? "var(--success)" : "var(--danger)" }}
+                  >
+                    {playMessage.text}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <a
+                  href={STRIPE_PAYMENT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Unlock Pro for ${PREMIUM_PRICE} — opens checkout in a new tab`}
+                  onClick={() => track("purchase_started", { platform: "web" })}
+                  className="block w-full text-center py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
+                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
+                >
+                  Unlock Pro — {PREMIUM_PRICE}
+                </a>
+                <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>
+                  {PREMIUM_SUBTEXT}
+                </p>
+              </div>
+            );
   }
 
   return (
@@ -147,6 +206,8 @@ export default function UpgradePage() {
               { icon: <Zap size={20} strokeWidth={1.75} />, label: "10-round check-up session", href: "/session" },
               { icon: <Bookmark size={20} strokeWidth={1.75} />, label: "Saved rounds", href: "/stats" },
               { icon: <Flame size={20} strokeWidth={1.75} />, label: "Streak tracking", href: "/stats" },
+              { icon: <MessageCircle size={20} strokeWidth={1.75} />, label: "All reply scripts", href: "/help/scripts" },
+              { icon: <ShieldCheck size={20} strokeWidth={1.75} />, label: "Unlimited trusted contacts", href: "/help/vault" },
             ].map(({ icon, label, href }) => (
               <button
                 key={label}
@@ -173,6 +234,9 @@ export default function UpgradePage() {
                 {PREMIUM_TAGLINE}
               </p>
             </div>
+
+            {/* Buy button near the top, so it is on screen without scrolling */}
+            {renderCta("top")}
 
             <div className="space-y-4">
               {UPGRADE_OUTCOMES.map((outcome) => (
@@ -202,52 +266,13 @@ export default function UpgradePage() {
               ))}
             </div>
 
-            {/* Purchase CTA — branches on platform */}
-            {onAndroid ? (
-              <div className="space-y-3">
-                <button
-                  onClick={handlePlayPurchase}
-                  disabled={playStatus !== "idle"}
-                  aria-label={`Unlock Pro for ${PREMIUM_PRICE}`}
-                  className="block w-full text-center py-4 rounded-2xl font-bold text-base transition-all active:scale-95 disabled:opacity-60"
-                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
-                >
-                  {playStatus === "purchasing" ? "Opening Google Play…" : `Unlock Pro — ${PREMIUM_PRICE}`}
-                </button>
-                <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>
-                  {PREMIUM_SUBTEXT}
-                </p>
-                {playMessage && (
-                  <p
-                    className="text-xs text-center"
-                    style={{ color: playMessage.kind === "success" ? "var(--success)" : "var(--danger)" }}
-                  >
-                    {playMessage.text}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <a
-                  href={STRIPE_PAYMENT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Unlock Pro for ${PREMIUM_PRICE} — opens checkout in a new tab`}
-                  onClick={() => track("purchase_started", { platform: "web" })}
-                  className="block w-full text-center py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
-                  style={{ background: "var(--accent)", color: "var(--on-accent)" }}
-                >
-                  Unlock Pro — {PREMIUM_PRICE}
-                </a>
-                <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>
-                  {PREMIUM_SUBTEXT}
-                </p>
-              </div>
-            )}
+            {/* Purchase CTA, repeated after the feature cards */}
+            {renderCta("bottom")}
 
             {/* Restore section — branches on platform */}
             {onAndroid ? (
               <div
+                id="restore"
                 className="rounded-2xl border px-4 py-4 space-y-2"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
@@ -265,9 +290,19 @@ export default function UpgradePage() {
                 >
                   {playStatus === "restoring" ? "Checking…" : "Restore purchases"}
                 </button>
+                {playMessage && ctaWhere === "restore" && playStatus === "idle" && (
+                  <p
+                    role="status"
+                    className="text-xs"
+                    style={{ color: playMessage.kind === "success" ? "var(--success)" : "var(--danger)" }}
+                  >
+                    {playMessage.text}
+                  </p>
+                )}
               </div>
             ) : (
               <div
+                id="restore"
                 className="rounded-2xl border px-4 py-4"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
               >
