@@ -19,7 +19,9 @@
     "android:build": "cd android && .\\gradlew.bat assembleRelease",
     "android:bundle": "cd android && .\\gradlew.bat bundleRelease",
     "android:build-full": "npm run build:mobile && npm run android:sync && npm run android:bundle",
-    "check:brands": "node scripts/check-brands.mjs"
+    "check:brands": "node scripts/check-brands.mjs",
+    "test:unit": "node --import tsx --test tests/unit/*.unit.ts",
+    "check:api": "node scripts/api-health.mjs"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^8.2.0",
