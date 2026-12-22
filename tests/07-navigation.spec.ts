@@ -162,7 +162,8 @@ test.describe("Stats page", () => {
 test.describe("Upgrade page", () => {
   test("upgrade page shows feature list and price", async ({ page }) => {
     await page.goto("/upgrade");
-    await expect(page.getByText("Know your blind spots.")).toBeVisible();
+    await expect(page.getByText("Understand every scam.")).toBeVisible();
+    await expect(page.getByText("Every round explained")).toBeVisible();
     // Two buy buttons: one near the top (on screen without scrolling) and one after the feature cards.
     const buy = page.getByRole("link", { name: /^Unlock Pro for \$9\.99/ });
     await expect(buy).toHaveCount(2);

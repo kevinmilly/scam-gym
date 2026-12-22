@@ -6,26 +6,28 @@ import { isPremium, unlockPremiumWithToken, PREMIUM_PRICE, PREMIUM_TAGLINE, PREM
 import { isNativeAndroid } from "@/lib/platform";
 import { purchasePremium, restorePurchases } from "@/lib/playBilling";
 import { track } from "@/lib/analytics";
-import { Search, TrendingUp, Cpu, Sparkles, ChevronRight, Check, Target, Zap, Bookmark, Flame, MessageCircle, ShieldCheck } from "lucide-react";
+import { FREE_SCRIPT_COUNT, TOTAL_SCRIPT_COUNT } from "@/lib/replyScripts";
+import { Search, TrendingUp, BookOpen, Sparkles, ChevronRight, Check, Target, Zap, Bookmark, Flame, MessageCircle, ShieldCheck } from "lucide-react";
 
+// Ordered by what free users feel first: the daily explanation limit, then personal training, then real-world tools.
 const UPGRADE_OUTCOMES = [
   {
-    icon: <Search size={24} strokeWidth={1.75} />,
-    headline: "Find your 3 biggest blind spots",
-    description: "Most people have a scam type they consistently miss — often while feeling confident. Pro shows you exactly which categories can still fool you, so you can fix them before it costs you.",
-    features: ["See yourself getting safer week by week", "Know which scams are most likely to fool you", "Focused weak-spot practice"],
+    icon: <BookOpen size={24} strokeWidth={1.75} />,
+    headline: "Every round explained",
+    description: "Free gives you 3 full explanations a day. Pro explains every round: the warning signs, which ones you caught, and which ones you missed.",
+    features: ["The full breakdown after every round", "See exactly which warning signs you missed", "No daily limit"],
   },
   {
-    icon: <TrendingUp size={24} strokeWidth={1.75} />,
-    headline: "Know if you're actually getting safer",
-    description: "Free practice builds your instincts. Pro shows whether those instincts are actually improving — with a trend chart and full history so you can see real progress, not just feelings.",
-    features: ["A chart of your progress, week by week", "Full attempt history — review every round", "10-minute check-up session mode"],
+    icon: <Target size={24} strokeWidth={1.75} />,
+    headline: "Your weak spots, trained",
+    description: "Most people have a scam type that keeps catching them, often while they feel sure. As you practice, Pro finds yours and drills it, so you can see yourself getting safer.",
+    features: ["Your scam blind spots, by type", "One-tap practice on your weak spots", "Progress chart, full history and 10-round check-ups"],
   },
   {
-    icon: <Cpu size={24} strokeWidth={1.75} />,
-    headline: "\"I'll train your weak spots for you\"",
-    description: "One tap and the app focuses entirely on the scam types that can still catch you. No guessing what to practice: the app picks the scams you miss most.",
-    features: ["Practice your weak spots in one tap", "Train the scams that can still fool you", "Save rounds you want to show your family"],
+    icon: <MessageCircle size={24} strokeWidth={1.75} />,
+    headline: "Ready for the real thing",
+    description: "When a real scam reaches you, know what to say and who to call. Pro gives you every reply script and room for all your trusted contacts.",
+    features: [`All ${TOTAL_SCRIPT_COUNT} reply scripts (free has ${FREE_SCRIPT_COUNT})`, "Unlimited trusted contacts: your bank's real number and more", "Save rounds to show your family"],
   },
 ];
 
@@ -225,10 +227,10 @@ export default function UpgradePage() {
           <>
             <div className="text-center">
               <h1 className="text-[28px] font-bold leading-tight tracking-tight mb-2" style={{ color: "var(--text)" }}>
-                Know your blind spots.
+                Understand every scam.
               </h1>
               <p className="text-sm mb-1" style={{ color: "var(--text-muted)" }}>
-                Free rounds build your instincts. Pro shows you where they&apos;re still failing.
+                Free practice keeps you sharp. Pro explains every round, trains your weak spots and gets you ready for a real one.
               </p>
               <p className="text-sm font-bold" style={{ color: "var(--accent)" }}>
                 {PREMIUM_TAGLINE}
