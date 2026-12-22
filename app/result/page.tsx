@@ -25,6 +25,7 @@ import { getLevelInfo } from "@/lib/xp";
 import { shouldShowInterstitial, dismissInterstitial, isGated, recordGateHit, TRIAL_LIMITS } from "@/lib/trial";
 import { maybeRequestReview } from "@/lib/nativeReview";
 import ConversionInterstitial from "@/components/ConversionInterstitial";
+import { SOTW_SESSION_KEY, type ScamOfWeekEntry } from "@/lib/scamOfWeek";
 
 // Rough difficulty estimate by pattern family (NOT real data — never show these numbers to users)
 const COHORT_MISS_RATES: Record<string, number> = {
@@ -491,6 +492,29 @@ export default function ResultPage() {
         <p className="text-sm" style={{ color: "var(--text-muted)" }}>
           {summaryText}
         </p>
+
+        {/* Scam of the week: where it was reported, and what to do if you already responded */}
+        {(() => {
+          if (typeof window === "undefined" || sessionStorage.getItem("isScamOfWeek") !== "1") return null;
+          let sotw: ScamOfWeekEntry | null = null;
+          try { sotw = JSON.parse(sessionStorage.getItem(SOTW_SESSION_KEY) ?? "null"); } catch { /* ignore */ }
+          if (!sotw || sotw.drill?.id !== drill.id) return null;
+          return (
+            <div className="rounded-2xl p-3 border" style={{ background: "var(--surface)", borderColor: "var(--signature)" }}>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--signature)" }}>
+                Scam of the week
+              </p>
+              <p className="text-sm leading-relaxed mb-2" style={{ color: "var(--text)" }}>
+                {sotw.summary} Reported by {sotw.source.name}.
+              </p>
+              {sotw.if_you_responded && (
+                <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                  <strong style={{ color: "var(--text)" }}>Already responded to one of these?</strong> {sotw.if_you_responded}
+                </p>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Consequence */}
         <div

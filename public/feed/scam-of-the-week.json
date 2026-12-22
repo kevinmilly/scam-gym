@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "current": {
+    "week_of": "2026-12-21",
+    "title": "Fake government officials asking you to mail your savings",
+    "summary": "Scammers are pretending to be top officials at a consumer protection agency and telling people to withdraw their savings and mail it or hand it to a courier.",
+    "source": {
+      "name": "the FTC",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
+      "date": "2026-12-17"
+    },
+    "if_you_responded": "If you sent cash or gave out bank details, call your bank now using the number on your card, then report it at ReportFraud.ftc.gov. If a courier is coming to collect, don't hand anything over and call your local police.",
+    "drill": {
+      "id": "sotw_2026_12_21_cash_courier",
+      "channel": "sms",
+      "pattern_family": "government_impersonation",
+      "difficulty": 3,
+      "ground_truth": "scam",
+      "context": "family_safety",
+      "ai_amplified": false,
+      "message": {
+        "from_name": "Federal Consumer Protection Office",
+        "from_handle": "+1 (202) 555-0147",
+        "subject": null,
+        "body": "OFFICIAL NOTICE: Your bank accounts are linked to an active fraud investigation (Case FCP-88213). To protect your savings, Director R. Hale has approved a secure transfer.\n\nWithdraw your balance in cash, seal it in a box, and give it to our courier or mail it to our secure processing center. Do not discuss this case with bank staff, as they may be involved.\n\nCall 202-555-0147 today to arrange pickup."
+      },
+      "red_flags": [
+        {
+          "id": "withdraw_cash",
+          "label": "Tells you to withdraw your savings in cash"
+        },
+        {
+          "id": "courier_or_mail",
+          "label": "Wants the cash handed to a courier or mailed in a box"
+        },
+        {
+          "id": "keep_secret_from_bank",
+          "label": "Tells you not to talk to your bank"
+        },
+        {
+          "id": "official_name_drop",
+          "label": "Drops a director's name to sound official"
+        },
+        {
+          "id": "unexpected_text",
+          "label": "An agency texting you out of the blue"
+        }
+      ],
+      "correct_red_flag_ids": [
+        "withdraw_cash",
+        "courier_or_mail",
+        "keep_secret_from_bank",
+        "unexpected_text"
+      ],
+      "explanation": {
+        "short": "No government agency will ever tell you to withdraw cash, box it up, or hand it to a courier. That request alone means it's a scam.",
+        "tells": [
+          "Real agencies never ask you to move money to 'protect' it, and never collect cash by courier or mail",
+          "Telling you to keep it from your bank is how scammers stop someone from warning you",
+          "A named 'director' and a case number are easy to make up and prove nothing",
+          "A government office doesn't open a fraud case with you by text message"
+        ],
+        "safe_move": "Don't reply or call the number. Call your bank using the number on the back of your card, and tell a family member or friend what happened.",
+        "consequence": "Cash handed to a courier or mailed is almost impossible to trace or get back. Victims of this scam have lost their entire savings.",
+        "behavioral_reinforcement": "If anyone claiming to be the government asks you to withdraw cash, mail money or meet a courier, stop. It's always a scam."
+      },
+      "tags": [
+        "government_impersonation",
+        "cash_courier",
+        "scam_of_the_week"
+      ],
+      "tricks": []
+    }
+  },
+  "archive": []
+}

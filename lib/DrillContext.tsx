@@ -29,6 +29,8 @@ type DrillContextValue = {
   setFocusFamilies: (families: string[]) => void;
   focusLabel: string | null; // e.g. "Autopilot: Weak Spots" or "Focus: Bank Fraud"
   setFocusLabel: (label: string | null) => void;
+  /** Serve this exact drill next (Daily Challenge, Scam of the week). */
+  playSpecific: (drill: Drill) => void;
 };
 
 const DrillContext = createContext<DrillContextValue | null>(null);
@@ -40,6 +42,8 @@ export function DrillProvider({ children }: { children: React.ReactNode }) {
   const [focusFamilies, setFocusFamiliesState] = useState<string[]>([]);
   const [focusLabel, setFocusLabel] = useState<string | null>(null);
   const attemptsRef = useRef<Attempt[]>([]);
+  // Set when a specific drill was requested, so the async queue setup doesn't replace it.
+  const forcedRef = useRef<Drill | null>(null);
 
   // Load persisted focus on mount. Deferred to an effect (not lazy init) so
   // SSR and first client render match before hydration.
@@ -96,12 +100,18 @@ export function DrillProvider({ children }: { children: React.ReactNode }) {
     refreshAttempts().then(() => {
       const current = selectNextDrill(pool, attemptsRef.current);
       const next = selectNextDrill(pool, attemptsRef.current, current.id);
-      setCurrentDrill(current);
-      setNextDrill(next);
+      setCurrentDrill(forcedRef.current ?? current);
+      setNextDrill(forcedRef.current ? current : next);
     });
   }, [focusFamilies, refreshAttempts, buildPool]);
 
+  const playSpecific = useCallback((drill: Drill) => {
+    forcedRef.current = drill;
+    setCurrentDrill(drill);
+  }, []);
+
   const advance = useCallback(() => {
+    forcedRef.current = null;
     setCurrentDrill(nextDrill);
     const pool = buildPool(focusFamilies);
     const upcoming = selectNextDrill(pool, attemptsRef.current, nextDrill?.id);
@@ -131,6 +141,7 @@ export function DrillProvider({ children }: { children: React.ReactNode }) {
         setFocusFamilies,
         focusLabel,
         setFocusLabel,
+        playSpecific,
       }}
     >
       {children}

@@ -19,6 +19,7 @@ import { track, openPractice, closePractice, markPracticeCompleted } from "@/lib
 import { computePostDrillReward } from "@/lib/progression";
 import { allDrills } from "@/lib/DrillContext";
 import { completeDailyChallenge } from "@/lib/dailyChallenge";
+import { markScamOfWeekDone, SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
 import { Loader2, ShieldAlert, ShieldCheck, Lock, Inbox, X as XIcon, ChevronDown } from "lucide-react";
 
 const CONFIDENCE_OPTIONS = [50, 60, 70, 85, 95];
@@ -208,6 +209,19 @@ drill_type: drillType === "standard" ? undefined : drillType,
       sessionStorage.setItem("lastReward", JSON.stringify(reward));
       if (isDailyChallenge) sessionStorage.setItem("isDailyChallenge", "1");
       else sessionStorage.removeItem("isDailyChallenge");
+
+      // Scam of the week: remember it's done and tell the result page to show its source.
+      let isScamOfWeek = false;
+      try {
+        const sotw = JSON.parse(sessionStorage.getItem(SOTW_SESSION_KEY) ?? "null");
+        isScamOfWeek = sotw?.drill?.id === currentDrill!.id;
+      } catch { /* ignore */ }
+      if (isScamOfWeek) {
+        markScamOfWeekDone(currentDrill!.id);
+        sessionStorage.setItem("isScamOfWeek", "1");
+      } else {
+        sessionStorage.removeItem("isScamOfWeek");
+      }
       if (comparisonPair) {
         sessionStorage.setItem("comparisonPair", JSON.stringify(comparisonPair));
       }

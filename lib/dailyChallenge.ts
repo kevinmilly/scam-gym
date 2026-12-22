@@ -24,8 +24,10 @@ function seededIndex(seed: string, max: number): number {
 /** Get today's challenge drill from a pool of all drills. */
 export function getDailyChallengeDrill(allDrills: Drill[]): Drill {
   const date = today();
-  const idx = seededIndex(date, allDrills.length);
-  return allDrills[idx];
+  // Only drills that can be served on their own (the "legit" half of a comparison pair can't).
+  const pool = allDrills.filter((d) => d.comparison_role !== "legit");
+  const idx = seededIndex(date, pool.length);
+  return pool[idx];
 }
 
 /** Load the persisted challenge state for today. Returns null if no data or stale date. */

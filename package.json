@@ -18,7 +18,8 @@
     "android:open": "npx cap open android",
     "android:build": "cd android && .\\gradlew.bat assembleRelease",
     "android:bundle": "cd android && .\\gradlew.bat bundleRelease",
-    "android:build-full": "npm run build:mobile && npm run android:sync && npm run android:bundle"
+    "android:build-full": "npm run build:mobile && npm run android:sync && npm run android:bundle",
+    "check:brands": "node scripts/check-brands.mjs"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^8.2.0",

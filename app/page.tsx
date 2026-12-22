@@ -18,6 +18,7 @@ import { getDailyChallengeDrill, getDailyChallengeState, secondsUntilMidnight, f
 import { initPushNotifications } from "@/lib/pushNotifications";
 import PremiumGate from "@/components/PremiumGate";
 import SignInPromo from "@/components/SignInPromo";
+import ScamOfWeekCard from "@/components/ScamOfWeekCard";
 import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, Settings as SettingsIcon, ShieldCheck, Clock } from "lucide-react";
 
 const ONBOARDED_KEY = "scamgym_onboarded";
@@ -51,7 +52,7 @@ export default function HomePage() {
 function HomePageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { attempts, setFocusFamilies, setFocusLabel } = useDrillContext();
+  const { attempts, setFocusFamilies, setFocusLabel, playSpecific } = useDrillContext();
   const [checked, setChecked] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [premiumJustActivated, setPremiumJustActivated] = useState(false);
@@ -456,6 +457,9 @@ function HomePageInner() {
               <ChevronRight size={16} strokeWidth={1.75} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
             </Link>
 
+            {/* Scam of the week (from the scamgym.com feed) */}
+            <ScamOfWeekCard />
+
             {/* Daily Challenge */}
             {(() => {
               const challengeDrill = getDailyChallengeDrill(allDrills);
@@ -470,13 +474,13 @@ function HomePageInner() {
                   }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2">
-                    <div className="flex items-center gap-2 whitespace-nowrap">
+                    <div className="flex items-center gap-2">
                       <Zap size={16} strokeWidth={1.75} style={{ color: isCompleted ? "var(--success)" : "var(--accent)" }} />
                       <span className="text-xs font-bold uppercase tracking-widest" style={{ color: isCompleted ? "var(--success)" : "var(--accent)" }}>
                         Daily Challenge
                       </span>
                     </div>
-                    <span className="text-xs whitespace-nowrap" style={{ color: "var(--text-muted)" }}>
+                    <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                       {isCompleted ? "Done ✓" : `Resets in ${countdown}`}
                     </span>
                   </div>
@@ -491,6 +495,7 @@ function HomePageInner() {
                       onClick={() => {
                         tap();
                         sessionStorage.setItem("dailyChallengeId", challengeDrill.id);
+                        playSpecific(challengeDrill);
                         router.push("/drill");
                       }}
                       className="w-full py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95"

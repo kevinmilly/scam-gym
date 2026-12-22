@@ -48,6 +48,7 @@ export default function PrivacyPage() {
           <li><strong>Stripe</strong> — payment processing for Pro on the website. We never see your card details. <a href="https://stripe.com/privacy" className="underline">Stripe Privacy Policy</a></li>
           <li><strong>PostHog</strong> — usage analytics: which screens you open and which practice rounds you finish, with an anonymous ID. PostHog estimates your rough location (city or country) from your IP address. We never send message text, your email or your name. <a href="https://posthog.com/privacy" className="underline">PostHog Privacy Policy</a></li>
           <li><strong>Firebase Cloud Messaging (Google)</strong> — if you allow reminders, a notification token for your device is sent to our server so we can send the daily reminder.</li>
+          <li><strong>Weekly content from scamgym.com</strong> — the app downloads the &quot;Scam of the week&quot; practice round from our website. This is a plain download: nothing about you is sent with it. Like any web request, our host (Vercel) briefly sees your IP address.</li>
         </ul>
       </section>
 
