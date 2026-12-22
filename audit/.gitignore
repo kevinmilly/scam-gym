@@ -1,0 +1,4 @@
+# Large generated screenshots; reports and first-use traces stay tracked
+runs/*/sweep/shots/
+runs/*/sweep/issues.json
+runs/*.log

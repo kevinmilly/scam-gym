@@ -1,0 +1,641 @@
+# Stage 0 sweep · R002
+
+Build: static export in `out/` (1.0.11 bundle). Generated 2026-12-22T11:27:15.524Z.
+
+Automated findings are leads, not verdicts: each needs a human or role reviewer to confirm. Pink outlines in screenshots mark flagged elements.
+
+## Screen sweep
+
+Configurations: chromium-360-t100, chromium-360-t130, chromium-360-t200, chromium-390-t100, chromium-390-t130, chromium-390-t200, chromium-412-t100, chromium-412-t130, chromium-412-t200, webkit-390-t100, webkit-390-t130. Text sizes emulate Android font scaling by scaling the root font size.
+
+### Layout findings
+
+#### page-sideways-scroll (8)
+
+- **stats-40-attempts** · "History" · page is 615px wide in a 360px viewport · in 4/11 configs (chromium-360-t200, chromium-390-t130, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-pro** · "History" · page is 615px wide in a 360px viewport · in 4/11 configs (chromium-360-t200, chromium-390-t130, chromium-390-t200, chromium-412-t200) · shot `shots/stats-pro__chromium-360-t200.png`
+- **home-new-user** · "DAILY CHALLENGE" · page is 402px wide in a 360px viewport · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/home-new-user__chromium-360-t200.png`
+- **home-returning** · "DAILY CHALLENGE" · page is 402px wide in a 360px viewport · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/home-returning__chromium-360-t200.png`
+- **stats-40-attempts** · "Home Practice Stats Settings" · page is 401px wide in a 360px viewport · in 1/11 configs (chromium-360-t130) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **settings** · "ON" · page is 370px wide in a 360px viewport · in 1/11 configs (chromium-360-t200) · shot `shots/settings__chromium-360-t200.png`
+- **stats-pro** · "Home Practice Stats Settings" · page is 401px wide in a 360px viewport · in 1/11 configs (chromium-360-t130) · shot `shots/stats-pro__chromium-360-t130.png`
+- **session-start-pro** · "1/10 EMAIL" · page is 387px wide in a 360px viewport · in 1/11 configs (chromium-360-t200) · shot `shots/session-start-pro__chromium-360-t200.png`
+
+#### text-off-screen (9)
+
+- **stats-40-attempts** · "History" · text spans x 319–376 in a 360px viewport · in 4/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **stats-40-attempts** · "Settings" · text spans x 331–370 in a 360px viewport · in 4/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **stats-pro** · "History" · text spans x 319–376 in a 360px viewport · in 4/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-pro__chromium-360-t130.png`
+- **stats-pro** · "Settings" · text spans x 331–370 in a 360px viewport · in 4/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-pro__chromium-360-t130.png`
+- **stats-40-attempts** · "Milestones" · text spans x 272–405 in a 360px viewport · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-40-attempts** · "Stats" · text spans x 373–396 in a 360px viewport · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-pro** · "Milestones" · text spans x 272–405 in a 360px viewport · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/stats-pro__chromium-360-t200.png`
+- **stats-pro** · "Stats" · text spans x 373–396 in a 360px viewport · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/stats-pro__chromium-360-t200.png`
+- **session-start-pro** · "EMAIL" · text spans x 287–369 in a 360px viewport · in 1/11 configs (chromium-360-t200) · shot `shots/session-start-pro__chromium-360-t200.png`
+
+#### text-outside-card (23)
+
+- **home-new-user** · "Daily Challenge" · text extends 96px outside its card (main#main-content > div.flex.flex-col > div.pb-40 > div.card-base.p-4) · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/home-new-user__chromium-360-t200.png`
+- **home-returning** · "Daily Challenge" · text extends 96px outside its card (main#main-content > div.flex.flex-col > div.pb-40 > div.card-base.p-4) · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/home-returning__chromium-360-t200.png`
+- **result-first-ever-revealed** · "Wrong + sure" · text extends 11px outside its card (div.space-y-5.animate-revealIn > div.rounded-2xl.p-3 > div.grid.grid-cols-3 > div.rounded-xl.p-2.5) · in 2/11 configs (chromium-360-t200, chromium-412-t200) · shot `shots/result-first-ever-revealed__chromium-360-t200.png`
+- **result-first-ever-revealed** · "Right + unsure" · text extends 10px outside its card (div.space-y-5.animate-revealIn > div.rounded-2xl.p-3 > div.grid.grid-cols-3 > div.rounded-xl.p-2.5) · in 2/11 configs (chromium-360-t200, chromium-412-t200) · shot `shots/result-first-ever-revealed__chromium-360-t200.png`
+- **result-first-ever-revealed** · "Trust yourself more" · text extends 14px outside its card (div.space-y-5.animate-revealIn > div.rounded-2xl.p-3 > div.grid.grid-cols-3 > div.rounded-xl.p-2.5) · in 2/11 configs (chromium-360-t200, chromium-412-t200) · shot `shots/result-first-ever-revealed__chromium-360-t200.png`
+- **stats-40-attempts** · "Analyst" · text extends 35px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.p-4) · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-pro** · "Analyst" · text extends 35px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.p-4) · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/stats-pro__chromium-360-t200.png`
+- **onboarding-fresh** · "Practice spotting real scam messages: phishing emails, fake invoices, job offers" · text extends 5px outside its card (div.flex.flex-col > div.flex-1.flex > div.space-y-4.mb-10 > div.flex.items-start) · in 1/11 configs (chromium-360-t200) · shot `shots/onboarding-fresh__chromium-360-t200.png`
+- **onboarding-fresh** · "Confidence tracking" · text extends 24px outside its card (div.flex.flex-col > div.flex-1.flex > div.space-y-4.mb-10 > div.flex.items-start) · in 1/11 configs (chromium-360-t200) · shot `shots/onboarding-fresh__chromium-360-t200.png`
+- **onboarding-demo-answered** · "Practice spotting real scam messages: phishing emails, fake invoices, job offers" · text extends 5px outside its card (div.flex.flex-col > div.flex-1.flex > div.space-y-4.mb-10 > div.flex.items-start) · in 1/11 configs (chromium-360-t200) · shot `shots/onboarding-demo-answered__chromium-360-t200.png`
+- **onboarding-demo-answered** · "Confidence tracking" · text extends 24px outside its card (div.flex.flex-col > div.flex-1.flex > div.space-y-4.mb-10 > div.flex.items-start) · in 1/11 configs (chromium-360-t200) · shot `shots/onboarding-demo-answered__chromium-360-t200.png`
+- **result-first-ever-revealed** · "The danger zone" · text extends 10px outside its card (div.space-y-5.animate-revealIn > div.rounded-2xl.p-3 > div.grid.grid-cols-3 > div.rounded-xl.p-2.5) · in 1/11 configs (chromium-360-t200) · shot `shots/result-first-ever-revealed__chromium-360-t200.png`
+- **result-first-ever-revealed** · "Right + sure" · text extends 2px outside its card (div.space-y-5.animate-revealIn > div.rounded-2xl.p-3 > div.grid.grid-cols-3 > div.rounded-xl.p-2.5) · in 1/11 configs (chromium-360-t200) · shot `shots/result-first-ever-revealed__chromium-360-t200.png`
+- **home-new-user** · "Scam IQ Quiz" · text extends 12px outside its card (main#main-content > div.flex.flex-col > div.pb-40 > button.w-full.flex) · in 1/11 configs (chromium-360-t200) · shot `shots/home-new-user__chromium-360-t200.png`
+- **home-new-user** · "10 questions · See how you rank · Share your score" · text extends 17px outside its card (main#main-content > div.flex.flex-col > div.pb-40 > button.w-full.flex) · in 1/11 configs (chromium-360-t200) · shot `shots/home-new-user__chromium-360-t200.png`
+- **home-returning** · "Scam IQ Quiz" · text extends 12px outside its card (main#main-content > div.flex.flex-col > div.pb-40 > button.w-full.flex) · in 1/11 configs (chromium-360-t200) · shot `shots/home-returning__chromium-360-t200.png`
+- **home-returning** · "10 questions · See how you rank · Share your score" · text extends 17px outside its card (main#main-content > div.flex.flex-col > div.pb-40 > button.w-full.flex) · in 1/11 configs (chromium-360-t200) · shot `shots/home-returning__chromium-360-t200.png`
+- **stats-40-attempts** · "points" · text extends 18px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.p-4) · in 1/11 configs (chromium-360-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-40-attempts** · "accuracy" · text extends 14px outside its card (div > div.space-y-2 > div > button.w-full.flex) · in 1/11 configs (chromium-360-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **settings** · "ON" · text extends 9px outside its card (div.flex.flex-col > div.px-4.py-5 > div > div.rounded-2xl.border) · in 1/11 configs (chromium-360-t200) · shot `shots/settings__chromium-360-t200.png`
+- **settings** · "Save code" · text extends 4px outside its card (div.flex.flex-col > div.px-4.py-5 > div > div.rounded-2xl.border) · in 1/11 configs (chromium-360-t200) · shot `shots/settings__chromium-360-t200.png`
+- **stats-pro** · "points" · text extends 18px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.p-4) · in 1/11 configs (chromium-360-t200) · shot `shots/stats-pro__chromium-360-t200.png`
+- **stats-pro** · "accuracy" · text extends 14px outside its card (div > div.space-y-2 > div > button.w-full.flex) · in 1/11 configs (chromium-360-t200) · shot `shots/stats-pro__chromium-360-t200.png`
+
+#### text-clipped (30)
+
+- **help-scripts** · "Thanks for the alert. I'll call my bank directly using the number on my card to" · text cut off by div.flex.flex-col > div.px-4.py-4 > div.rounded-2xl.border > div.rounded-xl.px-3 · in 11/11 configs (chromium-360-t100, chromium-360-t130, chromium-360-t200, chromium-390-t100, chromium-390-t130, chromium-390-t200…) · shot `shots/help-scripts__chromium-360-t100.png`
+- **help-scripts** · "My bank doesn't contact me this way. I'm verifying directly. Do not contact this" · text cut off by div.flex.flex-col > div.px-4.py-4 > div.rounded-2xl.border > div.rounded-xl.px-3 · in 11/11 configs (chromium-360-t100, chromium-360-t130, chromium-360-t200, chromium-390-t100, chromium-390-t130, chromium-390-t200…) · shot `shots/help-scripts__chromium-360-t100.png`
+- **help-scripts** · "This is a scam. Reported and blocked." · text cut off by div.flex.flex-col > div.px-4.py-4 > div.rounded-2xl.border > div.rounded-xl.px-3 · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-360-t200, chromium-390-t130, chromium-390-t200, chromium-412-t130…) · shot `shots/help-scripts__chromium-360-t100.png`
+- **drill-ad** · "BREAKING · EXCLUSIVE INTERVIEW" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · in 7/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t130, chromium-412-t130, chromium-390-t200, chromium-412-t200…) · shot `shots/drill-ad__chromium-360-t130__dm_ad_invest_scam_001.png`
+- **drill-ad** · "Self-made investor reveals the “loophole” banks don't want you to know" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · in 6/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t130, chromium-412-t130, chromium-390-t200, chromium-412-t200) · shot `shots/drill-ad__chromium-360-t130__dm_ad_invest_scam_001.png`
+- **drill-thread-dm** · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · in 5/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t130, chromium-390-t200, chromium-412-t200) · shot `shots/drill-thread-dm__chromium-360-t130__thread_dm_romance_001.png`
+- **stats-40-attempts** · "Your scam blind spots are ready" · text cut off by div.flex.flex-col > div.px-4.py-5 > div > div.relative.mt-3 · in 4/11 configs (chromium-360-t200, chromium-390-t130, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **drill-thread-email** · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · in 4/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-thread-email__chromium-360-t130__thread_email_job_001.png`
+- **drill-comparison-dm** · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · in 4/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-comparison-dm__chromium-360-t130__comp_marketplace_scam_001.png`
+- **stats-40-attempts** · "Your trend is growing" · text cut off by div.flex.flex-col > div.px-4.py-5 > div > div.relative.rounded-2xl · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-40-attempts** · "Unlock Pro to see your full accuracy trend across all" · text cut off by div.flex.flex-col > div.px-4.py-5 > div > div.relative.rounded-2xl · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-40-attempts** · "Unlock Full Trend" · text cut off by div.flex.flex-col > div.px-4.py-5 > div > div.relative.rounded-2xl · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **stats-40-attempts** · "Unlock Full Profile" · text cut off by div.flex.flex-col > div.px-4.py-5 > div > div.relative.mt-3 · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/stats-40-attempts__chromium-360-t200.png`
+- **drill-standard-dm** · "@emma_j_official" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-standard-dm__chromium-360-t200__dm_romance_scam_001.png`
+- **drill-standard-dm** · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-standard-dm__chromium-360-t200__dm_romance_scam_001.png`
+- **drill-thread-dm** · "Marcus_Offshore" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-thread-dm__chromium-360-t200__thread_dm_romance_001.png`
+- **drill-thread-dm** · "@marcus.travels.92" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-thread-dm__chromium-360-t200__thread_dm_romance_001.png`
+- **drill-thread-email** · "HR Department - GlobalTask" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-thread-email__chromium-360-t200__thread_email_job_001.png`
+- **drill-thread-email** · "hiring@globaltask-careers.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-thread-email__chromium-360-t200__thread_email_job_001.png`
+- **drill-comparison-dm** · "BuyerMike_2024" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-comparison-dm__chromium-360-t200__comp_marketplace_scam_001.png`
+- **drill-comparison-dm** · "@buyermike2024" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-comparison-dm__chromium-360-t200__comp_marketplace_scam_001.png`
+- **drill-spot_flag-dm** · "@brian.k.buyer22" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-spot_flag-dm__chromium-360-t200__spot_dm_marketplace_001.png`
+- **drill-spot_flag-dm** · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-spot_flag-dm__chromium-360-t200__spot_dm_marketplace_001.png`
+- **drill-thread-sms** · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-sms > div.rounded-2xl.border · in 3/11 configs (chromium-360-t200, chromium-390-t200, chromium-412-t200) · shot `shots/drill-thread-sms__chromium-360-t200__thread_sms_bank_001.png`
+- **drill-comparison-sms** · "Ridgeline Bank" · text cut off by div.drill-arrival-sms > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/drill-comparison-sms__chromium-360-t200__comp_bank_fraud_alert_scam_001.png`
+- **drill-comparison-dm** · "@sarahk_1987" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · in 2/11 configs (chromium-360-t200, chromium-390-t200) · shot `shots/drill-comparison-dm__chromium-360-t200__comp_marketplace_scam_001.png`
+- **drill-standard-sms** · "QuikPass" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-sms > div.rounded-2xl.border · in 1/11 configs (chromium-360-t200) · shot `shots/drill-standard-sms__chromium-360-t200__sms_toll_scam_001.png`
+- **drill-call** · "0:21" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-phone > div.rounded-2xl.border · in 1/11 configs (chromium-360-t200) · shot `shots/drill-call__chromium-360-t200__charity_fraud_gen_006.png`
+- **drill-spot_flag-sms** · "TrustBank" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-sms > div.rounded-2xl.border · in 1/11 configs (chromium-360-t200) · shot `shots/drill-spot_flag-sms__chromium-360-t200__spot_sms_bank_001.png`
+- **drill-comparison-dm** · "Sarah K." · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · in 1/11 configs (chromium-360-t200) · shot `shots/drill-comparison-dm__chromium-360-t200__comp_marketplace_scam_001.png`
+
+#### text-overlap (1)
+
+- **drill-ad** · "I retired at 52. The banks HATE this. My platform turns $250 into a steady weekl" · overlaps "BREAKING · EXCLUSIVE INTERVIEW" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.text-[11px]) · in 7/11 configs (chromium-360-t130, chromium-360-t200, chromium-390-t130, chromium-412-t130, chromium-390-t200, chromium-412-t200…) · shot `shots/drill-ad__chromium-360-t130__dm_ad_invest_scam_001.png`
+
+#### small-tap-target (41)
+
+- **home-returning** · "Dismiss" · 30×30px (aim for 48×48 on Android, 44×44 minimum) · in 11/11 configs (chromium-360-t100, chromium-360-t130, chromium-360-t200, chromium-390-t100, chromium-390-t200, chromium-390-t130…) · shot `shots/home-returning__chromium-360-t200.png`
+- **stats-40-attempts** · "Dismiss" · 23×23px (aim for 48×48 on Android, 44×44 minimum) · in 11/11 configs (chromium-360-t100, chromium-360-t130, chromium-360-t200, chromium-390-t100, chromium-390-t130, chromium-390-t200…) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **stats-pro** · "Dismiss" · 23×23px (aim for 48×48 on Android, 44×44 minimum) · in 11/11 configs (chromium-360-t100, chromium-360-t130, chromium-360-t200, chromium-390-t100, chromium-390-t130, chromium-412-t100…) · shot `shots/stats-pro__chromium-360-t130.png`
+- **stats-40-attempts** · "Overview" · 93×31px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **stats-40-attempts** · "Milestones" · 102×31px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **stats-40-attempts** · "History" · 81×31px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **stats-40-attempts** · "Sign in" · 65×27px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-40-attempts__chromium-360-t130.png`
+- **stats-pro** · "Overview" · 93×31px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-pro__chromium-360-t130.png`
+- **stats-pro** · "Milestones" · 102×31px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-pro__chromium-360-t130.png`
+- **stats-pro** · "History" · 81×31px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-pro__chromium-360-t130.png`
+- **stats-pro** · "Sign in" · 65×27px (aim for 48×48 on Android, 44×44 minimum) · in 8/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t100, chromium-390-t130, chromium-412-t100, chromium-412-t130…) · shot `shots/stats-pro__chromium-360-t130.png`
+- **result-wrong-sure-details** · "Report a problem with this question" · 214×18px (aim for 48×48 on Android, 44×44 minimum) · in 7/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t130, chromium-412-t100, chromium-412-t130, webkit-390-t100…)
+- **result-right-unsure-details** · "Report a problem with this question" · 214×18px (aim for 48×48 on Android, 44×44 minimum) · in 7/11 configs (chromium-360-t100, chromium-360-t130, chromium-390-t130, chromium-412-t100, chromium-412-t130, webkit-390-t100…)
+- **upgrade-free** · "Already purchased? Restore here" · 286×23px (aim for 48×48 on Android, 44×44 minimum) · in 6/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, chromium-412-t130, webkit-390-t100, webkit-390-t130) · shot `shots/upgrade-free__chromium-390-t100.png`
+- **home-returning** · "Sign in with Google" · 177×33px (aim for 48×48 on Android, 44×44 minimum) · in 5/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130) · shot `shots/home-returning__chromium-390-t100.png`
+- **settings** · "Already purchased? Restore access →" · 324×36px (aim for 48×48 on Android, 44×44 minimum) · in 5/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130) · shot `shots/settings__chromium-390-t100.png`
+- **help-scripts** · "All" · 45×38px (aim for 48×48 on Android, 44×44 minimum) · in 5/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130) · shot `shots/help-scripts__chromium-360-t100.png`
+- **help-scripts** · "Text" · 54×38px (aim for 48×48 on Android, 44×44 minimum) · in 5/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130) · shot `shots/help-scripts__chromium-360-t100.png`
+- **help-scripts** · "Email" · 62×38px (aim for 48×48 on Android, 44×44 minimum) · in 5/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130) · shot `shots/help-scripts__chromium-360-t100.png`
+- **help-scripts** · "Phone" · 68×38px (aim for 48×48 on Android, 44×44 minimum) · in 5/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130) · shot `shots/help-scripts__chromium-360-t100.png`
+- **help-scripts** · "DM" · 51×38px (aim for 48×48 on Android, 44×44 minimum) · in 5/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130) · shot `shots/help-scripts__chromium-360-t100.png`
+- **stats-40-attempts** · "Unlock Full Trend" · 174×41px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/stats-40-attempts__chromium-390-t100.png`
+- **stats-40-attempts** · "Unlock Full Profile" · 181×41px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/stats-40-attempts__chromium-390-t100.png`
+- **settings** · "Sign in with Google" · 203×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "Upgrade to unlock" · 174×41px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "OFF" · 66×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "ON" · 62×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "Dark" · 94×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "Download backup" · 167×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "" · 167×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "Save code" · 110×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **settings** · "Reset all data" · 133×43px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/settings__chromium-390-t100.png`
+- **help-scripts** · "Upgrade to unlock" · 174×41px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/help-scripts__chromium-360-t100.png`
+- **result-wrong-sure-details** · "Want reply scripts and more? See Pro" · 324×36px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130)
+- **result-right-unsure-details** · "Want reply scripts and more? See Pro" · 324×36px (aim for 48×48 on Android, 44×44 minimum) · in 4/11 configs (chromium-360-t100, chromium-412-t100, webkit-390-t100, webkit-390-t130)
+- **settings** · "How to install" · 144×41px (aim for 48×48 on Android, 44×44 minimum) · in 3/11 configs (chromium-360-t100, chromium-390-t100, chromium-412-t100) · shot `shots/settings__chromium-390-t100.png`
+- **stats-40-attempts** · "Share My Progress" · 165×39px (aim for 48×48 on Android, 44×44 minimum) · in 3/11 configs (chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/stats-40-attempts__chromium-390-t100.png`
+- **stats-40-attempts** · "Share Last Result" · 155×39px (aim for 48×48 on Android, 44×44 minimum) · in 3/11 configs (chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/stats-40-attempts__chromium-390-t100.png`
+- **stats-pro** · "Share My Progress" · 165×39px (aim for 48×48 on Android, 44×44 minimum) · in 3/11 configs (chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/stats-pro__chromium-390-t100.png`
+- **stats-pro** · "Share Last Result" · 155×39px (aim for 48×48 on Android, 44×44 minimum) · in 3/11 configs (chromium-390-t100, chromium-412-t100, webkit-390-t100) · shot `shots/stats-pro__chromium-390-t100.png`
+- **settings** · "Show install steps" · 172×40px (aim for 48×48 on Android, 44×44 minimum) · in 1/11 configs (webkit-390-t100)
+
+### Accessibility rules (axe-core, chromium 390px at 100% and 200% text)
+
+- **color-contrast** (serious): Elements must meet minimum color contrast ratio thresholds. Screens: result-first-ever-before-reveal (t100), result-first-ever-revealed (t100), home-new-user (t100), home-returning (t100), stats-40-attempts (t100), settings (t100), quiz-start (t100), stats-pro (t100)…. Example target: `.p-3 > .uppercase.tracking-widest.mb-2`. Fix any of the following:   Element has insufficient color contrast of 2.65 (foreground color: #c8971a, background color: #ffffff, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1
+- **label-content-name-mismatch** (serious): Elements must have their visible text as part of their accessible name. Screens: upgrade-free (t100), upgrade-free (t200). Example target: `.block`. Fix any of the following:   Text inside the element is not included in the accessible name
+
+### Errors and failed scenarios
+
+- console: Failed to load resource: the server responded with a status of 404 (Not Found) · drill-first-ever@chromium-360-t100, drill-first-ever@chromium-360-t130, drill-first-ever@chromium-360-t200, drill-first-ever@chromium-390-t100, home-new-user@chromium-360-t100 (+378)
+- harness: page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:4610/drill/ · drill-formats (scenario failed)@chromium-390-t100, result-states (scenario failed)@chromium-360-t200
+- harness: locator.waitFor: Timeout 15000ms exceeded. · result-states (scenario failed)@chromium-390-t100, first-drill (scenario failed)@chromium-390-t200
+- pageerror: /localhost:4610/ due to access control checks. · drill-first-ever@webkit-390-t100
+
+### Reference screenshots
+
+Every screen at chromium-390-t100 is saved in `shots/` even without findings, for role reviewers.
+
+## Every-drill sweep
+
+Config: chromium-360-t130. Each drill: practice screen, result before reveal, result with warning signs and details open. 756 drills checked, 756 with findings or harness problems.
+
+Counts by type: small-tap-target 756, text-outside-card 166, text-clipped 136, text-overlap 7.
+
+### Template-wide (appears on many drills)
+
+- result-details · small-tap-target · div.space-y-5.animate-revealIn > div.space-y-5 > div > button.text-xs · 756 drills
+
+### Drill-specific findings
+
+- **email_acct_verify_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_acct_verify_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_acct_verify_legit_001.png`
+- **email_invoice_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_invoice_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_invoice_legit_001.png`
+- **dm_social_legit_001** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_social_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_social_legit_001.png`
+- **email_qr_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_qr_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_qr_legit_001.png`
+- **email_delivery_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_delivery_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_delivery_legit_001.png`
+- **email_bank_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_bank_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_bank_legit_001.png`
+- **sms_bank_legit_002** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_bank_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_bank_legit_002.png`
+- **sms_acct_verify_legit_001** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_acct_verify_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_acct_verify_legit_001.png`
+- **email_acct_verify_legit_003** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_acct_verify_legit_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_acct_verify_legit_003.png`
+- **sms_tech_support_legit_001** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_tech_support_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_tech_support_legit_001.png`
+- **email_tech_support_legit_003** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_tech_support_legit_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_tech_support_legit_003.png`
+- **dm_romance_scam_002** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_romance_scam_002.png`
+- **dm_romance_scam_004** (standard-dm)
+  - drill: text-clipped · "@nationallotterycommission_official" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_romance_scam_004.png`
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_romance_scam_004.png`
+- **dm_social_legit_003** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_social_legit_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_social_legit_003.png`
+- **dm_romance_scam_005** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_romance_scam_005.png`
+- **dm_romance_scam_006** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_romance_scam_006.png`
+- **email_qr_legit_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_qr_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_qr_legit_002.png`
+- **email_qr_legit_003** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_qr_legit_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_qr_legit_003.png`
+- **dm_qr_scam_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_qr_scam_001.png`
+- **email_qr_legit_004** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_qr_legit_004.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_qr_legit_004.png`
+- **dm_marketplace_scam_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_marketplace_scam_001.png`
+- **dm_marketplace_scam_002** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_marketplace_scam_002.png`
+- **dm_marketplace_scam_003** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_marketplace_scam_003.png`
+- **sms_marketplace_legit_001** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_marketplace_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_marketplace_legit_001.png`
+- **dm_marketplace_legit_001** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_marketplace_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_marketplace_legit_001.png`
+- **email_marketplace_legit_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_marketplace_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_marketplace_legit_002.png`
+- **dm_marketplace_legit_002** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_marketplace_legit_002.png`
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_marketplace_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_marketplace_legit_002.png`
+- **dm_oauth_scam_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_oauth_scam_001.png`
+- **dm_oauth_scam_002** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_oauth_scam_002.png`
+- **dm_oauth_scam_003** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_oauth_scam_003.png`
+- **dm_oauth_scam_004** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_oauth_scam_004.png`
+- **dm_oauth_scam_005** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_oauth_scam_005.png`
+- **dm_oauth_legit_001** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_oauth_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_oauth_legit_001.png`
+- **dm_oauth_legit_002** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_oauth_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_oauth_legit_002.png`
+- **sms_oauth_legit_001** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_oauth_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_oauth_legit_001.png`
+- **dm_crypto_scam_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_scam_001.png`
+- **dm_crypto_scam_002** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_scam_002.png`
+- **dm_crypto_scam_003** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_scam_003.png`
+- **dm_crypto_scam_004** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_scam_004.png`
+- **dm_crypto_scam_005** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_scam_005.png`
+- **dm_crypto_scam_006** (standard-dm)
+  - drill: text-clipped · "VaultX_Support_Official" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_scam_006.png`
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_scam_006.png`
+- **email_crypto_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_crypto_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_crypto_legit_001.png`
+- **email_crypto_legit_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_crypto_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_crypto_legit_002.png`
+- **dm_crypto_wallet_family_safety_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_crypto_wallet_family_safety_001.png`
+- **sms_delivery_toll_family_safety_002** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_delivery_toll_family_safety_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_delivery_toll_family_safety_002.png`
+- **email_tech_support_family_safety_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_tech_support_family_safety_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_tech_support_family_safety_002.png`
+- **email_account_verification_family_safety_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_account_verification_family_safety_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_account_verification_family_safety_002.png`
+- **email_government_impersonation_family_safety_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_government_impersonation_family_safety_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_government_impersonation_family_safety_002.png`
+- **dm_job_seeker_job_seeker_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_job_seeker_job_seeker_001.png`
+- **email_job_seeker_job_seeker_008** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_job_seeker_job_seeker_008.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_job_seeker_job_seeker_008.png`
+- **email_job_seeker_job_seeker_010** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_job_seeker_job_seeker_010.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_job_seeker_job_seeker_010.png`
+- **dm_job_seeker_job_seeker_003** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_job_seeker_job_seeker_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_job_seeker_job_seeker_003.png`
+- **email_account_verification_job_seeker_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_account_verification_job_seeker_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_account_verification_job_seeker_001.png`
+- **email_delivery_toll_job_seeker_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_delivery_toll_job_seeker_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_delivery_toll_job_seeker_001.png`
+- **email_invoice_vendor_small_business_007** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_invoice_vendor_small_business_007.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_invoice_vendor_small_business_007.png`
+- **email_account_verification_small_business_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_account_verification_small_business_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_account_verification_small_business_002.png`
+- **sms_bank_fraud_alert_small_business_001** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_bank_fraud_alert_small_business_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_bank_fraud_alert_small_business_001.png`
+- **email_invoice_vendor_small_business_009** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_invoice_vendor_small_business_009.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_invoice_vendor_small_business_009.png`
+- **charity_fraud_gen_004** (standard-dm)
+  - drill: text-clipped · "HopeForKids_Official" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__charity_fraud_gen_004.png`
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__charity_fraud_gen_004.png`
+- **malware_attachment_gen_002** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__malware_attachment_gen_002.png`
+- **qr_code_gen_d4_003** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__qr_code_gen_d4_003.png`
+- **romance_social_gen_d5_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__romance_social_gen_d5_001.png`
+- **romance_social_gen_d4_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__romance_social_gen_d4_001.png`
+- **crypto_gen_d4_002** (standard-dm)
+  - drill: text-clipped · "CoinVaultSupport_Official" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__crypto_gen_d4_002.png`
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__crypto_gen_d4_002.png`
+- **sms_payment_reversal_legit_001** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_payment_reversal_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_payment_reversal_legit_001.png`
+- **dm_payment_reversal_006** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_payment_reversal_006.png`
+- **dm_payment_reversal_legit_004** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_payment_reversal_legit_004.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_payment_reversal_legit_004.png`
+- **dm_rental_housing_003** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_rental_housing_003.png`
+- **sms_payment_reversal_legit_002** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_payment_reversal_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_payment_reversal_legit_002.png`
+- **dm_rental_housing_legit_003** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_rental_housing_legit_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_rental_housing_legit_003.png`
+- **email_package_delivery_legit_002** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_package_delivery_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_package_delivery_legit_002.png`
+- **sms_package_delivery_legit_003** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_package_delivery_legit_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_package_delivery_legit_003.png`
+- **phone_deepfake_voice_010** (call)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__phone_deepfake_voice_010.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__phone_deepfake_voice_010.png`
+- **dm_prize_lottery_001** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_prize_lottery_001.png`
+- **email_prize_lottery_009** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_prize_lottery_009.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_prize_lottery_009.png`
+- **dm_prize_lottery_004** (standard-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__dm_prize_lottery_004.png`
+- **dm_prize_lottery_012** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_prize_lottery_012.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_prize_lottery_012.png`
+- **email_ai_generated_008** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_ai_generated_008.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_ai_generated_008.png`
+- **preview_dm_legit_001** (preview-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__preview_dm_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__preview_dm_legit_001.png`
+- **preview_dm_legit_002** (preview-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__preview_dm_legit_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__preview_dm_legit_002.png`
+- **thread_dm_romance_002** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_romance_002.png`
+- **preview_dm_crypto_001** (preview-dm)
+  - result-before-reveal: text-clipped · "DM" · text cut off by div.flex.flex-col > div.px-4.py-5 > div > div.rounded-2xl.border · `shots/result-before__chromium-360-t130__preview_dm_crypto_001.png`
+  - result-details: text-clipped · "DM" · text cut off by div.flex.flex-col > div.px-4.py-5 > div > div.rounded-2xl.border · `shots/result-details__chromium-360-t130__preview_dm_crypto_001.png`
+- **thread_dm_marketplace_002** (thread-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__thread_dm_marketplace_002.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__thread_dm_marketplace_002.png`
+- **thread_email_job_002** (thread-email)
+  - drill: text-clipped · "taylor.reeves@brightleafmedia.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_job_002.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_job_002.png`
+- **thread_dm_romance_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_romance_001.png`
+- **thread_dm_crypto_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_crypto_001.png`
+- **thread_email_invoice_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_invoice_001.png`
+- **thread_dm_marketplace_003** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_marketplace_003.png`
+- **thread_email_job_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_job_001.png`
+- **thread_dm_crypto_002** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_crypto_002.png`
+- **thread_email_invoice_003** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_invoice_003.png`
+- **thread_email_invoice_002** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_invoice_002.png`
+- **thread_dm_romance_003** (thread-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__thread_dm_romance_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__thread_dm_romance_003.png`
+- **comp_crypto_wallet_scam_001** (comparison-dm)
+  - drill: text-clipped · "ChainVault Support" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_crypto_wallet_scam_001.png`
+  - drill: text-clipped · "@chainvault_support_official" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_crypto_wallet_scam_001.png`
+  - drill: text-clipped · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_crypto_wallet_scam_001.png`
+  - result-before-reveal: text-clipped · "ChainVault Support" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-before__chromium-360-t130__comp_crypto_wallet_scam_001.png`
+- **otp_sim_swap_005** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__otp_sim_swap_005.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__otp_sim_swap_005.png`
+- **comp_marketplace_scam_001** (comparison-dm)
+  - drill: text-clipped · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_marketplace_scam_001.png`
+  - result-before-reveal: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-before__chromium-360-t130__comp_marketplace_scam_001.png`
+  - result-details: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-details__chromium-360-t130__comp_marketplace_scam_001.png`
+- **malware_attachment_004** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__malware_attachment_004.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__malware_attachment_004.png`
+- **charity_fraud_006** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__charity_fraud_006.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__charity_fraud_006.png`
+- **malware_attachment_007** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__malware_attachment_007.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__malware_attachment_007.png`
+- **package_delivery_005** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__package_delivery_005.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__package_delivery_005.png`
+- **spot_dm_marketplace_004** (spot_flag-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__spot_dm_marketplace_004.png`
+- **spot_dm_romance_007** (spot_flag-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__spot_dm_romance_007.png`
+- **spot_dm_charity_003** (spot_flag-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__spot_dm_charity_003.png`
+- **spot_dm_crypto_002** (spot_flag-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__spot_dm_crypto_002.png`
+- **spot_dm_crypto_001** (spot_flag-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__spot_dm_crypto_001.png`
+- **spot_dm_crypto_004** (spot_flag-dm)
+  - drill: text-clipped · "DM" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__spot_dm_crypto_004.png`
+- **thread_email_phish_003** (thread-email)
+  - drill: text-clipped · "helpdesk@yourcompany.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_phish_003.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_phish_003.png`
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__thread_email_phish_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__thread_email_phish_003.png`
+- **thread_email_phish_007** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_phish_007.png`
+- **thread_email_phish_005** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_phish_005.png`
+- **thread_email_phish_006** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_phish_006.png`
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__thread_email_phish_006.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__thread_email_phish_006.png`
+- **thread_dm_tech_004** (thread-dm)
+  - drill: text-clipped · "NovaMart_Plus_Support" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_004.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_004.png`
+- **thread_dm_tech_003** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_003.png`
+- **thread_dm_tech_002** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_002.png`
+- **thread_email_phish_004** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_email_phish_004.png`
+- **thread_dm_tech_007** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_007.png`
+- **thread_dm_tech_006** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_006.png`
+- **thread_dm_tech_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_001.png`
+- **thread_gov_customs_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_gov_customs_001.png`
+- **thread_dm_tech_005** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_dm_tech_005.png`
+- **thread_charity_kids_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_charity_kids_001.png`
+- **thread_charity_church_001** (thread-email)
+  - drill: text-clipped · "Pastor James Worthy" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_charity_church_001.png`
+  - drill: text-clipped · "pastor.james.worthy@gmail.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_charity_church_001.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_charity_church_001.png`
+- **thread_rental_vacation_001** (thread-email)
+  - drill: text-clipped · "beach.house.rentals.fl@gmail.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_vacation_001.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_vacation_001.png`
+- **thread_rental_sublet_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_sublet_001.png`
+- **thread_rental_listing_001** (thread-email)
+  - drill: text-clipped · "mark.dalton.rentals@gmail.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_listing_001.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_listing_001.png`
+- **thread_rental_craigslist_001** (thread-email)
+  - drill: text-clipped · "james.whitmore.realty@outlook.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_craigslist_001.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_craigslist_001.png`
+- **thread_rental_section8_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_section8_001.png`
+- **thread_prize_social_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_prize_social_001.png`
+- **thread_rental_roommate_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_rental_roommate_001.png`
+- **thread_prize_survey_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_prize_survey_001.png`
+- **thread_prize_crypto_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_prize_crypto_001.png`
+- **thread_prize_lottery_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_prize_lottery_001.png`
+- **thread_mkt_pet_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_mkt_pet_001.png`
+- **thread_mkt_furniture_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_mkt_furniture_001.png`
+- **thread_mkt_ticket_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_mkt_ticket_001.png`
+- **thread_romance_widow_001** (thread-email)
+  - drill: text-clipped · "margaret.s.1962@gmail.com" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_romance_widow_001.png`
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_romance_widow_001.png`
+- **thread_mkt_electronics_001** (thread-email)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-email > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_mkt_electronics_001.png`
+- **thread_romance_military_001** (thread-dm)
+  - drill: text-clipped · "Thread" · text cut off by div.flex.flex-col > div.flex-1.overflow-y-auto > div.drill-arrival-dm > div.rounded-2xl.border · `shots/drill__chromium-360-t130__thread_romance_military_001.png`
+- **preview_email_invoice_006** (preview-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__preview_email_invoice_006.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__preview_email_invoice_006.png`
+- **preview_email_job_003** (preview-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__preview_email_job_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__preview_email_job_003.png`
+- **preview_email_sub_006** (preview-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__preview_email_sub_006.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__preview_email_sub_006.png`
+- **preview_sms_gov_003** (preview-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__preview_sms_gov_003.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__preview_sms_gov_003.png`
+- **preview_email_prize_004** (preview-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__preview_email_prize_004.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__preview_email_prize_004.png`
+- **comp_dm_marketplace_vs_legit_001** (comparison-dm)
+  - drill: text-clipped · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_dm_marketplace_vs_legit_001.png`
+  - result-before-reveal: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-before__chromium-360-t130__comp_dm_marketplace_vs_legit_001.png`
+  - result-details: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-details__chromium-360-t130__comp_dm_marketplace_vs_legit_001.png`
+- **comp_dm_romance_vs_legit_001** (comparison-dm)
+  - drill: text-clipped · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_dm_romance_vs_legit_001.png`
+  - result-before-reveal: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-before__chromium-360-t130__comp_dm_romance_vs_legit_001.png`
+  - result-details: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-details__chromium-360-t130__comp_dm_romance_vs_legit_001.png`
+- **comp_email_crypto_invest_vs_legit_001** (comparison-dm)
+  - drill: text-clipped · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_email_crypto_invest_vs_legit_001.png`
+  - result-before-reveal: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-before__chromium-360-t130__comp_email_crypto_invest_vs_legit_001.png`
+  - result-details: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-details__chromium-360-t130__comp_email_crypto_invest_vs_legit_001.png`
+- **email_bank_legit_004_t5** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_bank_legit_004_t5.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_bank_legit_004_t5.png`
+- **dm_job_legit_001_t5** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_job_legit_001_t5.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_job_legit_001_t5.png`
+- **sms_acct_verify_legit_002_t5** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_acct_verify_legit_002_t5.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_acct_verify_legit_002_t5.png`
+- **email_invoice_legit_006_t5** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_invoice_legit_006_t5.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_invoice_legit_006_t5.png`
+- **comp_dm_marketplace_escrow_vs_legit_001** (comparison-dm)
+  - drill: text-clipped · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_dm_marketplace_escrow_vs_legit_001.png`
+  - drill: text-clipped · "buyer.david.k@outlook.com" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_dm_marketplace_escrow_vs_legit_001.png`
+  - drill: text-clipped · "DM" · text cut off by div.drill-arrival-dm > div.space-y-4 > button.w-full.text-left > div.rounded-2xl.border · `shots/drill__chromium-360-t130__comp_dm_marketplace_escrow_vs_legit_001.png`
+  - result-before-reveal: text-clipped · "DM" · text cut off by div > div.space-y-3 > div.rounded-2xl.border-2 > div.rounded-2xl.border · `shots/result-before__chromium-360-t130__comp_dm_marketplace_escrow_vs_legit_001.png`
+- **sms_bank_legit_004_t4** (standard-sms)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__sms_bank_legit_004_t4.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__sms_bank_legit_004_t4.png`
+- **dm_social_legit_004_t4** (standard-dm)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_social_legit_004_t4.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_social_legit_004_t4.png`
+- **email_acct_verify_legit_006_t4** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_acct_verify_legit_006_t4.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_acct_verify_legit_006_t4.png`
+- **email_bank_legit_005_t5** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_bank_legit_005_t5.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_bank_legit_005_t5.png`
+- **email_acct_verify_legit_005_t4** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_acct_verify_legit_005_t4.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_acct_verify_legit_005_t4.png`
+- **phone_bank_callback_legit_001** (call)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__phone_bank_callback_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__phone_bank_callback_legit_001.png`
+- **email_doc_share_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_doc_share_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_doc_share_legit_001.png`
+- **email_recruiter_legit_001** (standard-email)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__email_recruiter_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__email_recruiter_legit_001.png`
+- **phone_dealer_recall_legit_001** (call)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__phone_dealer_recall_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__phone_dealer_recall_legit_001.png`
+- **phone_raffle_winner_legit_001** (call)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__phone_raffle_winner_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__phone_raffle_winner_legit_001.png`
+- **phone_insurance_adjuster_legit_001** (call)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__phone_insurance_adjuster_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__phone_insurance_adjuster_legit_001.png`
+- **phone_loan_servicer_legit_001** (call)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__phone_loan_servicer_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__phone_loan_servicer_legit_001.png`
+- **dm_ad_invest_legit_001** (ad)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_ad_invest_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_ad_invest_legit_001.png`
+- **dm_ad_store_scam_001** (ad)
+  - drill: text-clipped · "CLOSING FOREVER · LAST DAYS" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_store_scam_001.png`
+  - drill: text-clipped · "Everything must go — 90% OFF the whole store" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_store_scam_001.png`
+  - drill: text-overlap · "After 32 years, our family store is closing its doors for good. 😢 Thank you for" · overlaps "CLOSING FOREVER · LAST DAYS" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.text-[11px]) · `shots/drill__chromium-360-t130__dm_ad_store_scam_001.png`
+- **dm_ad_store_legit_001** (ad)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_ad_store_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_ad_store_legit_001.png`
+- **dm_ad_benefits_scam_001** (ad)
+  - drill: text-clipped · "NEW FOR 2027 · SENIORS 64+" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_benefits_scam_001.png`
+  - drill: text-clipped · "Unclaimed $900 grocery allowance — check if you qualify" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_benefits_scam_001.png`
+  - drill: text-overlap · "ATTENTION SENIORS: The government just approved a $900 grocery allowance card fo" · overlaps "NEW FOR 2027 · SENIORS 64+" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.text-[11px]) · `shots/drill__chromium-360-t130__dm_ad_benefits_scam_001.png`
+- **dm_ad_benefits_legit_001** (ad)
+  - drill: text-clipped · "LAKELAND COUNTY OFFICE ON AGING" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_benefits_legit_001.png`
+  - drill: text-clipped · "Health plan open enrollment: Oct 15 – Dec 7" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_benefits_legit_001.png`
+  - drill: text-overlap · "Open enrollment for senior health plans runs October 15 through December 7. Our " · overlaps "LAKELAND COUNTY OFFICE ON AGING" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.text-[11px]) · `shots/drill__chromium-360-t130__dm_ad_benefits_legit_001.png`
+- **dm_ad_giveaway_legit_001** (ad)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_ad_giveaway_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_ad_giveaway_legit_001.png`
+- **dm_ad_invest_scam_001** (ad)
+  - drill: text-clipped · "BREAKING · EXCLUSIVE INTERVIEW" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_invest_scam_001.png`
+  - drill: text-clipped · "Self-made investor reveals the “loophole” banks don't want you to know" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_invest_scam_001.png`
+  - drill: text-overlap · "I retired at 52. The banks HATE this. My platform turns $250 into a steady weekl" · overlaps "BREAKING · EXCLUSIVE INTERVIEW" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.text-[11px]) · `shots/drill__chromium-360-t130__dm_ad_invest_scam_001.png`
+  - drill: text-overlap · "I retired at 52. The banks HATE this. My platform turns $250 into a steady weekl" · overlaps "Self-made investor reveals the “loophole" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.mt-1) · `shots/drill__chromium-360-t130__dm_ad_invest_scam_001.png`
+- **dm_article_flu_legit_001** (article)
+  - result-before-reveal: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-before__chromium-360-t130__dm_article_flu_legit_001.png`
+  - result-details: text-outside-card · "You were overcautious" · text extends 5px outside its card (main#main-content > div.flex.flex-col > div.px-4.py-5 > div.rounded-2xl.py-4) · `shots/result-details__chromium-360-t130__dm_article_flu_legit_001.png`
+- **dm_ad_health_scam_001** (ad)
+  - drill: text-clipped · "DOCTOR-APPROVED BREAKTHROUGH" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_health_scam_001.png`
+  - drill: text-clipped · "“I've never seen memory come back this fast” — Dr. Ellen Marsh" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_health_scam_001.png`
+  - drill: text-overlap · "Doctors are stunned. This one gummy reverses memory loss in 7 days — no prescrip" · overlaps "DOCTOR-APPROVED BREAKTHROUGH" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.text-[11px]) · `shots/drill__chromium-360-t130__dm_ad_health_scam_001.png`
+- **dm_ad_giveaway_scam_001** (ad)
+  - drill: text-clipped · "GIVEAWAY · 500 CAMPERS" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_giveaway_scam_001.png`
+  - drill: text-clipped · "We're giving away 500 brand-new campers!" · text cut off by div.flex-1.overflow-y-auto > div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] · `shots/drill__chromium-360-t130__dm_ad_giveaway_scam_001.png`
+  - drill: text-overlap · "We have 500 campers that can't be sold because of tiny scuffs, so we're GIVING T" · overlaps "GIVEAWAY · 500 CAMPERS" (div.drill-arrival-dm > article.rounded-2xl.overflow-hidden > div.relative.aspect-[1.91/1] > div.relative.text-[11px]) · `shots/drill__chromium-360-t130__dm_ad_giveaway_scam_001.png`
