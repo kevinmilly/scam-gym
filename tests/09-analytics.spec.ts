@@ -12,7 +12,7 @@ async function completeDrill(page: Page) {
   const scam = page.getByRole("button", { name: "Scam", exact: true });
   if (await scam.isVisible().catch(() => false)) await scam.click();
   else await page.getByRole("button", { name: /^A Message A/ }).click(); // comparison drill
-  await page.getByRole("button", { name: "70%", exact: true }).click();
+  await page.getByRole("button", { name: /^70%/ }).click();
   await page.getByRole("button", { name: "Submit", exact: true }).click();
   await page.waitForURL(/\/result/, { timeout: 10_000 });
 }

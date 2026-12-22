@@ -40,6 +40,7 @@ type SessionSummaryData = {
   overconfident: number;
   underconfident: number;
   wellCalibrated: number;
+  selfAwareMiss: number;
 };
 
 export default function SessionPage() {
@@ -175,7 +176,12 @@ export default function SessionPage() {
     track("drill_completed", completion);
     if (markPracticeCompleted(contextAttempts.length)) track("first_practice_completed", completion);
 
-    const newSessionAttempts = [...sessionAttempts, attempt];
+    // Rebuild from saved attempts too, so a reload mid-session doesn't shrink the summary.
+    const byId = new Map<string, Attempt>();
+    for (const a of contextAttempts) if (session.attempts.includes(a.id)) byId.set(a.id, a);
+    for (const a of sessionAttempts) byId.set(a.id, a);
+    byId.set(attempt.id, attempt);
+    const newSessionAttempts = [...byId.values()];
     setSessionAttempts(newSessionAttempts);
 
     const nextIndex = session.currentIndex + 1;
@@ -194,6 +200,7 @@ export default function SessionPage() {
       let overconfident = 0;
       let underconfident = 0;
       let wellCalibrated = 0;
+      let selfAwareMiss = 0;
       const familySet = new Set<string>();
 
       for (const a of newSessionAttempts) {
@@ -205,6 +212,7 @@ export default function SessionPage() {
         const cv = calibrationVerdict(a.confidence, a.isCorrect);
         if (cv === "overconfident-miss") overconfident++;
         else if (cv === "cautious-win") underconfident++;
+        else if (cv === "self-aware-miss") selfAwareMiss++;
         else wellCalibrated++;
       }
 
@@ -217,6 +225,7 @@ export default function SessionPage() {
         overconfident,
         underconfident,
         wellCalibrated,
+        selfAwareMiss,
       });
       track("session_completed", {
         session_id: session.sessionId,
@@ -236,7 +245,7 @@ export default function SessionPage() {
   async function shareSessionSummary() {
     if (!summary) return;
     tap();
-    const text = `Just completed a 10-drill session on Scam Gym!\n${summary.correct}/${summary.total} correct (${Math.round(summary.accuracy * 100)}%)\n${summary.xpEarned} XP earned\nCalibration: ${summary.wellCalibrated} well-calibrated, ${summary.overconfident} overconfident, ${summary.underconfident} underconfident\n\nTry it yourself: ${PUBLIC_SITE}`;
+    const text = `Just completed a 10-drill session on Scam Gym!\n${summary.correct}/${summary.total} correct (${Math.round(summary.accuracy * 100)}%)\n${summary.xpEarned} points earned\nRight and sure: ${summary.wellCalibrated} · Wrong but sure: ${summary.overconfident}\n\nTry it yourself: ${PUBLIC_SITE}`;
     if ((await shareText(text)) === "copied") {
       setShareToast("Copied!");
       setTimeout(() => setShareToast(null), 2000);
@@ -294,7 +303,7 @@ export default function SessionPage() {
             <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--text-muted)" }}>
               How sure vs. how right
             </p>
-            <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="grid grid-cols-2 gap-3 text-center">
               <div>
                 <div className="text-lg font-bold" style={{ color: "var(--success)" }}>{summary.wellCalibrated}</div>
                 <div className="text-xs" style={{ color: "var(--text-muted)" }}>Right + sure</div>
@@ -306,6 +315,10 @@ export default function SessionPage() {
               <div>
                 <div className="text-lg font-bold" style={{ color: "var(--info)" }}>{summary.underconfident}</div>
                 <div className="text-xs" style={{ color: "var(--text-muted)" }}>Right + unsure</div>
+              </div>
+              <div>
+                <div className="text-lg font-bold" style={{ color: "var(--text-muted)" }}>{summary.selfAwareMiss}</div>
+                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Wrong + unsure</div>
               </div>
             </div>
           </div>
@@ -484,6 +497,7 @@ export default function SessionPage() {
                 <button
                   key={c}
                   onClick={() => { tap(); setConfidence(c); }}
+                  aria-pressed={selected}
                   className="flex-1 min-w-[48px] py-3 rounded-xl font-semibold text-sm border-2 transition-all active:scale-95"
                   style={{
                     borderColor: selected ? "var(--accent)" : "var(--border)",

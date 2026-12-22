@@ -368,3 +368,7 @@ select:focus-visible {
   font-size: 1rem;
   line-height: 1.4;
 }
+
+/* Large text: long words and web addresses wrap instead of spilling out of cards. */
+body { overflow-wrap: break-word; }
+.whitespace-pre-line, .whitespace-pre-wrap { overflow-wrap: anywhere; }

@@ -298,15 +298,6 @@ drill_type: drillType === "standard" ? undefined : drillType,
         {/* Marks where the answer controls begin; drives the "answer below" cue. */}
         <div ref={answersRef} aria-hidden="true" className="h-0 -mt-5" />
 
-        {/* Spot the flag — shown only after user commits to "scam", so we don't bias them */}
-        {drillType === "spot_flag" && verdict === "scam" && currentDrill.spot_flag_options && (
-          <SpotFlagPicker
-            options={currentDrill.spot_flag_options}
-            selected={spotFlagPick}
-            onSelect={setSpotFlagPick}
-          />
-        )}
-
         {/* Thread suspicion picker */}
         {drillType === "thread" && currentDrill.thread && (
           <div>
@@ -389,12 +380,22 @@ drill_type: drillType === "standard" ? undefined : drillType,
           </div>
         )}
 
+        {/* Spot the flag — shown only after user commits to "scam", so we don't bias them. Sits below the verdict buttons so they don't jump. */}
+        {drillType === "spot_flag" && verdict === "scam" && currentDrill.spot_flag_options && (
+          <SpotFlagPicker
+            options={currentDrill.spot_flag_options}
+            selected={spotFlagPick}
+            onSelect={setSpotFlagPick}
+          />
+        )}
+
         {/* Confidence */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
             How confident are you?
           </p>
-          <div className="flex gap-2">
+          {/* Grid wraps onto a second row at large text sizes instead of running off-screen. */}
+          <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(3.5rem, 1fr))" }}>
             {CONFIDENCE_OPTIONS.map((c) => {
               const selected = confidence === c;
               const labels: Record<number, string> = { 50: "Just guessing", 60: "Leaning", 70: "Pretty sure", 85: "Very sure", 95: "Certain" };
@@ -403,7 +404,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
                   key={c}
                   onClick={() => { tap(); setConfidence(c); }}
                   aria-pressed={selected}
-                  className="flex-1 py-3.5 rounded-xl font-semibold text-sm border-2 btn-press flex flex-col items-center gap-0.5"
+                  className="py-2.5 px-1 rounded-xl font-semibold text-sm border-2 btn-press flex flex-col items-center justify-center gap-0.5 min-w-0"
                   style={{
                     borderColor: selected ? "var(--accent)" : "var(--border)",
                     background: selected ? "var(--accent-subtle)" : "var(--surface)",
@@ -414,14 +415,10 @@ drill_type: drillType === "standard" ? undefined : drillType,
                   }}
                 >
                   <span className="font-bold">{c}%</span>
-                  {selected && <span className="text-[9px] font-medium tracking-wide text-center leading-tight opacity-80">{labels[c]}</span>}
+                  <span className="text-[11px] font-medium text-center leading-tight" style={{ opacity: selected ? 1 : 0.85 }}>{labels[c]}</span>
                 </button>
               );
             })}
-          </div>
-          <div className="flex justify-between mt-1.5 px-0.5">
-            <span className="text-xs" style={{ color: "var(--text-muted)" }}>Just guessing</span>
-            <span className="text-xs" style={{ color: "var(--text-muted)" }}>Dead certain</span>
           </div>
         </div>
 

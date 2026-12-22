@@ -12,17 +12,21 @@ type Props = {
 export default function SpotFlagPicker({ options, selected, onSelect }: Props) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
-        What gave it away?
+      <p id="spot-flag-heading" className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>
+        What was the biggest giveaway?
       </p>
-      <div className="space-y-2">
+      <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
+        Pick one. Optional.
+      </p>
+      <div className="space-y-2" role="radiogroup" aria-labelledby="spot-flag-heading">
         {options.map(({ id, label }) => {
           const isSelected = selected === id;
           return (
             <button
               key={id}
               onClick={() => { tap(); onSelect(id); }}
-              aria-pressed={isSelected}
+              role="radio"
+              aria-checked={isSelected}
               className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border-2 text-left transition-colors duration-150 active:scale-[0.98]"
               style={{
                 borderColor: isSelected ? "var(--accent)" : "var(--border)",

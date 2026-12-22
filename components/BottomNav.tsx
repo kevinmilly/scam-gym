@@ -11,7 +11,9 @@ const NAV_ITEMS = [
 ];
 
 export default function BottomNav() {
-  const pathname = usePathname();
+  // Static export uses trailing slashes ("/session/"); normalise before comparing.
+  const raw = usePathname() ?? "/";
+  const pathname = raw.length > 1 ? raw.replace(/\/+$/, "") : raw;
 
   // Hide on session page (immersive) and onboarding
   const hidden = pathname === "/" || pathname === "/session" || pathname === "/offline";

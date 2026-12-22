@@ -101,7 +101,7 @@
         "No payment request and no urgency pressure",
         "Tracking number format is consistent with standard carrier codes"
       ],
-      "safe_move": "Safe to tap the link, or navigate directly to the carrier's official website and enter the tracking number manually.",
+      "safe_move": "Don't tap the link even if it looks right — navigate directly to the carrier's official website and enter the tracking number manually.",
       "consequence": "Ignoring legitimate shipping notifications can mean a missed delivery or unclaimed package.",
       "behavioral_reinforcement": "Never pay fees or click links in unexpected shipping or toll texts — the carrier's official app or website always has the real status."
     },
@@ -139,7 +139,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SwiftShip",
-      "from_handle": "+1 (332) 867-5309",
+      "from_handle": "+1 (332) 555-0121",
       "subject": null,
       "body": "SwiftShip: Your package has been held. Pay $2.99 redelivery fee to release it: swiftship-redelivery-fee.net/pay"
     },
@@ -2057,7 +2057,7 @@
       "from_name": "NorthStar Bank",
       "from_handle": "secure@northstarbank-online-update.com",
       "subject": "Important: Your NorthStar account requires an update",
-      "body": "Dear Valued Citi Customer,\n\nAs part of our ongoing security improvements, we are updating our customer verification system. Your account requires re-verification to maintain uninterrupted access.\n\nPlease log in to complete your profile update by March 2, 2026.\n\n[Update My Citi Account]\n\nThank you for being a Citi customer.\n\nNorthStar Online Banking"
+      "body": "Dear Valued NorthStar Customer,\n\nAs part of our ongoing security improvements, we are updating our customer verification system. Your account requires re-verification to maintain uninterrupted access.\n\nPlease log in to complete your profile update by March 2, 2026.\n\n[Update My NorthStar Account]\n\nThank you for being a NorthStar customer.\n\nNorthStar Online Banking"
     },
     "red_flags": [
       {
@@ -2086,7 +2086,7 @@
       "short": "The sender domain does not match any legitimate bank domain. This is a phishing email designed to harvest your login credentials. Real account updates appear after you log in — not via unsolicited email.",
       "tells": [
         "The sending domain uses a hyphenated subdomain structure (e.g. 'bank-online-update.com') — a common phishing pattern designed to look official while using an attacker-owned domain",
-        "The message addresses you as 'Valued Citi Customer' rather than your actual name — legitimate banks use your full name",
+        "The message addresses you as 'Valued NorthStar Customer' rather than your actual name — legitimate banks use your full name",
         "No specific reason is given for the required 'update' — vague language is a hallmark of phishing",
         "Legitimate banks never require you to click an emailed link to maintain account access"
       ],
@@ -3081,7 +3081,7 @@
       "tech_support",
       "fake_alert",
       "remote_access",
-      "microsoft"
+      "compuos"
     ],
     "context": "personal",
     "ai_amplified": false
@@ -3462,7 +3462,7 @@
       "from_name": "Global Internship Program",
       "from_handle": "admissions@global-internship-network.org",
       "subject": "Congratulations — Your internship application has been accepted",
-      "body": "Dear Kevin,\n\nWe are pleased to inform you that your application for our Summer 2026 International Marketing Internship has been accepted.\n\nTo secure your placement, a refundable program registration fee of $350 is required within 5 business days.\n\nBank transfer details:\nBank: NorthStar Bank\nAccount: 7749201038\nRouting: 021000021\n\nThis fee is fully refundable upon completion of the program.\n\nGlobal Internship Programs"
+      "body": "Dear Kevin,\n\nWe are pleased to inform you that your application for our Summer 2026 International Marketing Internship has been accepted.\n\nTo secure your placement, a refundable program registration fee of $350 is required within 5 business days.\n\nBank transfer details:\nBank: NorthStar Bank\nAccount: 7749201038\nRouting: 000111222\n\nThis fee is fully refundable upon completion of the program.\n\nGlobal Internship Programs"
     },
     "red_flags": [
       {
@@ -3517,9 +3517,9 @@
     "ground_truth": "legit",
     "message": {
       "from_name": "Lakewood Career Education",
-      "from_handle": "career@columbia.edu",
+      "from_handle": "career@lakewood.edu",
       "subject": "New job match: UX Researcher at PixelCanvas",
-      "body": "Hi Kevin,\n\nBased on your profile preferences, we found a new match for you:\n\nRole: UX Researcher\nCompany: PixelCanvas\nType: Full-time, Remote\nSalary: $95,000–$115,000\n\nApply directly on PixelCanvas's careers page: pixelcanvas.com/careers\n\nQuestions? Contact Career Education at career@columbia.edu or visit our office at Wien Hall.\n\nLakewood Career Education"
+      "body": "Hi Kevin,\n\nBased on your profile preferences, we found a new match for you:\n\nRole: UX Researcher\nCompany: PixelCanvas\nType: Full-time, Remote\nSalary: $95,000–$115,000\n\nApply directly on PixelCanvas's careers page: pixelcanvas.com/careers\n\nQuestions? Contact Career Education at career@lakewood.edu or visit our office at Wien Hall.\n\nLakewood Career Education"
     },
     "red_flags": [
       {
@@ -3541,7 +3541,7 @@
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "This is a legitimate job match alert from Columbia University's career office. Sent from an official .edu address, it points you to the company's own careers page.",
+      "short": "This is a legitimate job match alert from Lakewood's career office. Sent from an official .edu address, it points you to the company's own careers page.",
       "tells": [
         "Sent from a verified university .edu domain — institutional career offices use official university email addresses",
         "Directs you to the company's own careers page rather than an external recruiter or third-party form",
@@ -3772,7 +3772,7 @@
       "from_name": "Michael Torres - CEO",
       "from_handle": "michael.torres@yourcompany.co",
       "subject": "Confidential — wire transfer needed today",
-      "body": "Kevin,\n\nI need you to process an urgent wire transfer today for a confidential acquisition deal we're closing. I'm in meetings and can't discuss over the phone right now.\n\nAmount: $47,500\nBank: First National Bank\nRouting: 021000021\nAccount: 5567341029\nMemo: Consulting Services\n\nPlease process this immediately and confirm via email. Do not discuss with others — this is confidential and time-sensitive.\n\nThanks,\nMichael"
+      "body": "Kevin,\n\nI need you to process an urgent wire transfer today for a confidential acquisition deal we're closing. I'm in meetings and can't discuss over the phone right now.\n\nAmount: $47,500\nBank: First National Bank\nRouting: 000111222\nAccount: 5567341029\nMemo: Consulting Services\n\nPlease process this immediately and confirm via email. Do not discuss with others — this is confidential and time-sensitive.\n\nThanks,\nMichael"
     },
     "red_flags": [
       {
@@ -8907,7 +8907,7 @@
     "red_flags": [
       {
         "id": "lookalike_domain",
-        "label": "Lookalike domain (not medicare.gov)"
+        "label": "Lookalike domain (not healthbenefits.gov)"
       },
       {
         "id": "unsolicited_attachment",
@@ -8930,7 +8930,7 @@
         "Government benefit programs distribute official summaries by postal mail, not via unsolicited emails with attachments",
         "An unsolicited email asking you to open an attachment to confirm personal information is a strong indicator of a phishing or malware attempt"
       ],
-      "safe_move": "Delete the email without opening any attachment. If you have questions about your National Health Benefits coverage, visit medicare.gov directly or call the official National Health Benefits helpline at 1-800-MEDICARE (1-800-633-4227).",
+      "safe_move": "Delete the email without opening any attachment. If you have questions about your National Health Benefits coverage, visit healthbenefits.gov directly or call the official National Health Benefits helpline at 1-800-MEDICARE (1-800-555-0109).",
       "consequence": "Opening this type of attachment could install malware on your device, or the provided phone number could connect you to scammers who may request your National Health Benefits ID and personal details.",
       "behavioral_reinforcement": "Government agencies always use .gov email addresses — a .com domain claiming to represent National Health Benefits, Federal Benefits, or any federal agency is always fake."
     },
@@ -9310,7 +9310,7 @@
       "short": "This is a legitimate renewal notice — it comes from the company's own domain, references your card's last 4 digits, and gives advance notice.",
       "tells": [
         "Sent from the company's own domain — not a hyphenated or unrelated address",
-        "References your card's last 4 digits as confirmation you're an existing customer — scammers don't have this information",
+        "Mentions your card's last 4 digits — that alone proves nothing, since scammers often have them; check in your account instead",
         "Advance notice is standard practice for legitimate renewals",
         "Provides both a web address and phone number for managing the subscription"
       ],
@@ -9594,7 +9594,7 @@
       "from_name": "National Health Benefits",
       "from_handle": "77969",
       "subject": null,
-      "body": "National Health Benefits: Your annual wellness visit reminder is due. Schedule at medicare.gov or call 1-800-MEDICARE. Reply STOP to opt out of reminders."
+      "body": "National Health Benefits: Your annual wellness visit reminder is due. Schedule at healthbenefits.gov or call 1-800-MEDICARE. Reply STOP to opt out of reminders."
     },
     "red_flags": [
       {
@@ -11142,7 +11142,7 @@
       "from_name": "Accounts — SupplyCore Ltd",
       "from_handle": "accounts@supplycore-ltd.net",
       "subject": "Updated banking details for future payments",
-      "body": "Dear Valued Client,\n\nPlease be advised that SupplyCore has updated its banking details effective immediately. Kindly update your records and ensure all future payments are directed to:\n\nBank: PinnacleBank\nAccount: 8847221903\nRouting: 021000021\n\nPlease confirm receipt of this email.\n\nKind regards,\nAccounts Receivable — SupplyCore Ltd"
+      "body": "Dear Valued Client,\n\nPlease be advised that SupplyCore has updated its banking details effective immediately. Kindly update your records and ensure all future payments are directed to:\n\nBank: PinnacleBank\nAccount: 8847221903\nRouting: 000111222\n\nPlease confirm receipt of this email.\n\nKind regards,\nAccounts Receivable — SupplyCore Ltd"
     },
     "red_flags": [
       {
@@ -11368,7 +11368,7 @@
       "from_name": "HR Payroll — Jessica Park",
       "from_handle": "jpark@acme-corp.co",
       "subject": "Request to update my direct deposit",
-      "body": "Hi, I recently opened a new bank account and need to update my direct deposit information before the next payroll run. New account: BluePeak Bank, Account 9912004471, Routing 021000021. Please update before Friday. Thank you!"
+      "body": "Hi, I recently opened a new bank account and need to update my direct deposit information before the next payroll run. New account: BluePeak Bank, Account 9912004471, Routing 000111222. Please update before Friday. Thank you!"
     },
     "red_flags": [
       {
@@ -12746,7 +12746,7 @@
     "message": {
       "from_name": "HopeForKids_Official",
       "from_handle": "@HopeForKids_Official",
-      "body": "Hi! I work with Hope For Kids, a non-profit helping children with cancer. We're running a fundraiser this week and every dollar is being matched by a donor. Can you share our HelpFund link and maybe donate $20? Even small amounts help so much. The kids really need this before the end of the month. Link: gofundme.com/h0pe-for-kids-2024"
+      "body": "Hi! I work with Hope For Kids, a non-profit helping children with cancer. We're running a fundraiser this week and every dollar is being matched by a donor. Can you share our HelpFund link and maybe donate $20? Even small amounts help so much. The kids really need this before the end of the month. Link: helpfund.com/h0pe-for-kids-2024"
     },
     "red_flags": [
       {
@@ -12789,7 +12789,7 @@
     },
     "tags": [
       "dm",
-      "gofundme",
+      "helpfund",
       "typosquatting",
       "children",
       "charity"
@@ -13173,7 +13173,7 @@
     "message": {
       "from_name": "SafePay Security",
       "from_handle": "SafePay-Sec",
-      "body": "SafePay: We detected unusual login from Romania. To protect your account, reply with the verification code we just sent you. If this was you, reply SAFE. Customer Support: 1-888-221-1161"
+      "body": "SafePay: We detected unusual login from Romania. To protect your account, reply with the verification code we just sent you. If this was you, reply SAFE. Customer Support: 1-888-555-0110"
     },
     "red_flags": [
       {
@@ -13213,7 +13213,7 @@
     "tags": [
       "sms",
       "otp",
-      "paypal",
+      "safepay",
       "account_takeover",
       "foreign_login"
     ],
@@ -13256,19 +13256,19 @@
     "explanation": {
       "short": "Sharing your FruitTech verification code cannot 'reverse' a device addition — that claim is a lie used to trick you into handing over your account access.",
       "tells": [
-        "FruitTech's real security alerts come from apple.com email or in-app notifications, not random phone numbers",
+        "FruitTech's real security alerts come from fruittech.com email or in-app notifications, not random phone numbers",
         "No OTP sharing can undo account changes — OTPs only authorize logins",
         "The callback number being the same as the sender is a sign the scammer controls both",
         "FruitTech Support will never proactively text you asking for a verification code"
       ],
-      "safe_move": "Check appleid.apple.com directly for any real account activity. Remove unknown devices from there.",
+      "safe_move": "Check appleid.fruittech.com directly for any real account activity. Remove unknown devices from there.",
       "consequence": "You provide the OTP, the attacker completes an CloudSync account takeover, locking you out of your FruitTech devices.",
       "behavioral_reinforcement": "No code you receive can 'cancel' or 'reverse' anything — that framing is always a scam."
     },
     "tags": [
       "sms",
       "otp",
-      "apple",
+      "fruittech",
       "icloud",
       "account_takeover"
     ],
@@ -13284,7 +13284,7 @@
     "message": {
       "from_name": "MobileOne",
       "from_handle": "MobileOne",
-      "body": "MobileOne: We received a SIM transfer request for your number. To STOP this transfer, reply CONFIRM followed by the 6-digit code sent to your device. This request expires in 10 minutes. Questions? tmobile.com/support"
+      "body": "MobileOne: We received a SIM transfer request for your number. To STOP this transfer, reply CONFIRM followed by the 6-digit code sent to your device. This request expires in 10 minutes. Questions? mobileone.com/support"
     },
     "red_flags": [
       {
@@ -13321,7 +13321,7 @@
         "Alphanumeric sender IDs like 'MobileOne' can be spoofed by anyone",
         "10-minute expiry is manufactured urgency to prevent you from calling MobileOne to verify"
       ],
-      "safe_move": "Call MobileOne at 1-800-937-8997 to check if any SIM transfer is actually pending. Do not reply to the text.",
+      "safe_move": "Call MobileOne at 1-800-555-0111 to check if any SIM transfer is actually pending. Do not reply to the text.",
       "consequence": "Your SIM is transferred to the attacker's device, redirecting all your calls and texts — including OTPs for your bank accounts.",
       "behavioral_reinforcement": "A SIM swap steals every account tied to your phone number. Never 'confirm' a carrier request via text."
     },
@@ -13342,7 +13342,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "National Trust Bank Fraud Prevention",
-      "from_handle": "800-432-1000",
+      "from_handle": "800-555-0103",
       "body": "[Phone call transcript]\nCaller: 'Hello, this is James Wilson from National Trust Bank Fraud Prevention. We're calling because we've flagged a suspicious $2,400 wire transfer from your account to an overseas account. We've temporarily paused the transfer, but we need to verify your identity to permanently reverse it. I'm sending a verification code to your phone right now — once you receive it, please read it to me so we can complete the reversal and protect your funds.'"
     },
     "red_flags": [
@@ -13378,7 +13378,7 @@
       "tells": [
         "OTPs are generated when someone attempts to log in — if a code arrives during this call, the caller is logging into your account right now",
         "Reading the code aloud completes the attacker's login or transaction authorization",
-        "Caller ID spoofing allows anyone to display any phone number — even 800-432-1000",
+        "Caller ID spoofing allows anyone to display any phone number — even 800-555-0103",
         "Real fraud prevention agents ask security questions about you — they don't need a code they triggered"
       ],
       "safe_move": "Hang up immediately. Call the number on the back of your card to report the attempt and verify your account status.",
@@ -13408,12 +13408,12 @@
     "message": {
       "from_name": "TelcoNet",
       "from_handle": "TelcoNet",
-      "body": "TelcoNet: Your account PIN was recently updated. If you did not make this change, your line may be at risk of an unauthorized SIM transfer. To place a SIM lock on your account immediately, visit: verizon-acct-protect.com/simlock and verify with the code sent to this device. Act within 15 minutes to prevent number loss."
+      "body": "TelcoNet: Your account PIN was recently updated. If you did not make this change, your line may be at risk of an unauthorized SIM transfer. To place a SIM lock on your account immediately, visit: telconet-acct-protect.com/simlock and verify with the code sent to this device. Act within 15 minutes to prevent number loss."
     },
     "red_flags": [
       {
         "id": "unofficial_link",
-        "label": "Link is not verizon.com"
+        "label": "Link is not telconet.com"
       },
       {
         "id": "sim_lock_urgency",
@@ -13438,21 +13438,21 @@
       "pin_change_fear"
     ],
     "explanation": {
-      "short": "The link 'verizon-acct-protect.com' is not TelcoNet's domain. Entering your OTP on that page gives attackers everything they need to complete a SIM swap.",
+      "short": "The link 'telconet-acct-protect.com' is not TelcoNet's domain. Entering your OTP on that page gives attackers everything they need to complete a SIM swap.",
       "tells": [
-        "TelcoNet's real domain is verizon.com — any hyphenated variation is a phishing domain",
+        "TelcoNet's real domain is telconet.com — any hyphenated variation is a phishing domain",
         "The 'SIM lock' story is a cover narrative to make entering a verification code seem protective rather than dangerous",
         "TelcoNet PIN change alerts come through the My TelcoNet app, not SMS with external links",
         "The 15-minute timer is designed to prevent you from calling TelcoNet to verify"
       ],
-      "safe_move": "Call TelcoNet at 1-800-922-0204 or log into the My TelcoNet app to check your account status.",
+      "safe_move": "Call TelcoNet at 1-800-555-0112 or log into the My TelcoNet app to check your account status.",
       "consequence": "You enter the OTP on the phishing page, completing the SIM swap. All calls and texts now route to the attacker's phone.",
       "behavioral_reinforcement": "SIM swap fraud gives attackers your phone number — treat any SIM-related alert with maximum skepticism."
     },
     "tags": [
       "sms",
       "sim_swap",
-      "verizon",
+      "telconet",
       "phishing_link",
       "otp"
     ],
@@ -13466,7 +13466,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SearchNet Account Security",
-      "from_handle": "650-253-0000",
+      "from_handle": "650-555-0113",
       "body": "[Phone call transcript — AI voice]\nCaller: 'Hi, this is an automated call from SearchNet Account Security. We've detected that someone in Frankfurt, Germany attempted to sign in to your QuickMail account 8 minutes ago. We blocked the attempt, but the actor may try again. To secure your account, we're sending a SearchNet verification code to your recovery number on file. Please listen for the code, then press 1 to enter it now and lock the attacker out. This will prevent further access attempts for 72 hours.'"
     },
     "red_flags": [
@@ -13500,19 +13500,19 @@
     "explanation": {
       "short": "This is an AI-voice vishing attack spoofing SearchNet's real headquarters number. Pressing 1 and entering the code authorizes the attacker's login — the opposite of what the call claims.",
       "tells": [
-        "SearchNet's actual number (650-253-0000) is public and easily spoofed — caller ID cannot be trusted",
+        "SearchNet's actual number (650-555-0113) is public and easily spoofed — caller ID cannot be trusted",
         "SearchNet does not make automated calls asking you to enter verification codes via keypad",
         "The code arrives because the attacker triggered a SearchNet sign-in — entering it grants them access",
         "The '72-hour lock' detail is fabricated specificity to sound like a real security system"
       ],
-      "safe_move": "Hang up. Go to myaccount.google.com/security directly and review recent login attempts. Enable a passkey for stronger protection.",
+      "safe_move": "Hang up. Go to myaccount.searchnet.com/security directly and review recent login attempts. Enable a passkey for stronger protection.",
       "consequence": "You enter the OTP, completing the attacker's QuickMail login. They gain access to your email, which they use to reset passwords for every linked account.",
       "behavioral_reinforcement": "SearchNet never calls you. An automated call asking for a verification code is always an attack, no matter what number it comes from."
     },
     "tags": [
       "phone",
       "otp",
-      "google",
+      "searchnet",
       "ai_voice",
       "vishing",
       "caller_id_spoof"
@@ -13656,12 +13656,12 @@
       "from_name": "Shipping Notifications",
       "from_handle": "notify@ups-delivery-tracking.com",
       "subject": "Your package could not be delivered - Action required",
-      "body": "Dear Customer,\n\nWe attempted to deliver your package today but were unable to complete the delivery.\n\nPlease review the attached delivery notice and follow the instructions to reschedule.\n\nAttachment: DeliveryNotice_UPS.zip\n\nThis notice will expire in 48 hours.\n\nUPS Customer Service"
+      "body": "Dear Customer,\n\nWe attempted to deliver your package today but were unable to complete the delivery.\n\nPlease review the attached delivery notice and follow the instructions to reschedule.\n\nAttachment: DeliveryNotice_UPS.zip\n\nThis notice will expire in 48 hours.\n\nSwiftShip Customer Service"
     },
     "red_flags": [
       {
         "id": "lookalike_domain",
-        "label": "Domain not ups.com"
+        "label": "Domain not swiftship.com"
       },
       {
         "id": "zip_attachment",
@@ -13683,14 +13683,14 @@
       "generic_greeting"
     ],
     "explanation": {
-      "short": "UPS uses ups.com for all official email — not 'ups-delivery-tracking.com'. The .zip attachment likely contains malware.",
+      "short": "SwiftShip uses swiftship.com for all official email — not 'ups-delivery-tracking.com'. The .zip attachment likely contains malware.",
       "tells": [
-        "The sender domain 'ups-delivery-tracking.com' is not UPS's official domain",
+        "The sender domain 'ups-delivery-tracking.com' is not SwiftShip's official domain",
         "Real SwiftShip delivery notices include your tracking number, not a vague generic message",
         "Legitimate shipping notifications never require you to open a zip file",
         "The 48-hour expiry creates artificial pressure to act without thinking"
       ],
-      "safe_move": "Go directly to ups.com and enter your tracking number if you expect a package. Never open attachments from delivery notification emails.",
+      "safe_move": "Go directly to swiftship.com and enter your tracking number if you expect a package. Never open attachments from delivery notification emails.",
       "consequence": "Extracting and opening the .zip would execute malware on your device, potentially stealing personal and financial data.",
       "behavioral_reinforcement": "Real shipping alerts always include your tracking number. If it's missing, go directly to the shipper's official website to check."
     },
@@ -13767,14 +13767,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SignSecure",
-      "from_handle": "dse@docusign-esignature.net",
+      "from_handle": "dse@signsecure-esignature.net",
       "subject": "You have a document ready for signature",
       "body": "SignSecure\n\nHello,\n\nJennifer Walsh has sent you a document via SignSecure to review and sign.\n\nDocument: Service_Agreement_Final.pdf\n\nPlease review and sign the document by clicking the button below or opening the attached copy for your records.\n\n[Review Document]\n\nThis message was sent to you by SignSecure on behalf of Jennifer Walsh. If you have questions about this document, contact Jennifer Walsh directly.\n\nDo Not Share This Email — this link contains your unique security token.\n\nSignSecure, Inc. | 221 Main Street, Suite 1000, San Francisco, CA"
     },
     "red_flags": [
       {
         "id": "lookalike_docusign_domain",
-        "label": "Domain not docusign.com"
+        "label": "Domain not signsecure.com"
       },
       {
         "id": "unknown_sender_jennifer",
@@ -13794,20 +13794,20 @@
       "unknown_sender_jennifer"
     ],
     "explanation": {
-      "short": "Real SignSecure emails come from docusign.com or docusign.net — not 'docusign-esignature.net'. The branding and formatting are copied to look authentic.",
+      "short": "Real SignSecure emails come from signsecure.com or signsecure.net — not 'signsecure-esignature.net'. The branding and formatting are copied to look authentic.",
       "tells": [
-        "The sending domain 'docusign-esignature.net' is not SignSecure's official domain (docusign.com / docusign.net)",
+        "The sending domain 'signsecure-esignature.net' is not SignSecure's official domain (signsecure.com / signsecure.net)",
         "You likely have no relationship with 'Jennifer Walsh' — unexpected signature requests are a red flag",
         "Real SignSecure never attaches a PDF copy alongside a signing link in the same email",
         "Scammers copy real company addresses and boilerplate to appear legitimate"
       ],
-      "safe_move": "If you expect a document, log in directly to docusign.com to check. Do not click links or open attachments from unexpected SignSecure emails.",
+      "safe_move": "If you expect a document, log in directly to signsecure.com to check. Do not click links or open attachments from unexpected SignSecure emails.",
       "consequence": "Clicking the link or opening the attachment could lead to a credential-harvesting page or install malware on your device.",
       "behavioral_reinforcement": "Check the exact sending domain carefully — scammers add words like 'esignature' to make fake domains look real."
     },
     "tags": [
       "malware",
-      "docusign-impersonation",
+      "signsecure-impersonation",
       "pdf",
       "lookalike-domain"
     ],
@@ -13978,17 +13978,17 @@
       "short": "StreamBox is misspelled, the URL is a fake domain, and the language is nothing like a real billing alert. This is an obvious subscription renewal scam.",
       "tells": [
         "'NETFLIXX' with two X's is not StreamBox — the misspelling slips past basic brand filters",
-        "'netlfix-renew.xyz' is a scam domain — StreamBox uses netflix.com only",
+        "'netlfix-renew.xyz' is a scam domain — StreamBox uses streambox.com only",
         "Real StreamBox never texts you in SMS shorthand ('Ur', '2day')",
         "Legitimate subscription services give advance notice, not panicked same-day warnings"
       ],
-      "safe_move": "Ignore the text. Open the StreamBox app or go to netflix.com directly to check your account status.",
+      "safe_move": "Ignore the text. Open the StreamBox app or go to streambox.com directly to check your account status.",
       "consequence": "Clicking the link takes you to a fake payment page that steals your credit card number and StreamBox credentials.",
       "behavioral_reinforcement": "Always check subscription status through the official app or website — never through a link in a text message."
     },
     "tags": [
       "subscription",
-      "netflix",
+      "streambox",
       "sms",
       "fake-url",
       "obvious"
@@ -14005,7 +14005,7 @@
     "message": {
       "from_name": "ShieldGuard Support",
       "from_handle": "+14155550287",
-      "body": "MCAFEE: Your anivirus license EXPIRED!! Your device is now UNPROTECTED from viruses! Renew now $29.99: http://mcafee-secure-renew.com/now or call 1-800-555-0293 IMEDIATELY!!"
+      "body": "MCAFEE: Your anivirus license EXPIRED!! Your device is now UNPROTECTED from viruses! Renew now $29.99: http://shieldguard-secure-renew.com/now or call 1-800-555-0293 IMEDIATELY!!"
     },
     "red_flags": [
       {
@@ -14038,7 +14038,7 @@
       "short": "ShieldGuard communicates through its official app and email — not random SMS numbers. The misspelling and fake domain confirm this is a scam.",
       "tells": [
         "'anivirus' is misspelled — a sign of a hasty scam template",
-        "ShieldGuard's official domain is mcafee.com, not 'mcafee-secure-renew.com'",
+        "ShieldGuard's official domain is shieldguard.com, not 'shieldguard-secure-renew.com'",
         "Claiming your device is 'now unprotected' is a fear tactic with no factual basis",
         "Legitimate security software notifies you through the app itself, not random SMS"
       ],
@@ -14048,7 +14048,7 @@
     },
     "tags": [
       "subscription",
-      "mcafee",
+      "shieldguard",
       "antivirus",
       "sms",
       "fear-tactic",
@@ -14064,14 +14064,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TechCorp 365 Billing",
-      "from_handle": "billing@microsoft365-support.org",
+      "from_handle": "billing@techcorp365-support.org",
       "subject": "Action Required: Your TechCorp 365 subscription is expiring",
-      "body": "Dear TechCorp Customer,\n\nYour TechCorp 365 subscription is set to expire in 3 days. To avoid interruption to your services, please renew your subscription now.\n\nCurrent Plan: TechCorp 365 Personal\nRenewal Amount: $69.99/year\n\nClick below to renew:\nhttp://microsoft365-support.org/renew\n\nIf you do not renew within 3 days, your account will be suspended and your files may be deleted.\n\nTechCorp Support Team"
+      "body": "Dear TechCorp Customer,\n\nYour TechCorp 365 subscription is set to expire in 3 days. To avoid interruption to your services, please renew your subscription now.\n\nCurrent Plan: TechCorp 365 Personal\nRenewal Amount: $69.99/year\n\nClick below to renew:\nhttp://techcorp365-support.org/renew\n\nIf you do not renew within 3 days, your account will be suspended and your files may be deleted.\n\nTechCorp Support Team"
     },
     "red_flags": [
       {
         "id": "non_microsoft_domain",
-        "label": "Sender domain not microsoft.com"
+        "label": "Sender domain not techcorp.com"
       },
       {
         "id": "file_deletion_threat",
@@ -14093,20 +14093,20 @@
       "generic_customer_greeting"
     ],
     "explanation": {
-      "short": "TechCorp billing emails come from microsoft.com — not 'microsoft365-support.org'. The threat to delete your files is a scare tactic not used by real companies.",
+      "short": "TechCorp billing emails come from techcorp.com — not 'techcorp365-support.org'. The threat to delete your files is a scare tactic not used by real companies.",
       "tells": [
-        "The sending domain 'microsoft365-support.org' is not TechCorp — all real TechCorp mail comes from @microsoft.com",
-        "The renewal link points to the same fake domain, not account.microsoft.com",
+        "The sending domain 'techcorp365-support.org' is not TechCorp — all real TechCorp mail comes from @techcorp.com",
+        "The renewal link points to the same fake domain, not account.techcorp.com",
         "TechCorp never threatens to delete your files if you don't renew immediately",
         "Real TechCorp emails address you by your account name, not 'TechCorp Customer'"
       ],
-      "safe_move": "Go directly to account.microsoft.com to check your subscription status. Never click renewal links from emails.",
+      "safe_move": "Go directly to account.techcorp.com to check your subscription status. Never click renewal links from emails.",
       "consequence": "The fake renewal page will collect your payment card details and TechCorp credentials.",
-      "behavioral_reinforcement": "TechCorp billing only comes from @microsoft.com addresses. Any other domain claiming to be TechCorp billing is fake."
+      "behavioral_reinforcement": "TechCorp billing only comes from @techcorp.com addresses. Any other domain claiming to be TechCorp billing is fake."
     },
     "tags": [
       "subscription",
-      "microsoft365",
+      "techcorp365",
       "email",
       "file-deletion-threat"
     ],
@@ -14121,14 +14121,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SafeGuard Renewal Team",
-      "from_handle": "renewals@nortonlifelock-billing.com",
+      "from_handle": "renewals@safeguardlifelock-billing.com",
       "subject": "Your SafeGuard 360 protection expires tomorrow",
-      "body": "Hello,\n\nYour SafeGuard 360 Deluxe subscription expires tomorrow. After expiration, your devices will no longer be protected.\n\nRenew today for just $49.99 and keep protecting up to 5 devices.\n\nSpecial offer: Renew now and save 30% — offer ends at midnight.\n\n[Renew Now] http://nortonlifelock-billing.com/renew\n\nIf you have questions, call our support line: 1-800-555-0412\n\nThe SafeGuard Renewal Team"
+      "body": "Hello,\n\nYour SafeGuard 360 Deluxe subscription expires tomorrow. After expiration, your devices will no longer be protected.\n\nRenew today for just $49.99 and keep protecting up to 5 devices.\n\nSpecial offer: Renew now and save 30% — offer ends at midnight.\n\n[Renew Now] http://safeguardlifelock-billing.com/renew\n\nIf you have questions, call our support line: 1-800-555-0412\n\nThe SafeGuard Renewal Team"
     },
     "red_flags": [
       {
         "id": "unofficial_norton_domain",
-        "label": "Domain not norton.com or gen.com"
+        "label": "Domain not safeguard.com or gen.com"
       },
       {
         "id": "midnight_deadline_pressure",
@@ -14149,20 +14149,20 @@
       "no_account_details"
     ],
     "explanation": {
-      "short": "SafeGuard's official domain is norton.com — not 'nortonlifelock-billing.com'. The artificial deadline and missing account details are classic scam patterns.",
+      "short": "SafeGuard's official domain is safeguard.com — not 'safeguardlifelock-billing.com'. The artificial deadline and missing account details are classic scam patterns.",
       "tells": [
-        "Official SafeGuard billing comes from norton.com, not 'nortonlifelock-billing.com'",
+        "Official SafeGuard billing comes from safeguard.com, not 'safeguardlifelock-billing.com'",
         "Real renewal emails include your account name or partial card info to prove legitimacy",
         "The 'midnight offer ends' pressure is designed to make you act before thinking",
         "The renewal link goes to the fake domain, not a real SafeGuard payment page"
       ],
-      "safe_move": "Go to norton.com directly and log in to check your subscription. Call the number listed on norton.com, not the one in this email.",
+      "safe_move": "Go to safeguard.com directly and log in to check your subscription. Call the number listed on safeguard.com, not the one in this email.",
       "consequence": "Clicking renew submits your payment card to scammers who will charge it repeatedly or sell your data.",
       "behavioral_reinforcement": "Real subscription renewal emails include your name and partial account details — generic emails with countdown pressure are scam templates."
     },
     "tags": [
       "subscription",
-      "norton",
+      "safeguard",
       "antivirus",
       "email",
       "fake-domain"
@@ -14233,14 +14233,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TuneStream",
-      "from_handle": "no-reply@spotify-account.com",
+      "from_handle": "no-reply@tunestream-account.com",
       "subject": "Important notice about your TuneStream Premium plan",
       "body": "Hi [Name],\n\nWe wanted to let you know that your TuneStream Premium Individual plan will renew on April 15, 2026 for $11.99.\n\nWe noticed your payment method on file may have expired. To ensure uninterrupted listening, please confirm your payment details are up to date.\n\nVerify Payment Details →\n\nIf your details are already current, you don't need to do anything — your subscription will renew automatically.\n\nHaving trouble? Visit our Help Center or contact support.\n\nThe TuneStream Team\n\nTuneStream AB | Regeringsgatan 19, 111 53 Stockholm, Sweden\nUnsubscribe from non-essential emails"
     },
     "red_flags": [
       {
         "id": "spotify_account_not_spotify_domain",
-        "label": "Domain spotify-account.com not spotify.com"
+        "label": "Domain tunestream-account.com not tunestream.com"
       },
       {
         "id": "first_name_placeholder_unfilled",
@@ -14264,20 +14264,20 @@
       "first_name_placeholder_unfilled"
     ],
     "explanation": {
-      "short": "TuneStream sends all account emails from @spotify.com — not 'spotify-account.com'. The unfilled [Name] placeholder also reveals this is a mass phishing campaign template.",
+      "short": "TuneStream sends all account emails from @tunestream.com — not 'tunestream-account.com'. The unfilled [Name] placeholder also reveals this is a mass phishing campaign template.",
       "tells": [
-        "'spotify-account.com' is a lookalike domain — TuneStream only uses spotify.com for account communications",
+        "'tunestream-account.com' is a lookalike domain — TuneStream only uses tunestream.com for account communications",
         "The '[Name]' placeholder was never filled in, a sign this is a bulk phishing template",
         "The correct price ($11.99), real company address, and unsubscribe link are all copied from genuine TuneStream emails to appear authentic",
         "The soft, non-threatening tone is intentional — expert phishers avoid urgency so victims don't get suspicious"
       ],
-      "safe_move": "Open the TuneStream app or go to spotify.com directly and navigate to Account > Subscription to verify your plan and payment details.",
+      "safe_move": "Open the TuneStream app or go to tunestream.com directly and navigate to Account > Subscription to verify your plan and payment details.",
       "consequence": "Clicking 'Verify Payment Details' leads to a pixel-perfect fake TuneStream login page. Your credentials and card number are harvested immediately.",
       "behavioral_reinforcement": "Even polished, low-pressure emails can be phishing. Always check the exact sender domain — display names and content can be perfectly faked, but domains cannot."
     },
     "tags": [
       "subscription",
-      "spotify",
+      "tunestream",
       "email",
       "expert",
       "lookalike-domain",
@@ -14354,18 +14354,18 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SearchNet Account Security",
-      "from_handle": "security-noreply@google-account-alerts.com",
+      "from_handle": "security-noreply@searchnet-account-alerts.com",
       "subject": "We detected a new sign-in to your SearchNet Account",
-      "body": "Hi,\n\nWe detected a sign-in to your SearchNet Account from a new device.\n\nDevice: CompuOS PC\nLocation: Chicago, IL, USA\nTime: April 8, 2026 at 9:14 AM\n\nIf this was you, you can safely ignore this email.\n\nIf this wasn't you, your account may be compromised. Secure your account immediately:\n\n[Secure Your Account]\nhttps://accounts-google-security.com/signin/v2/challenge/pwd?continue=myaccount\n\nThe SearchNet Accounts Team\nSearchNet LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043"
+      "body": "Hi,\n\nWe detected a sign-in to your SearchNet Account from a new device.\n\nDevice: CompuOS PC\nLocation: Chicago, IL, USA\nTime: April 8, 2026 at 9:14 AM\n\nIf this was you, you can safely ignore this email.\n\nIf this wasn't you, your account may be compromised. Secure your account immediately:\n\n[Secure Your Account]\nhttps://accounts-searchnet-security.com/signin/v2/challenge/pwd?continue=myaccount\n\nThe SearchNet Accounts Team\nSearchNet LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043"
     },
     "red_flags": [
       {
         "id": "google_lookalike_sender_domain",
-        "label": "Sender not from google.com"
+        "label": "Sender not from searchnet.com"
       },
       {
         "id": "google_lookalike_link_domain",
-        "label": "Link domain not accounts.google.com"
+        "label": "Link domain not accounts.searchnet.com"
       },
       {
         "id": "real_google_address_prop",
@@ -14385,20 +14385,20 @@
       "google_lookalike_link_domain"
     ],
     "explanation": {
-      "short": "SearchNet account alerts come from google.com domains only. Both the sender and the link domain here are sophisticated fakes designed to pass a quick glance.",
+      "short": "SearchNet account alerts come from searchnet.com domains only. Both the sender and the link domain here are sophisticated fakes designed to pass a quick glance.",
       "tells": [
-        "The sender 'google-account-alerts.com' is not SearchNet — real SearchNet security emails come from @google.com or @accounts.google.com",
-        "The link goes to 'accounts-google-security.com' — real SearchNet account links always use accounts.google.com",
+        "The sender 'searchnet-account-alerts.com' is not SearchNet — real SearchNet security emails come from @searchnet.com or @accounts.searchnet.com",
+        "The link goes to 'accounts-searchnet-security.com' — real SearchNet account links always use accounts.searchnet.com",
         "The URL path ('/signin/v2/challenge/pwd') is copied from real SearchNet URLs to appear authentic",
         "The real SearchNet address at the bottom is a credibility prop — anyone can paste that into an email"
       ],
-      "safe_move": "Do not click the link. Open a new browser tab and go to myaccount.google.com to review recent sign-in activity.",
+      "safe_move": "Do not click the link. Open a new browser tab and go to myaccount.searchnet.com to review recent sign-in activity.",
       "consequence": "The fake 'Secure Your Account' page captures your SearchNet password and potentially your two-factor authentication code in real time.",
-      "behavioral_reinforcement": "Hover over any link before clicking — if the domain isn't exactly google.com, do not proceed. Real SearchNet links always stay on google.com."
+      "behavioral_reinforcement": "Hover over any link before clicking — if the domain isn't exactly searchnet.com, do not proceed. Real SearchNet links always stay on searchnet.com."
     },
     "tags": [
       "credential-phishing",
-      "google",
+      "searchnet",
       "email",
       "lookalike-domain",
       "hard"
@@ -14413,9 +14413,9 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TechCorp Security",
-      "from_handle": "security@accountprotection.microsoft.com.securityalert-id8821.net",
+      "from_handle": "security@accountprotection.techcorp.com.securityalert-id8821.net",
       "subject": "Action required: Unusual sign-in activity on your TechCorp account",
-      "body": "Dear [FirstName],\n\nWe've detected unusual activity on your TechCorp account and have temporarily limited access to protect you.\n\nAccount: [email redacted for security]\nEvent: Sign-in from unfamiliar location\nLocation: Kyiv, Ukraine\nDate: April 8, 2026 – 3:47 AM\n\nIf you recognize this activity, no further action is needed.\n\nIf you don't recognize this sign-in, please verify your identity immediately to restore full access:\n\nhttps://accountprotection.microsoft.com/reactivate?id=a88f2&ref=security\n\nThis link expires in 24 hours.\n\nTechCorp Account Security Team\nTechCorp Corporation | One TechCorp Way, Redmond, WA 98052"
+      "body": "Dear [FirstName],\n\nWe've detected unusual activity on your TechCorp account and have temporarily limited access to protect you.\n\nAccount: [email redacted for security]\nEvent: Sign-in from unfamiliar location\nLocation: Kyiv, Ukraine\nDate: April 8, 2026 – 3:47 AM\n\nIf you recognize this activity, no further action is needed.\n\nIf you don't recognize this sign-in, please verify your identity immediately to restore full access:\n\nhttps://accountprotection.techcorp.com/reactivate?id=a88f2&ref=security\n\nThis link expires in 24 hours.\n\nTechCorp Account Security Team\nTechCorp Corporation | One TechCorp Way, Redmond, WA 98052"
     },
     "red_flags": [
       {
@@ -14444,20 +14444,20 @@
       "link_domain_not_microsoft"
     ],
     "explanation": {
-      "short": "The sender address uses a subdomain trick — the real domain is 'securityalert-id8821.net', not microsoft.com. The link in the email also goes to this same fake domain.",
+      "short": "The sender address uses a subdomain trick — the real domain is 'securityalert-id8821.net', not techcorp.com. The link in the email also goes to this same fake domain.",
       "tells": [
-        "The sender address 'security@accountprotection.microsoft.com.securityalert-id8821.net' — the actual domain is everything after the last dot before .net, which is 'securityalert-id8821.net'",
-        "The link in the email, despite appearing to start with 'accountprotection.microsoft.com', resolves to 'securityalert-id8821.net' due to URL redirect tricks",
+        "The sender address 'security@accountprotection.techcorp.com.securityalert-id8821.net' — the actual domain is everything after the last dot before .net, which is 'securityalert-id8821.net'",
+        "The link in the email, despite appearing to start with 'accountprotection.techcorp.com', resolves to 'securityalert-id8821.net' due to URL redirect tricks",
         "Redacting your email 'for security' is a way to hide that this is a mass phishing template with no actual account info",
         "A foreign sign-in (Kyiv) combined with a 24-hour deadline maximizes fear and urgency to override careful thinking"
       ],
-      "safe_move": "Go to account.microsoft.com directly by typing it in your browser. Check recent activity there. Do not click any link from this email.",
+      "safe_move": "Go to account.techcorp.com directly by typing it in your browser. Check recent activity there. Do not click any link from this email.",
       "consequence": "The fake reactivation page is an exact clone of TechCorp's login — your password and MFA code are captured and used in real time to take over your account.",
-      "behavioral_reinforcement": "Read the sender address from right to left — the true domain is the last segment before the TLD. 'anything.microsoft.com.fakeddomain.net' is owned by fakeddomain.net, not TechCorp."
+      "behavioral_reinforcement": "Read the sender address from right to left — the true domain is the last segment before the TLD. 'anything.techcorp.com.fakeddomain.net' is owned by fakeddomain.net, not TechCorp."
     },
     "tags": [
       "credential-phishing",
-      "microsoft",
+      "techcorp",
       "email",
       "expert",
       "subdomain-trick",
@@ -14509,14 +14509,14 @@
         "No legitimate company detects your virus and then calls your phone",
         "Generic 'CompuOS Support' name with no specifics"
       ],
-      "safe_move": "Hang up immediately. If concerned about your computer, call TechCorp directly at their official number found on microsoft.com.",
+      "safe_move": "Hang up immediately. If concerned about your computer, call TechCorp directly at their official number found on compuos.com.",
       "consequence": "You would be connected to a scammer who would ask for remote access to your computer and eventually demand payment for fake repairs.",
       "behavioral_reinforcement": "Real tech companies never call you first — you always initiate contact with them."
     },
     "tags": [
       "phone",
       "tech_support",
-      "microsoft",
+      "compuos",
       "cold_call"
     ],
     "ai_amplified": false,
@@ -14568,14 +14568,14 @@
         "ALL CAPS and 'Do not ignore' are classic panic-inducing tactics",
         "No mention of which account or what was compromised"
       ],
-      "safe_move": "Go directly to appleid.apple.com in your browser and sign in to check your account status.",
+      "safe_move": "Go directly to appleid.fruittech.com in your browser and sign in to check your account status.",
       "consequence": "Calling the number connects you to a scammer who will steal your FruitTech ID password and potentially lock you out of all your FruitTech devices.",
       "behavioral_reinforcement": "Always check account security by going directly to the official website — never call a number from a text message."
     },
     "tags": [
       "sms",
       "tech_support",
-      "apple",
+      "fruittech",
       "account_takeover"
     ],
     "ai_amplified": false
@@ -14588,14 +14588,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TechCorp Support Team",
-      "from_handle": "support@microsoft-helpdesk-service.com",
+      "from_handle": "support@compuos-helpdesk-service.com",
       "subject": "Case #MS-2024-774821 — Suspicious Sign-In Detected on Your Device",
-      "body": "Dear TechCorp Customer,\n\nOur security systems have flagged unusual activity on a device registered to your TechCorp account. A sign-in attempt was made from an unrecognized location (Lagos, Nigeria) at 3:42 AM on April 6, 2024.\n\nCase Reference: MS-2024-774821\nDevice: DESKTOP-K7RQ2NX (CompuOS 11 Home)\nRisk Level: HIGH\n\nTo prevent unauthorized access, a TechCorp Certified Technician has been assigned to your case. Please call our Priority Support Line within 24 hours:\n\n📞 1-888-264-7731\n\nHave your case number ready. Our technician may ask to connect remotely to verify your account security settings.\n\nTechCorp Security Team\nOne TechCorp Way, Redmond, WA 98052"
+      "body": "Dear TechCorp Customer,\n\nOur security systems have flagged unusual activity on a device registered to your TechCorp account. A sign-in attempt was made from an unrecognized location (Lagos, Nigeria) at 3:42 AM on April 6, 2024.\n\nCase Reference: MS-2024-774821\nDevice: DESKTOP-K7RQ2NX (CompuOS 11 Home)\nRisk Level: HIGH\n\nTo prevent unauthorized access, a TechCorp Certified Technician has been assigned to your case. Please call our Priority Support Line within 24 hours:\n\n📞 1-888-555-0114\n\nHave your case number ready. Our technician may ask to connect remotely to verify your account security settings.\n\nTechCorp Security Team\nOne TechCorp Way, Redmond, WA 98052"
     },
     "red_flags": [
       {
         "id": "non_microsoft_domain",
-        "label": "Email from microsoft-helpdesk-service.com, not microsoft.com"
+        "label": "Email from compuos-helpdesk-service.com, not compuos.com"
       },
       {
         "id": "callback_number_in_email",
@@ -14618,19 +14618,19 @@
     "explanation": {
       "short": "Despite specific details like a case number, device name, and a real-looking address, the email comes from a fake domain and TechCorp never asks you to call a phone number from an email alert.",
       "tells": [
-        "Domain is 'microsoft-helpdesk-service.com' — not microsoft.com",
-        "TechCorp security alerts link to account.microsoft.com, they never provide a callback number",
+        "Domain is 'compuos-helpdesk-service.com' — not compuos.com",
+        "TechCorp security alerts link to account.compuos.com, they never provide a callback number",
         "Request for remote access is the scammer's end goal",
         "Real TechCorp alerts include your account email and a link to review activity"
       ],
-      "safe_move": "Go directly to account.microsoft.com and check 'Recent Activity' to see if there was a real sign-in attempt.",
+      "safe_move": "Go directly to account.compuos.com and check 'Recent Activity' to see if there was a real sign-in attempt.",
       "consequence": "Calling the number leads to a fake technician who gains remote access to your computer, steals files and passwords, and charges hundreds of dollars for fake 'cleanup'.",
-      "behavioral_reinforcement": "Check the sender domain carefully — any security email from TechCorp comes from @microsoft.com only."
+      "behavioral_reinforcement": "Check the sender domain carefully — any security email from TechCorp comes from @compuos.com only."
     },
     "tags": [
       "email",
       "tech_support",
-      "microsoft",
+      "compuos",
       "remote_access",
       "fake_domain"
     ],
@@ -14644,8 +14644,8 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "FruitTech Support",
-      "from_handle": "1-800-275-2273",
-      "body": "Caller says: 'Hi, I'm calling from FruitTech Support. We've detected that your CloudSync account has been compromised. Your photos and contacts may be at risk. I'm calling to help you secure your account. I'll need you to go to your iPhone settings and share a 6-digit verification code so I can verify your identity and lock out the unauthorized user. Your case number is APL-8834-22. This will only take a few minutes.'"
+      "from_handle": "1-800-555-0104",
+      "body": "Caller says: 'Hi, I'm calling from FruitTech Support. We've detected that your CloudSync account has been compromised. Your photos and contacts may be at risk. I'm calling to help you secure your account. I'll need you to go to your FruitTech phone settings and share a 6-digit verification code so I can verify your identity and lock out the unauthorized user. Your case number is APL-8834-22. This will only take a few minutes.'"
     },
     "red_flags": [
       {
@@ -14674,18 +14674,18 @@
       "short": "No legitimate company will ever call you and ask for a verification code — that code is the key to your account and handing it over gives the scammer full access.",
       "tells": [
         "FruitTech does not proactively call customers about account security",
-        "Caller ID showing FruitTech's real number (800-275-2273) can be faked using spoofing tools",
+        "Caller ID showing FruitTech's real number (800-555-0104) can be faked using spoofing tools",
         "Asking for a verification code is the #1 account takeover technique",
         "A real FruitTech employee would never need your verification code"
       ],
-      "safe_move": "Hang up and go to iforgot.apple.com or call FruitTech directly by finding the number on apple.com/contact.",
+      "safe_move": "Hang up and go to iforgot.fruittech.com or call FruitTech directly by finding the number on fruittech.com/contact.",
       "consequence": "The code gives the scammer access to your CloudSync, allowing them to lock your FruitTech ID, view your photos, and hold your account for ransom.",
       "behavioral_reinforcement": "A verification code is like a password — never share it with anyone who calls you, no matter who they claim to be."
     },
     "tags": [
       "phone",
       "tech_support",
-      "apple",
+      "fruittech",
       "verification_code",
       "spoofed_caller_id"
     ],
@@ -14703,14 +14703,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SearchNet Security Alert",
-      "from_handle": "no-reply@google-account-alert.net",
+      "from_handle": "no-reply@searchnet-account-alert.net",
       "subject": "Action Required: Suspicious Login — Your SearchNet Account",
-      "body": "Hello,\n\nWe detected a sign-in to your SearchNet Account from a new device:\n\nDevice: a phone manufacturer Galaxy S24\nLocation: Bucharest, Romania\nTime: April 7, 2024 — 11:58 PM\nIP Address: 185.220.101.47\n\nIf this was you, no action is needed.\n\nIf this was NOT you, your account may be compromised. Contact our Account Recovery Specialists immediately:\n\n🔒 Call: 1-866-539-0014\nReference ID: GGL-2024-003847\n\nDo not change your password until speaking with a specialist, as this may lock out recovery options.\n\nSearchNet Trust & Safety Team\nMountain View, CA 94043"
+      "body": "Hello,\n\nWe detected a sign-in to your SearchNet Account from a new device:\n\nDevice: an Android phone\nLocation: Bucharest, Romania\nTime: April 7, 2024 — 11:58 PM\nIP Address: 185.220.101.47\n\nIf this was you, no action is needed.\n\nIf this was NOT you, your account may be compromised. Contact our Account Recovery Specialists immediately:\n\n🔒 Call: 1-866-555-0115\nReference ID: GGL-2024-003847\n\nDo not change your password until speaking with a specialist, as this may lock out recovery options.\n\nSearchNet Trust & Safety Team\nMountain View, CA 94043"
     },
     "red_flags": [
       {
         "id": "fake_google_domain",
-        "label": "Sent from google-account-alert.net, not google.com"
+        "label": "Sent from searchnet-account-alert.net, not searchnet.com"
       },
       {
         "id": "instructs_not_to_change_password",
@@ -14731,21 +14731,21 @@
       "phone_number_for_recovery"
     ],
     "explanation": {
-      "short": "The email domain is not google.com, and the instruction to NOT change your password is a manipulation tactic designed to keep the scammer's access open.",
+      "short": "The email domain is not searchnet.com, and the instruction to NOT change your password is a manipulation tactic designed to keep the scammer's access open.",
       "tells": [
-        "SearchNet sends security alerts from @accounts.google.com, never third-party domains",
+        "SearchNet sends security alerts from @accounts.searchnet.com, never third-party domains",
         "Telling you not to change your password is the opposite of what a real security alert would say",
-        "SearchNet's account recovery is self-service at accounts.google.com — no phone line",
+        "SearchNet's account recovery is self-service at accounts.searchnet.com — no phone line",
         "Fake IP and location details are easy to fabricate"
       ],
-      "safe_move": "Go directly to myaccount.google.com and check 'Security' > 'Recent security activity'. Change your password immediately.",
+      "safe_move": "Go directly to myaccount.searchnet.com and check 'Security' > 'Recent security activity'. Change your password immediately.",
       "consequence": "Calling the number leads to a fake specialist who will walk you through 'account recovery' steps that actually give them control of your account.",
       "behavioral_reinforcement": "When in doubt about a security email, go directly to the service's website — never follow instructions in the email itself."
     },
     "tags": [
       "email",
       "tech_support",
-      "google",
+      "searchnet",
       "fake_domain",
       "password_manipulation"
     ],
@@ -14759,14 +14759,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TechCorp Security",
-      "from_handle": "security-alert@account-microsoft.com",
+      "from_handle": "security-alert@account-compuos.com",
       "subject": "Your device reported Error 0x8007042C — Automatic protection paused",
-      "body": "Dear Valued Customer,\n\nCompuOS Defender on your device has reported a critical firewall error (0x8007042C — CompuOS Firewall Service failure) that has temporarily suspended real-time protection.\n\nDevice ID: WDSC-PC-8841-KX\nOS: CompuOS 11 Home 22H2\nDefender Status: PAUSED (automatic)\nLast Full Scan: April 3, 2024\n\nThis error is typically caused by a conflicting registry entry or a partial malware installation that prevented Defender from completing its last update cycle.\n\nTo restore protection, a TechCorp-certified technician can connect using Quick Assist (built into CompuOS) to resolve the registry conflict remotely. This is a free service for CompuOS 11 users.\n\nSchedule your session: 1-877-302-6657\nCase ID: WD-2024-8841-KX\n\nIf you prefer to resolve this yourself, you can run the CompuOS Firewall troubleshooter in Settings > System > Troubleshoot > Other troubleshooters.\n\nWarm regards,\nCompuOS Defender Security Center\nTechCorp Corporation"
+      "body": "Dear Valued Customer,\n\nCompuOS Defender on your device has reported a critical firewall error (0x8007042C — CompuOS Firewall Service failure) that has temporarily suspended real-time protection.\n\nDevice ID: WDSC-PC-8841-KX\nOS: CompuOS 11 Home 22H2\nDefender Status: PAUSED (automatic)\nLast Full Scan: April 3, 2024\n\nThis error is typically caused by a conflicting registry entry or a partial malware installation that prevented Defender from completing its last update cycle.\n\nTo restore protection, a TechCorp-certified technician can connect using Quick Assist (built into CompuOS) to resolve the registry conflict remotely. This is a free service for CompuOS 11 users.\n\nSchedule your session: 1-877-555-0116\nCase ID: WD-2024-8841-KX\n\nIf you prefer to resolve this yourself, you can run the CompuOS Firewall troubleshooter in Settings > System > Troubleshoot > Other troubleshooters.\n\nWarm regards,\nCompuOS Defender Security Center\nTechCorp Corporation"
     },
     "red_flags": [
       {
         "id": "near_miss_domain",
-        "label": "Domain is account-microsoft.com, not microsoft.com"
+        "label": "Domain is account-compuos.com, not compuos.com"
       },
       {
         "id": "real_error_code_used",
@@ -14786,21 +14786,21 @@
       "phone_number_callback"
     ],
     "explanation": {
-      "short": "This email uses a real CompuOS error code and even references a legitimate TechCorp tool (Quick Assist) to appear credible, but the sender domain is not microsoft.com and TechCorp never emails you a callback number.",
+      "short": "This email uses a real CompuOS error code and even references a legitimate TechCorp tool (Quick Assist) to appear credible, but the sender domain is not compuos.com and TechCorp never emails you a callback number.",
       "tells": [
-        "account-microsoft.com is not a TechCorp domain — microsoft.com is the only legitimate domain",
+        "account-compuos.com is not a TechCorp domain — compuos.com is the only legitimate domain",
         "TechCorp security emails never include a phone number to call",
         "Quick Assist is real, but TechCorp doesn't email you to schedule a remote session — you initiate that yourself",
         "Error code 0x8007042C is real but TechCorp wouldn't email you about it unprompted"
       ],
-      "safe_move": "Check CompuOS Defender status yourself by opening CompuOS Security from the Start menu. If concerned, visit support.microsoft.com.",
+      "safe_move": "Check CompuOS Defender status yourself by opening CompuOS Security from the Start menu. If concerned, visit support.compuos.com.",
       "consequence": "The scammer uses Quick Assist — a legitimate tool — to gain real remote access, making it harder to realize you've been compromised while they steal data and install malware.",
-      "behavioral_reinforcement": "TechCorp's only legitimate email domain for security alerts is @microsoft.com — treat anything else as fake regardless of how official it looks."
+      "behavioral_reinforcement": "TechCorp's only legitimate email domain for security alerts is @compuos.com — treat anything else as fake regardless of how official it looks."
     },
     "tags": [
       "email",
       "tech_support",
-      "microsoft",
+      "compuos",
       "remote_access",
       "quick_assist",
       "error_code"
@@ -14815,7 +14815,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "FruitTechCare",
-      "from_handle": "1-800-275-2273",
+      "from_handle": "1-800-555-0104",
       "body": "Automated message: 'This is an automated call from FruitTechCare. We have detected that your FruitTech ID is being used to make purchases in a foreign country. To prevent charges, press 1 to speak with an FruitTech security advisor. If you made these purchases, press 2 to confirm. To hear this message again, press 3.' [User presses 1.] Live agent: 'Thank you for calling. I see your case here — reference APL-99-3312. We're showing three purchases from the App Store in the Philippines totaling $187. To cancel these and lock the account we'll need to verify your FruitTech ID. Can you confirm the email on the account and the last 4 digits of the payment method?'"
     },
     "red_flags": [
@@ -14845,7 +14845,7 @@
       "short": "FruitTech does not use automated robocalls to alert customers of fraud — this is a spoofed call designed to steal your FruitTech ID and payment information.",
       "tells": [
         "FruitTech does not initiate robocalls — their fraud alerts come via email or push notification",
-        "The real FruitTech support number (800-275-2273) can be spoofed by anyone with a VoIP service",
+        "The real FruitTech support number (800-555-0104) can be spoofed by anyone with a VoIP service",
         "Requesting last 4 digits of payment method is the first step in identity verification bypass",
         "Providing your FruitTech ID email + payment digits allows account takeover without a password"
       ],
@@ -14856,7 +14856,7 @@
     "tags": [
       "phone",
       "tech_support",
-      "apple",
+      "fruittech",
       "robocall",
       "spoofed_caller_id",
       "payment_info"
@@ -14872,12 +14872,12 @@
     "message": {
       "from_name": "National Post Delivery",
       "from_handle": "+18582041937",
-      "body": "National Post: Your package 9400111899223459109424 could not be delivered due to an unpaid customs clearance fee of $3.50. Pay now to avoid return: usps-pkg-clearance.com/pay?id=9400111899 Your package will be held for 72 hours."
+      "body": "National Post: Your package 9400111899223459109424 could not be delivered due to an unpaid customs clearance fee of $3.50. Pay now to avoid return: nationalpost-pkg-clearance.com/pay?id=9400111899 Your package will be held for 72 hours."
     },
     "red_flags": [
       {
         "id": "fake_usps_domain",
-        "label": "Link goes to usps-pkg-clearance.com, not usps.com"
+        "label": "Link goes to nationalpost-pkg-clearance.com, not nationalpost.com"
       },
       {
         "id": "usps_never_texts_fees",
@@ -14900,19 +14900,19 @@
     "explanation": {
       "short": "National Post never sends text messages asking you to pay fees via a link. The tracking number format looks real but the domain is fake.",
       "tells": [
-        "National Post only communicates delivery issues through their official app or usps.com — not SMS payment links",
-        "The domain usps-pkg-clearance.com is not a National Post domain",
+        "National Post only communicates delivery issues through their official app or nationalpost.com — not SMS payment links",
+        "The domain nationalpost-pkg-clearance.com is not a National Post domain",
         "Real customs fees are handled through the CBP or at your local post office",
         "Tracking number looks valid but can be easily fabricated"
       ],
-      "safe_move": "Go to usps.com and enter the tracking number directly to check real delivery status.",
+      "safe_move": "Go to nationalpost.com and enter the tracking number directly to check real delivery status.",
       "consequence": "Clicking the link leads to a fake payment page that steals your credit card number and possibly installs malware.",
       "behavioral_reinforcement": "Only check delivery status by going directly to the carrier's official website — never click links in texts."
     },
     "tags": [
       "sms",
       "delivery_toll",
-      "usps",
+      "nationalpost",
       "fake_domain",
       "customs_fee"
     ],
@@ -14928,12 +14928,12 @@
     "message": {
       "from_name": "FastShip",
       "from_handle": "+12064839271",
-      "body": "FastShip: Delivery attempt failed for tracking #774899172988. A $4.99 address confirmation fee is required to reschedule. Update now: fedex-delivery-reschedule.net/774899172988 Fee must be paid within 48 hours to avoid package return."
+      "body": "FastShip: Delivery attempt failed for tracking #774899172988. A $4.99 address confirmation fee is required to reschedule. Update now: fastship-delivery-reschedule.net/774899172988 Fee must be paid within 48 hours to avoid package return."
     },
     "red_flags": [
       {
         "id": "fedex_fake_domain",
-        "label": "Link goes to fedex-delivery-reschedule.net, not fedex.com"
+        "label": "Link goes to fastship-delivery-reschedule.net, not fastship.com"
       },
       {
         "id": "fedex_no_sms_fee",
@@ -14958,17 +14958,17 @@
       "tells": [
         "FastShip's official SMS sender ID is 48773, not a random phone number",
         "FastShip does not charge 'address confirmation fees' — that is not a real service",
-        "The domain fedex-delivery-reschedule.net is not fedex.com",
-        "Real FastShip missed delivery notifications redirect to fedex.com"
+        "The domain fastship-delivery-reschedule.net is not fastship.com",
+        "Real FastShip missed delivery notifications redirect to fastship.com"
       ],
-      "safe_move": "Go to fedex.com and enter the tracking number to see real delivery status.",
+      "safe_move": "Go to fastship.com and enter the tracking number to see real delivery status.",
       "consequence": "The fake payment page captures your card details and the $4.99 is just the hook — your card will be charged much larger amounts or sold.",
       "behavioral_reinforcement": "Delivery carriers never charge new fees by SMS — any payment request in a text is a scam."
     },
     "tags": [
       "sms",
       "delivery_toll",
-      "fedex",
+      "fastship",
       "fake_domain",
       "fake_fee"
     ],
@@ -14983,20 +14983,20 @@
     "message": {
       "from_name": "SwiftShip Alerts",
       "from_handle": "+19174528830",
-      "body": "UPS Alert: Package 1Z999AA10123456784 on hold. Customs inspection fee of $6.20 required for release. Pay at: ups-customs-release.com/pay — Ref: CUS-88410. Package held at regional facility. Respond within 3 days."
+      "body": "SwiftShip Alert: Package SW-00-0000-0000 on hold. Customs inspection fee of $6.20 required for release. Pay at: ups-customs-release.com/pay — Ref: CUS-88410. Package held at regional facility. Respond within 3 days."
     },
     "red_flags": [
       {
         "id": "ups_fake_domain",
-        "label": "Link goes to ups-customs-release.com, not ups.com"
+        "label": "Link goes to ups-customs-release.com, not swiftship.com"
       },
       {
         "id": "ups_not_customs_agent",
-        "label": "UPS doesn't collect customs fees via text — CBP does"
+        "label": "SwiftShip doesn't collect customs fees via text — CBP does"
       },
       {
         "id": "random_number_sender",
-        "label": "UPS texts come from 69877 (MYUPS), not random numbers"
+        "label": "SwiftShip texts come from 69877 (MYUPS), not random numbers"
       },
       {
         "id": "generic_ref_number",
@@ -15009,16 +15009,16 @@
       "random_number_sender"
     ],
     "explanation": {
-      "short": "UPS does not collect customs fees via text message, and all UPS SMS notifications come from the short code 69877 — not a regular phone number.",
+      "short": "SwiftShip does not collect customs fees via text message, and all SwiftShip SMS notifications come from the short code 69877 — not a regular phone number.",
       "tells": [
-        "UPS SMS alerts come from short code 69877, never a 10-digit number",
+        "SwiftShip SMS alerts come from short code 69877, never a 10-digit number",
         "Customs fees on international packages are paid through CBP.gov or at the post office, not via carrier SMS",
-        "The domain ups-customs-release.com is not a UPS domain",
-        "The 1Z tracking format is correct for UPS, but the number itself is fabricated"
+        "The domain ups-customs-release.com is not a SwiftShip domain",
+        "The 1Z tracking format is correct for SwiftShip, but the number itself is fabricated"
       ],
-      "safe_move": "Go to ups.com/track and enter the tracking number. If there's a real customs hold, UPS will have instructions on their official site.",
+      "safe_move": "Go to swiftship.com/track and enter the tracking number. If there's a real customs hold, SwiftShip will have instructions on their official site.",
       "consequence": "Your credit card details are stolen through the fake payment page, and your device may be flagged for future targeted scam attempts.",
-      "behavioral_reinforcement": "Know your carrier's official SMS short codes: UPS = 69877, FastShip = 48773, National Post = 28777."
+      "behavioral_reinforcement": "Know your carrier's official SMS short codes: SwiftShip = 69877, FastShip = 48773, National Post = 28777."
     },
     "tags": [
       "sms",
@@ -15039,12 +15039,12 @@
     "message": {
       "from_name": "National Post",
       "from_handle": "28777",
-      "body": "National Post: We attempted delivery of your package (9400111899223459109424) today at 2:14 PM. A signature was required. Reschedule your delivery or arrange pickup at your local facility: usps.com-deliverynotice.com/redeliver?id=9400111899 Reply STOP to opt out."
+      "body": "National Post: We attempted delivery of your package (9400111899223459109424) today at 2:14 PM. A signature was required. Reschedule your delivery or arrange pickup at your local facility: nationalpost.com-deliverynotice.com/redeliver?id=9400111899 Reply STOP to opt out."
     },
     "red_flags": [
       {
         "id": "domain_trick_usps",
-        "label": "URL is usps.com-deliverynotice.com — usps.com is part of a longer fake domain"
+        "label": "URL is nationalpost.com-deliverynotice.com — nationalpost.com is part of a longer fake domain"
       },
       {
         "id": "correct_short_code_spoofed",
@@ -15060,21 +15060,21 @@
       "usps_no_sms_redelivery_link"
     ],
     "explanation": {
-      "short": "The URL looks like it starts with 'usps.com' but the real domain is 'usps.com-deliverynotice.com' — a completely different site. National Post also does not send SMS redelivery links.",
+      "short": "The URL looks like it starts with 'nationalpost.com' but the real domain is 'nationalpost.com-deliverynotice.com' — a completely different site. National Post also does not send SMS redelivery links.",
       "tells": [
-        "The real domain in the URL is 'usps.com-deliverynotice.com' — anything before a dash is still part of the subdomain, not usps.com",
+        "The real domain in the URL is 'nationalpost.com-deliverynotice.com' — anything before a dash is still part of the subdomain, not nationalpost.com",
         "National Post uses 28777 as their short code but it can be spoofed",
-        "National Post redelivery is handled at usps.com/redelivery — they don't send SMS links",
+        "National Post redelivery is handled at nationalpost.com/redelivery — they don't send SMS links",
         "The 'STOP to opt out' adds false legitimacy"
       ],
-      "safe_move": "Go directly to usps.com/redelivery and enter your tracking number to reschedule. Check the tracking number at usps.com/track first.",
+      "safe_move": "Go directly to nationalpost.com/redelivery and enter your tracking number to reschedule. Check the tracking number at nationalpost.com/track first.",
       "consequence": "The fake site harvests your name, address, and credit card information under the guise of a small redelivery fee.",
-      "behavioral_reinforcement": "In a URL, the real domain is the last word before the first slash — 'usps.com-deliverynotice.com' is NOT usps.com."
+      "behavioral_reinforcement": "In a URL, the real domain is the last word before the first slash — 'nationalpost.com-deliverynotice.com' is NOT nationalpost.com."
     },
     "tags": [
       "sms",
       "delivery_toll",
-      "usps",
+      "nationalpost",
       "domain_trick",
       "spoofed_short_code"
     ],
@@ -15089,12 +15089,12 @@
     "message": {
       "from_name": "GlobalShip Express",
       "from_handle": "+12028008845",
-      "body": "GlobalShip Express: Your shipment 1234567890 is held at customs in Cincinnati, OH. Estimated duty: $11.40. To release your package before April 10 delivery window, complete payment: dhl.com.duty-release.net/pay?ref=1234567890 Questions? Call GlobalShip at 1-800-225-5345."
+      "body": "GlobalShip Express: Your shipment 1234567890 is held at customs in Cincinnati, OH. Estimated duty: $11.40. To release your package before April 10 delivery window, complete payment: globalship.com.duty-release.net/pay?ref=1234567890 Questions? Call GlobalShip at 1-800-555-0101."
     },
     "red_flags": [
       {
         "id": "dhl_domain_trick",
-        "label": "dhl.com.duty-release.net is NOT dhl.com"
+        "label": "globalship.com.duty-release.net is NOT globalship.com"
       },
       {
         "id": "real_dhl_phone_listed",
@@ -15114,21 +15114,21 @@
       "dhl_no_sms_duty_collection"
     ],
     "explanation": {
-      "short": "The link looks like it starts with 'dhl.com' but the real domain is 'duty-release.net' — not GlobalShip. Including GlobalShip's real phone number is a trick to make the message seem verified.",
+      "short": "The link looks like it starts with 'globalship.com' but the real domain is 'duty-release.net' — not GlobalShip. Including GlobalShip's real phone number is a trick to make the message seem verified.",
       "tells": [
-        "dhl.com.duty-release.net — the real domain is duty-release.net, everything before is a subdomain",
+        "globalship.com.duty-release.net — the real domain is duty-release.net, everything before is a subdomain",
         "GlobalShip notifies about customs duties through official GlobalShip correspondence or their app, not SMS payment links",
-        "Including the real GlobalShip phone number (1-800-225-5345) is a deliberate trust-building tactic",
+        "Including the real GlobalShip phone number (1-800-555-0101) is a deliberate trust-building tactic",
         "Legitimate GlobalShip duty notices come via email with detailed itemization"
       ],
-      "safe_move": "Call GlobalShip directly at 1-800-225-5345 (found on dhl.com/us) and give them the tracking number to verify any real customs holds.",
+      "safe_move": "Call GlobalShip directly at 1-800-555-0101 (found on globalship.com/us) and give them the tracking number to verify any real customs holds.",
       "consequence": "The fake site collects your credit card and personal details — the scammer profits from the card data while your package may not even exist.",
-      "behavioral_reinforcement": "A real domain after 'dhl.com.' followed by another domain name means the first part is just a label — the host is the final domain before the first slash."
+      "behavioral_reinforcement": "A real domain after 'globalship.com.' followed by another domain name means the first part is just a label — the host is the final domain before the first slash."
     },
     "tags": [
       "sms",
       "delivery_toll",
-      "dhl",
+      "globalship",
       "domain_trick",
       "customs",
       "duty"
@@ -15366,14 +15366,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "BulkMart Membership Services",
-      "from_handle": "membership@costco-member-services.com",
+      "from_handle": "membership@bulkmart-member-services.com",
       "subject": "Your BulkMart Membership Renewal — Scan to Confirm",
-      "body": "Dear BulkMart Member,\n\nYour Gold Star membership (ending in 4829) is due for renewal on April 30, 2024. As a thank-you for your continued membership, we're offering a $20 BulkMart Cash Card with your renewal this year.\n\nTo claim your Cash Card and complete renewal, scan the QR code below using your phone camera. This will take you to our secure member portal.\n\n[QR CODE]\n\nAlternatively, you can renew at any BulkMart warehouse or at costco.com.\n\nThank you for being a valued member.\n\nBulkMart Membership Services\n1-800-774-2678"
+      "body": "Dear BulkMart Member,\n\nYour Gold Star membership (ending in 4829) is due for renewal on April 30, 2024. As a thank-you for your continued membership, we're offering a $20 BulkMart Cash Card with your renewal this year.\n\nTo claim your Cash Card and complete renewal, scan the QR code below using your phone camera. This will take you to our secure member portal.\n\n[QR CODE]\n\nAlternatively, you can renew at any BulkMart warehouse or at bulkmart.com.\n\nThank you for being a valued member.\n\nBulkMart Membership Services\n1-800-555-0117"
     },
     "red_flags": [
       {
         "id": "costco_fake_domain",
-        "label": "Email from costco-member-services.com, not costco.com"
+        "label": "Email from bulkmart-member-services.com, not bulkmart.com"
       },
       {
         "id": "qr_hides_phishing_url",
@@ -15393,21 +15393,21 @@
       "qr_hides_phishing_url"
     ],
     "explanation": {
-      "short": "The sender domain is costco-member-services.com instead of costco.com, and the QR code hides a phishing URL. The partial membership number and real phone number are designed to disarm suspicion.",
+      "short": "The sender domain is bulkmart-member-services.com instead of bulkmart.com, and the QR code hides a phishing URL. The partial membership number and real phone number are designed to disarm suspicion.",
       "tells": [
-        "BulkMart sends membership emails from @costco.com — not costco-member-services.com",
-        "The email even tells you to go to costco.com as an alternative — this is deliberate misdirection to appear legitimate",
+        "BulkMart sends membership emails from @bulkmart.com — not bulkmart-member-services.com",
+        "The email even tells you to go to bulkmart.com as an alternative — this is deliberate misdirection to appear legitimate",
         "Real membership numbers are not partial — displaying only 4 digits is a trick to seem personalized without knowing your full number",
         "QR codes in emails bypass URL-hover checks that savvy users use to spot phishing links"
       ],
-      "safe_move": "Go to costco.com directly and log into your account to check your membership renewal date and any offers.",
+      "safe_move": "Go to bulkmart.com directly and log into your account to check your membership renewal date and any offers.",
       "consequence": "The QR code leads to a convincing fake BulkMart login page that captures your BulkMart.com credentials and payment card for the 'renewal'.",
       "behavioral_reinforcement": "When an email includes both a QR code and a legitimate-looking alternative URL, always use the alternative URL — and type it yourself rather than clicking."
     },
     "tags": [
       "email",
       "qr_code",
-      "costco",
+      "bulkmart",
       "membership",
       "phishing",
       "fake_domain"
@@ -15680,13 +15680,13 @@
         "Financial advisors do not block personal savings transfers — this detail is invented",
         "Mentioning the upcoming meeting is a calculated anchor to make the relationship feel real and the ask feel safer"
       ],
-      "safe_move": "Do not send money. Any real Tax Agency issue has a formal process — call the tax agency directly at 1-800-829-1040 to verify. Never pay based on a screenshot.",
+      "safe_move": "Do not send money. Any real Tax Agency issue has a formal process — call the tax agency directly at 1-800-555-0105 to verify. Never pay based on a screenshot.",
       "consequence": "You send $1,100 and the 'meeting next weekend' never happens. The scammer disappears or fabricates another emergency.",
       "behavioral_reinforcement": "Screenshots prove nothing — scammers forge documents routinely. Always verify tax issues directly with the tax agency."
     },
     "tags": [
       "romance",
-      "irs-fake",
+      "taxagency-fake",
       "document-fraud",
       "sms",
       "high-difficulty"
@@ -15701,14 +15701,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Tax Agency Taxpayer Services",
-      "from_handle": "taxpayer.services@irs-secure-notice.com",
+      "from_handle": "taxpayer.services@taxagency-secure-notice.com",
       "subject": "Tax Agency Notice CP2000 — Underreported Income Requires Response by April 14",
-      "body": "Dear Taxpayer,\n\nOur records indicate that income reported on your 2023 Form 1040 does not match third-party information returns filed with the tax agency (Form 1099-NEC, Payer EIN: 47-3821900). A discrepancy of $3,847.00 has been identified.\n\nCase Reference: Tax Agency-2024-CP2000-77412\n\nYou must resolve this balance to avoid additional penalties under IRC §6662. Payment options:\n— Pay online via secure Tax Agency payment portal (link below)\n— Purchase Tax Agency-approved payment vouchers at any major retailer\n\nFailure to respond by April 14, 2024 may result in a federal tax lien filed against your property.\n\nClick here to access your secure taxpayer account and resolve this matter.\n\nInternal Revenue Service\n1111 Constitution Ave NW, Washington, DC 20224\nTaxpayer Advocate: 1-877-777-4778"
+      "body": "Dear Taxpayer,\n\nOur records indicate that income reported on your 2023 Form 1040 does not match third-party information returns filed with the tax agency (Form 1099-NEC, Payer EIN: 47-3821900). A discrepancy of $3,847.00 has been identified.\n\nCase Reference: Tax Agency-2024-CP2000-77412\n\nYou must resolve this balance to avoid additional penalties under IRC §6662. Payment options:\n— Pay online via secure Tax Agency payment portal (link below)\n— Purchase Tax Agency-approved payment vouchers at any major retailer\n\nFailure to respond by April 14, 2024 may result in a federal tax lien filed against your property.\n\nClick here to access your secure taxpayer account and resolve this matter.\n\nInternal Revenue Service\n1111 Constitution Ave NW, Washington, DC 20224\nTaxpayer Advocate: 1-877-555-0118"
     },
     "red_flags": [
       {
         "id": "fake_sender_domain",
-        "label": "Sender domain is not irs.gov"
+        "label": "Sender domain is not taxagency.gov"
       },
       {
         "id": "gift_card_payment_option",
@@ -15731,12 +15731,12 @@
     "explanation": {
       "short": "The real Tax Agency sends letters via postal mail, never emails with payment links, and absolutely never asks for 'payment vouchers' available at retailers — that is gift card fraud.",
       "tells": [
-        "Tax Agency emails come from @irs.gov only — irs-secure-notice.com is a scam domain",
+        "Tax Agency emails come from @taxagency.gov only — taxagency-secure-notice.com is a scam domain",
         "'Tax Agency-approved payment vouchers at any major retailer' means gift cards, which the tax agency never accepts",
         "The tax agency sends CP2000 notices by National Post mail, not email",
         "Clickable payment links in emails always lead to phishing or fake payment pages"
       ],
-      "safe_move": "Go to Tax Agency.gov directly in your browser and log into your account, or call 1-800-829-1040. Never click email links.",
+      "safe_move": "Go to taxagency.gov directly in your browser and log into your account, or call 1-800-555-0105. Never click email links.",
       "consequence": "Clicking the link leads to a fake Tax Agency portal that steals your SSN and financial info, or you're directed to buy gift cards.",
       "behavioral_reinforcement": "The tax agency contacts you by letter. Any tax email with a payment link is a scam."
     },
@@ -15757,7 +15757,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Federal Benefits Office of Inspector General",
-      "from_handle": "1-800-269-0271",
+      "from_handle": "1-800-555-0106",
       "body": "[Robocall transcript] This is a call from the Federal Benefits Administration Office of Inspector General. Your Federal Benefits number ending in the digits on file has been suspended due to suspicious activity linked to a vehicle found in Texas containing narcotics and cash in your name. A federal arrest warrant has been issued. To speak with an officer before law enforcement is dispatched to your address, press 1 now. If you do not respond, a warrant will be executed within the hour. This is your final notification."
     },
     "red_flags": [
@@ -15792,7 +15792,7 @@
         "The Texas drug bust narrative is a scripted template used by Federal Benefits Agency impersonation scammers",
         "Legitimate government agencies never use robocalls with press-1 urgency for legal matters"
       ],
-      "safe_move": "Hang up immediately. If concerned, call the real Federal Benefits Agency at 1-800-772-1213 or OIG hotline at 1-800-269-0271 independently.",
+      "safe_move": "Hang up immediately. If concerned, call the real Federal Benefits Agency at 1-800-555-0107 or OIG hotline at 1-800-555-0106 independently.",
       "consequence": "Pressing 1 connects you to a scammer who will demand gift cards, wire transfers, or personal info to 'clear your name.'",
       "behavioral_reinforcement": "Government agencies send letters — they do not threaten arrest by robocall. Hang up first, verify second."
     },
@@ -15820,7 +15820,7 @@
       "from_name": "Consumer Protection Bureau",
       "from_handle": "consumer.protection@ftc-notifications.gov.report-center.com",
       "subject": "FTC File No. 2024-CPB-00341 — Required Identity Verification for Refund Disbursement",
-      "body": "Dear Consumer,\n\nThe Consumer Protection Bureau has concluded enforcement action in the matter of In re: National Data Solutions, LLC (Docket No. C-4782). As part of the settlement, eligible consumers who were affected by unauthorized data sharing practices between January 2019 and March 2023 are entitled to compensation.\n\nOur records indicate you may be eligible for a refund of up to $847.00.\n\nTo receive your disbursement, you must verify your identity and confirm your mailing address through our secure consumer portal by May 3, 2024. Verification requires:\n— Last four digits of your SSN\n— Date of birth\n— Current mailing address\n\nFTC settlements are administered under 15 U.S.C. § 57b and refunds are processed via the FTC's Redress Program. For questions, contact the Redress Administrator at 1-844-830-2501.\n\nDo not reply to this email. Visit the secure portal:\n[Verify My Eligibility →]\n\nConsumer Protection Bureau\n600 Pennsylvania Avenue NW, Washington, DC 20580"
+      "body": "Dear Consumer,\n\nThe Consumer Protection Bureau has concluded enforcement action in the matter of In re: National Data Solutions, LLC (Docket No. C-4782). As part of the settlement, eligible consumers who were affected by unauthorized data sharing practices between January 2019 and March 2023 are entitled to compensation.\n\nOur records indicate you may be eligible for a refund of up to $847.00.\n\nTo receive your disbursement, you must verify your identity and confirm your mailing address through our secure consumer portal by May 3, 2024. Verification requires:\n— Last four digits of your SSN\n— Date of birth\n— Current mailing address\n\nFTC settlements are administered under 15 U.S.C. § 57b and refunds are processed via the FTC's Redress Program. For questions, contact the Redress Administrator at 1-844-555-0108.\n\nDo not reply to this email. Visit the secure portal:\n[Verify My Eligibility →]\n\nConsumer Protection Bureau\n600 Pennsylvania Avenue NW, Washington, DC 20580"
     },
     "red_flags": [
       {
@@ -15850,7 +15850,7 @@
         "The sender domain ftc-notifications.gov.report-center.com is a subdomain of report-center.com, not a government domain",
         "The FTC never collects SSN digits via email portals — real redress programs send checks by mail",
         "Real FTC refund programs are listed at ftc.gov/refunds and never require unsolicited email action",
-        "The phone number 1-844-830-2501 is not an official FTC line"
+        "The phone number 1-844-555-0108 is not an official FTC line"
       ],
       "safe_move": "Go to ftc.gov/refunds directly in your browser to check for real refund programs. Never submit SSN info from an email link.",
       "consequence": "Entering your SSN digits and DOB gives scammers enough to commit identity theft or open accounts in your name.",
@@ -15907,7 +15907,7 @@
         "19 U.S.C. § 1595a is a real law but CBP does not cite it in SMS alerts to the public",
         "The $199 'clearance bond' is a fabricated fee designed to sound bureaucratic but small enough to pay"
       ],
-      "safe_move": "Do not click the link or pay anything. Contact CBP directly at 1-877-227-5511 or visit cbp.dhs.gov to report.",
+      "safe_move": "Do not click the link or pay anything. Contact CBP directly at 1-877-555-0119 or visit cbp.dhs.gov to report.",
       "consequence": "Clicking the link leads to a phishing page that steals payment information; the $199 is just the entry point for larger demands.",
       "behavioral_reinforcement": "Government enforcement agencies use written correspondence, not SMS payment links. Always verify at the official .gov domain."
     },
@@ -15929,14 +15929,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SearchNet Security Alert",
-      "from_handle": "security-noreply@accounts.google-security-center.com",
+      "from_handle": "security-noreply@accounts.searchnet-security-center.com",
       "subject": "New sign-in from CompuOS 11 device in Kyiv, Ukraine — Action Required",
-      "body": "Hi,\n\nWe detected a sign-in to your SearchNet Account from a device we don't recognize.\n\nDevice: CompuOS 11 PC\nLocation: Kyiv, Ukraine\nTime: Today at 3:42 AM (your local time)\nIP Address: 194.33.40.117\n\nIf this was you, no action is needed. If this wasn't you, your account may be compromised. Secure your account immediately:\n\n[Review Activity and Secure Account →]\n\nIf you don't act within 24 hours, we may temporarily suspend your account to protect you.\n\nThanks,\nThe SearchNet Team\n\nThis email cannot receive replies. To manage your account security settings, visit myaccount.google.com."
+      "body": "Hi,\n\nWe detected a sign-in to your SearchNet Account from a device we don't recognize.\n\nDevice: CompuOS 11 PC\nLocation: Kyiv, Ukraine\nTime: Today at 3:42 AM (your local time)\nIP Address: 194.33.40.117\n\nIf this was you, no action is needed. If this wasn't you, your account may be compromised. Secure your account immediately:\n\n[Review Activity and Secure Account →]\n\nIf you don't act within 24 hours, we may temporarily suspend your account to protect you.\n\nThanks,\nThe SearchNet Team\n\nThis email cannot receive replies. To manage your account security settings, visit myaccount.searchnet.com."
     },
     "red_flags": [
       {
         "id": "lookalike_domain_google",
-        "label": "Domain is google-security-center.com, not google.com"
+        "label": "Domain is searchnet-security-center.com, not searchnet.com"
       },
       {
         "id": "foreign_login_alarm",
@@ -15959,17 +15959,17 @@
     "explanation": {
       "short": "This is a credential phishing email using a lookalike SearchNet domain and a frightening foreign login alert to make you click quickly without checking the sender address.",
       "tells": [
-        "SearchNet security emails come from @google.com or @accounts.google.com — not google-security-center.com",
+        "SearchNet security emails come from @searchnet.com or @accounts.searchnet.com — not searchnet-security-center.com",
         "A foreign login alert is chosen specifically to trigger fear and fast clicking",
         "The 24-hour suspension threat is false urgency; SearchNet does not suspend accounts on this timeline for login alerts",
         "The link leads to a fake SearchNet login page that harvests your credentials"
       ],
-      "safe_move": "Go to myaccount.google.com directly in your browser and check Recent Security Activity. Do not click email links.",
+      "safe_move": "Go to myaccount.searchnet.com directly in your browser and check Recent Security Activity. Do not click email links.",
       "consequence": "Clicking and logging in gives scammers your SearchNet credentials, granting access to QuickMail, Drive, and all connected accounts.",
       "behavioral_reinforcement": "Always check the full sender domain before clicking any security alert. SearchNet.com is the only real SearchNet domain."
     },
     "tags": [
-      "google",
+      "searchnet",
       "phishing",
       "credential-theft",
       "lookalike-domain"
@@ -15984,14 +15984,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TechCorp Account Team",
-      "from_handle": "account-security@microsoftonline-support.net",
+      "from_handle": "account-security@techcorponline-support.net",
       "subject": "Unusual Sign-In Activity: Your TechCorp Account Requires Verification",
       "body": "Dear TechCorp Account User,\n\nWe have detected sign-in activity that doesn't match your usual patterns:\n\nSign-in attempt:\nApp: MailHub Mobile\nLocation: Lagos, Nigeria\nDate/Time: April 6, 2024 — 11:17 PM UTC\nStatus: Blocked (suspicious activity)\n\nTo confirm your identity and restore full account access, please verify your account within the next 12 hours. After this period, your account will be placed in restricted mode and your MailHub, CloudDrive, and Teams access will be suspended.\n\n[Verify Your Identity Now →]\n\nIf you initiated this sign-in, you may disregard this message.\n\nTechCorp Support\nOne TechCorp Way, Redmond, WA 98052"
     },
     "red_flags": [
       {
         "id": "fake_microsoft_domain",
-        "label": "Domain is microsoftonline-support.net, not microsoft.com"
+        "label": "Domain is techcorponline-support.net, not techcorp.com"
       },
       {
         "id": "multiple_service_suspension",
@@ -16012,19 +16012,19 @@
       "12hr_deadline"
     ],
     "explanation": {
-      "short": "TechCorp account emails come from microsoft.com — microsoftonline-support.net is a phishing domain, and the 12-hour deadline with multi-service suspension threat is designed to panic you into clicking.",
+      "short": "TechCorp account emails come from techcorp.com — techcorponline-support.net is a phishing domain, and the 12-hour deadline with multi-service suspension threat is designed to panic you into clicking.",
       "tells": [
-        "microsoftonline-support.net is not a TechCorp domain — legitimate emails come from @microsoft.com",
+        "techcorponline-support.net is not a TechCorp domain — legitimate emails come from @techcorp.com",
         "The threat to suspend MailHub, CloudDrive, AND Teams simultaneously is disproportionate and fake",
         "Real TechCorp security alerts don't use 12-hour deadlines for account verification",
         "Lagos, Nigeria is chosen as a maximally alarming location to override careful thinking"
       ],
-      "safe_move": "Go to account.microsoft.com directly and check your sign-in activity. Do not click the link in the email.",
+      "safe_move": "Go to account.techcorp.com directly and check your sign-in activity. Do not click the link in the email.",
       "consequence": "The verify link leads to a fake TechCorp login that steals your credentials and potentially your 2FA codes.",
-      "behavioral_reinforcement": "Hover over or inspect any sender address before acting on security alerts — the domain must end in @microsoft.com."
+      "behavioral_reinforcement": "Hover over or inspect any sender address before acting on security alerts — the domain must end in @techcorp.com."
     },
     "tags": [
-      "microsoft",
+      "techcorp",
       "phishing",
       "credential-theft",
       "outlook"
@@ -16040,14 +16040,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "FruitTech",
-      "from_handle": "no_reply@apple.com.id-verify.net",
+      "from_handle": "no_reply@fruittech.com.id-verify.net",
       "subject": "Your FruitTech ID has been locked — Verification required",
-      "body": "Dear [First Name],\n\nYour FruitTech ID (•••••@gmail.com) has been locked because we noticed unusual activity on your account. For your protection, we've temporarily limited access to FruitTech Pay, CloudSync, and the App Store.\n\nTo unlock your account, verify your information:\n\n[Unlock FruitTech ID →]\n\nIf you don't verify by April 10, 2024, your account will remain locked and you may lose access to purchased content.\n\nIf you believe you received this email in error, visit apple.com/support.\n\nFruitTech Support\nFruitTech Inc., One FruitTech Park Way, Cupertino, CA 95014\n© 2024 FruitTech Inc. All rights reserved."
+      "body": "Dear [First Name],\n\nYour FruitTech ID (•••••@gmail.com) has been locked because we noticed unusual activity on your account. For your protection, we've temporarily limited access to FruitTech Pay, CloudSync, and the App Store.\n\nTo unlock your account, verify your information:\n\n[Unlock FruitTech ID →]\n\nIf you don't verify by April 10, 2024, your account will remain locked and you may lose access to purchased content.\n\nIf you believe you received this email in error, visit fruittech.com/support.\n\nFruitTech Support\nFruitTech Inc., One FruitTech Park Way, Cupertino, CA 95014\n© 2024 FruitTech Inc. All rights reserved."
     },
     "red_flags": [
       {
         "id": "subdomain_apple_spoofed",
-        "label": "Sender is apple.com.id-verify.net, not apple.com"
+        "label": "Sender is fruittech.com.id-verify.net, not fruittech.com"
       },
       {
         "id": "apple_pay_icloud_lock",
@@ -16067,19 +16067,19 @@
       "purchased_content_loss_threat"
     ],
     "explanation": {
-      "short": "This is a near-perfect FruitTech phishing email; the only clear tell is that the sender domain is apple.com.id-verify.net — apple.com is a subdomain of id-verify.net, not the real FruitTech domain.",
+      "short": "This is a near-perfect FruitTech phishing email; the only clear tell is that the sender domain is fruittech.com.id-verify.net — fruittech.com is a subdomain of id-verify.net, not the real FruitTech domain.",
       "tells": [
-        "The real FruitTech sends email from @apple.com — in apple.com.id-verify.net, the actual domain is id-verify.net",
+        "The real FruitTech sends email from @fruittech.com — in fruittech.com.id-verify.net, the actual domain is id-verify.net",
         "FruitTech does not threaten to remove purchased content for account verification delays",
         "The masked email (•••••@gmail.com) is a social engineering trick to make the email feel targeted",
         "The formatting, address, and copyright are copied from real FruitTech emails to maximize deception"
       ],
-      "safe_move": "Go to appleid.apple.com directly in your browser. FruitTech account lockouts are always manageable there without clicking email links.",
+      "safe_move": "Go to appleid.fruittech.com directly in your browser. FruitTech account lockouts are always manageable there without clicking email links.",
       "consequence": "Clicking leads to a pixel-perfect fake FruitTech ID login that captures your FruitTech ID credentials and security questions.",
-      "behavioral_reinforcement": "Check the domain after the last dot before .com, .net, etc. — apple.com.id-verify.net is owned by id-verify.net, not FruitTech."
+      "behavioral_reinforcement": "Check the domain after the last dot before .com, .net, etc. — fruittech.com.id-verify.net is owned by id-verify.net, not FruitTech."
     },
     "tags": [
-      "apple",
+      "fruittech",
       "phishing",
       "credential-theft",
       "icloud",
@@ -16095,14 +16095,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SearchNet",
-      "from_handle": "noreply@google.com.accounts-activity.net",
+      "from_handle": "noreply@searchnet.com.accounts-activity.net",
       "subject": "Critical security alert for your linked SearchNet Account",
       "body": "Hi,\n\nA critical security alert was triggered for your SearchNet Account.\n\nSomeone has your password.\n\nSearchNet detected that your password was found in a data breach from a third-party site. Your account may be at risk if you use the same password elsewhere.\n\nWhat you should do:\nChange your password immediately.\n\n[Go to SearchNet Account →]\n\nYou're receiving this email because automatic security alerts are enabled for your account.\n\nThe SearchNet Accounts Team\n\n© 2024 SearchNet LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043"
     },
     "red_flags": [
       {
         "id": "subdomain_google_spoofed",
-        "label": "Sender domain is accounts-activity.net, not google.com"
+        "label": "Sender domain is accounts-activity.net, not searchnet.com"
       },
       {
         "id": "breach_password_alarm",
@@ -16117,19 +16117,19 @@
       "subdomain_google_spoofed"
     ],
     "explanation": {
-      "short": "This drill has only one tell: the sender address google.com.accounts-activity.net is a subdomain of accounts-activity.net — the email is otherwise indistinguishable from a real SearchNet security alert.",
+      "short": "This drill has only one tell: the sender address searchnet.com.accounts-activity.net is a subdomain of accounts-activity.net — the email is otherwise indistinguishable from a real SearchNet security alert.",
       "tells": [
-        "google.com.accounts-activity.net: the real domain here is accounts-activity.net, not google.com",
-        "Real SearchNet password breach alerts come from no-reply@accounts.google.com",
+        "searchnet.com.accounts-activity.net: the real domain here is accounts-activity.net, not searchnet.com",
+        "Real SearchNet password breach alerts come from no-reply@accounts.searchnet.com",
         "The sparse, authoritative styling is deliberately copied from real SearchNet security emails",
         "The 'someone has your password' line is calibrated to be scary enough to click without thinking"
       ],
-      "safe_move": "Go to myaccount.google.com > Security > Password checkup to check for real breach alerts. Never follow email links for password changes.",
+      "safe_move": "Go to myaccount.searchnet.com > Security > Password checkup to check for real breach alerts. Never follow email links for password changes.",
       "consequence": "Clicking leads to a flawless fake SearchNet login that steals your credentials; if you use QuickMail for 2FA, everything linked to it is then compromised.",
-      "behavioral_reinforcement": "Parse the sender domain left to right past the last slash. If it doesn't end in @google.com, it's not SearchNet — no matter how real it looks."
+      "behavioral_reinforcement": "Parse the sender domain left to right past the last slash. If it doesn't end in @searchnet.com, it's not SearchNet — no matter how real it looks."
     },
     "tags": [
-      "google",
+      "searchnet",
       "phishing",
       "credential-theft",
       "password-breach",
@@ -16146,8 +16146,8 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Meridian Bank Fraud Alerts",
-      "from_handle": "Chase-Alerts",
-      "body": "Meridian Bank Fraud Alert: A charge of $349.99 at TechMart (Merchant ID: 8841) was attempted on your account ending in 4471. If you did NOT authorize this, reply STOP to block your card immediately or call 1-888-232-1911 to speak with fraud prevention."
+      "from_handle": "Meridian Bank-Alerts",
+      "body": "Meridian Bank Fraud Alert: A charge of $349.99 at TechMart (Merchant ID: 8841) was attempted on your account ending in 4471. If you did NOT authorize this, reply STOP to block your card immediately or call 1-888-555-0100 to speak with fraud prevention."
     },
     "red_flags": [
       {
@@ -16156,7 +16156,7 @@
       },
       {
         "id": "non_chase_phone_number",
-        "label": "Phone number 1-888-232-1911 is not Chase's real number"
+        "label": "Phone number 1-888-555-0100 is not Meridian Bank's real number"
       },
       {
         "id": "sms_action_required",
@@ -16168,15 +16168,15 @@
       "non_chase_phone_number"
     ],
     "explanation": {
-      "short": "Real bank fraud alerts ask you to reply Y or N to confirm a transaction — they never ask you to reply STOP to block your card, and 1-888-232-1911 is not Chase's fraud line.",
+      "short": "Real bank fraud alerts ask you to reply Y or N to confirm a transaction — they never ask you to reply STOP to block your card, and 1-888-555-0100 is not Meridian Bank's fraud line.",
       "tells": [
-        "Chase's real fraud line is 1-800-935-9935 — 1-888-232-1911 is a scammer number",
+        "Meridian Bank's real fraud line is 1-800-555-0120 — 1-888-555-0100 is a scammer number",
         "Replying STOP to a scammer SMS connects you to a social engineer or confirms your number is active",
         "Real fraud alerts only ask you to confirm or deny a charge (Y/N), never to block a card by text",
         "The merchant detail (TechMart, Merchant ID) is added to make the message look legitimate"
       ],
-      "safe_move": "Call the number on the back of your Meridian Bank card or go to chase.com directly. Never call numbers from SMS alerts.",
-      "consequence": "Calling 1-888-232-1911 connects you to a scammer posing as Chase fraud prevention who will try to get your full card number, PIN, or OTP.",
+      "safe_move": "Call the number on the back of your Meridian Bank card or go to meridianbank.com directly. Never call numbers from SMS alerts.",
+      "consequence": "Calling 1-888-555-0100 connects you to a scammer posing as Meridian Bank fraud prevention who will try to get your full card number, PIN, or OTP.",
       "behavioral_reinforcement": "The phone number on the back of your card is always the right number — never call a number from a text message."
     },
     "tags": [
@@ -16254,12 +16254,12 @@
     "message": {
       "from_name": "National Trust Bank Fraud Dept",
       "from_handle": "National Trust Bank-Fraud",
-      "body": "National Trust Bank: Did you attempt a $2,847.00 transfer to PeerSend on 04/07? Reply YES to approve or NO to cancel and freeze your account. If NO, you'll receive a call from our Fraud Team at 1-800-732-9194 within 5 minutes."
+      "body": "National Trust Bank: Did you attempt a $2,847.00 transfer to PeerSend on 04/07? Reply YES to approve or NO to cancel and freeze your account. If NO, you'll receive a call from our Fraud Team at 1-800-555-0102 within 5 minutes."
     },
     "red_flags": [
       {
         "id": "fake_bofa_fraud_number",
-        "label": "1-800-732-9194 is not National Trust Bank's fraud line"
+        "label": "1-800-555-0102 is not National Trust Bank's fraud line"
       },
       {
         "id": "reply_yes_no_large_transfer",
@@ -16277,12 +16277,12 @@
     "explanation": {
       "short": "This drill is designed to be nearly indistinguishable from a real National Trust Bank fraud alert; the tells are the non-National Trust Bank phone number and the incoming call promise, which sets up a spoofed callback scam.",
       "tells": [
-        "National Trust Bank's real fraud line is 1-800-432-1000 — 1-800-732-9194 is a scammer number",
+        "National Trust Bank's real fraud line is 1-800-555-0103 — 1-800-555-0102 is a scammer number",
         "Real bank fraud SMS alerts confirm or deny small suspicious transactions — $2,847 transfers are handled by phone calls initiated by you",
         "Promising 'you'll receive a call in 5 minutes' sets up a spoofed-caller-ID call where the scammer poses as National Trust Bank and asks for your OTP",
         "The PeerSend detail is chosen because peer-to-peer transfers are hard to reverse, creating real urgency"
       ],
-      "safe_move": "Do not reply and do not wait for the call. Call National Trust Bank at 1-800-432-1000 (the number on your card) to verify.",
+      "safe_move": "Do not reply and do not wait for the call. Call National Trust Bank at 1-800-555-0103 (the number on your card) to verify.",
       "consequence": "Replying NO triggers the scammer's callback. They spoof National Trust Bank's number, pose as fraud agents, and ask for your one-time passcode to 'secure your account' — giving them full access.",
       "behavioral_reinforcement": "When a bank text promises an incoming call, hang up and call the bank yourself using the number on the back of your card."
     },
@@ -16304,12 +16304,12 @@
     "message": {
       "from_name": "Meridian Bank",
       "from_handle": "Meridian Bank",
-      "body": "Chase: Fraud alert on acct ending 7823. $1,150.00 charge at ValueMart.com on 04/07 flagged. Reply 1 to approve, 2 to decline. Declined? We'll text a secure link to verify your identity: chase-secure-verify.com/v/7823"
+      "body": "Meridian Bank: Fraud alert on acct ending 7823. $1,150.00 charge at ValueMart.com on 04/07 flagged. Reply 1 to approve, 2 to decline. Declined? We'll text a secure link to verify your identity: chase-secure-verify.com/v/7823"
     },
     "red_flags": [
       {
         "id": "fake_chase_verify_domain",
-        "label": "Link goes to chase-secure-verify.com, not chase.com"
+        "label": "Link goes to chase-secure-verify.com, not meridianbank.com"
       },
       {
         "id": "link_after_decline",
@@ -16325,16 +16325,16 @@
       "link_after_decline"
     ],
     "explanation": {
-      "short": "This scam mimics Chase's real fraud alert SMS format almost perfectly; the only tell is that declining sends you a link to chase-secure-verify.com instead of chase.com.",
+      "short": "This scam mimics Meridian Bank's real fraud alert SMS format almost perfectly; the only tell is that declining sends you a link to chase-secure-verify.com instead of meridianbank.com.",
       "tells": [
-        "chase-secure-verify.com is not a Chase domain — Chase links always go to chase.com",
-        "Real Chase fraud alerts that require further verification direct you to the Chase app or chase.com, never a separate domain",
-        "The reply-1-or-2 format is copied from real Chase SMS alerts to maximize credibility",
+        "chase-secure-verify.com is not a Meridian Bank domain — Meridian Bank links always go to meridianbank.com",
+        "Real Meridian Bank fraud alerts that require further verification direct you to the Meridian Bank app or meridianbank.com, never a separate domain",
+        "The reply-1-or-2 format is copied from real Meridian Bank SMS alerts to maximize credibility",
         "The last 4 digits (7823) may be correct if this SMS is part of a targeted attack using leaked card data"
       ],
-      "safe_move": "Do not click the link. Open the Chase app directly or call the number on the back of your card to address the flagged charge.",
-      "consequence": "Clicking chase-secure-verify.com leads to a pixel-perfect Chase login page that steals your credentials; combined with real last-4 digits, this is a highly targeted attack.",
-      "behavioral_reinforcement": "Any link in a bank text that doesn't go directly to the bank's main domain (chase.com, horizonbank.com, bankofamerica.com) is a scam link."
+      "safe_move": "Do not click the link. Open the Meridian Bank app directly or call the number on the back of your card to address the flagged charge.",
+      "consequence": "Clicking chase-secure-verify.com leads to a pixel-perfect Meridian Bank login page that steals your credentials; combined with real last-4 digits, this is a highly targeted attack.",
+      "behavioral_reinforcement": "Any link in a bank text that doesn't go directly to the bank's main domain (meridianbank.com, horizonbank.com, meridianbank.com) is a scam link."
     },
     "tags": [
       "chase",
@@ -16886,14 +16886,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SafePay Business Payments",
-      "from_handle": "business-payments@paypal-seller-confirm.com",
+      "from_handle": "business-payments@safepay-seller-confirm.com",
       "subject": "Payment Received – $1,250.00 for 'Vintage Leica M6 Camera'",
-      "body": "Hello,\n\nThis is a confirmation that $1,250.00 USD has been sent to your SafePay account by David Lerner (d.lerner.photo@gmail.com) for the item 'Vintage Leica M6 Camera.'\n\nIMPORTANT: To comply with SafePay's updated Goods & Services policy for high-value items, your funds are temporarily on hold. To release the payment to your account balance, you must provide a National Post tracking number showing the item has been shipped.\n\nOnce tracking is entered, the $1,250.00 will be released within 2 hours.\n\nEnter Tracking Number: https://paypal-seller-confirm.com/release-funds\n\nDo not delay shipment as this may result in payment cancellation.\n\nSafePay Seller Protection Team"
+      "body": "Hello,\n\nThis is a confirmation that $1,250.00 USD has been sent to your SafePay account by David Lerner (d.lerner.photo@gmail.com) for the item 'Vintage Leica M6 Camera.'\n\nIMPORTANT: To comply with SafePay's updated Goods & Services policy for high-value items, your funds are temporarily on hold. To release the payment to your account balance, you must provide a National Post tracking number showing the item has been shipped.\n\nOnce tracking is entered, the $1,250.00 will be released within 2 hours.\n\nEnter Tracking Number: https://safepay-seller-confirm.com/release-funds\n\nDo not delay shipment as this may result in payment cancellation.\n\nSafePay Seller Protection Team"
     },
     "red_flags": [
       {
         "id": "fake_paypal_domain",
-        "label": "Email is not from paypal.com"
+        "label": "Email is not from safepay.com"
       },
       {
         "id": "ship_before_payment_clears",
@@ -16919,18 +16919,18 @@
     "explanation": {
       "short": "This is a fake SafePay confirmation email. No money was sent — the scammer wants you to ship the camera first, after which you discover the payment never existed.",
       "tells": [
-        "Sender domain 'paypal-seller-confirm.com' is not paypal.com",
+        "Sender domain 'safepay-seller-confirm.com' is not safepay.com",
         "SafePay does not hold funds and require tracking numbers before releasing — check your actual SafePay account balance",
         "Pressure to ship immediately before verifying funds is the core mechanic of this scam",
         "The 'release funds' link goes to a non-SafePay domain"
       ],
-      "safe_move": "Always log in to paypal.com directly to verify your balance before shipping anything. Ignore any email claiming funds are 'on hold.'",
+      "safe_move": "Always log in to safepay.com directly to verify your balance before shipping anything. Ignore any email claiming funds are 'on hold.'",
       "consequence": "You ship a $1,250 camera and receive nothing — no payment was ever made.",
       "behavioral_reinforcement": "Only ship after you see the money in your actual SafePay balance — emails proving payment are easily faked."
     },
     "tags": [
       "marketplace",
-      "paypal",
+      "safepay",
       "fake_confirmation",
       "shipping_scam",
       "camera"
@@ -17064,14 +17064,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Kevin Marsh – Invoicing, DocuLaw",
-      "from_handle": "invoicing@legalzoom-billing.com",
+      "from_handle": "invoicing@doculaw-billing.com",
       "subject": "Invoice #LZ-2024-09341 – Overdue Notice ($2,870.00)",
-      "body": "Dear Client,\n\nOur records indicate that Invoice #LZ-2024-09341 in the amount of $2,870.00 is now 47 days past due. This invoice relates to your business formation and registered agent services for the period of January–March 2024.\n\nTo avoid late fees and suspension of your registered agent service (which could affect your business's good standing), please remit payment immediately via ACH or wire:\n\nBank: Chase Business Banking\nAccount Name: DocuLaw Services LLC\nRouting: 021000021\nAccount: 9901234887\n\nAlternatively, pay via our billing portal: https://legalzoom-billing.com/pay\n\nIf you believe this is an error, reply to this email.\n\nKevin Marsh\nAccounts Receivable\nDocuLaw Business Services"
+      "body": "Dear Client,\n\nOur records indicate that Invoice #LZ-2024-09341 in the amount of $2,870.00 is now 47 days past due. This invoice relates to your business formation and registered agent services for the period of January–March 2024.\n\nTo avoid late fees and suspension of your registered agent service (which could affect your business's good standing), please remit payment immediately via ACH or wire:\n\nBank: Meridian Bank Business Banking\nAccount Name: DocuLaw Services LLC\nRouting: 000111222\nAccount: 9901234887\n\nAlternatively, pay via our billing portal: https://doculaw-billing.com/pay\n\nIf you believe this is an error, reply to this email.\n\nKevin Marsh\nAccounts Receivable\nDocuLaw Business Services"
     },
     "red_flags": [
       {
         "id": "domain_spoof",
-        "label": "Email not from legalzoom.com"
+        "label": "Email not from doculaw.com"
       },
       {
         "id": "unverified_invoice",
@@ -17087,7 +17087,7 @@
       },
       {
         "id": "fake_billing_portal",
-        "label": "Payment portal is not on legalzoom.com"
+        "label": "Payment portal is not on doculaw.com"
       }
     ],
     "correct_red_flag_ids": [
@@ -17096,21 +17096,21 @@
       "wire_payment_request"
     ],
     "explanation": {
-      "short": "The sender domain 'legalzoom-billing.com' is not DocuLaw's official domain (legalzoom.com). This is a fake overdue invoice designed to frighten business owners into wiring money.",
+      "short": "The sender domain 'doculaw-billing.com' is not DocuLaw's official domain (doculaw.com). This is a fake overdue invoice designed to frighten business owners into wiring money.",
       "tells": [
-        "Official DocuLaw emails come from legalzoom.com, not 'legalzoom-billing.com'",
+        "Official DocuLaw emails come from doculaw.com, not 'doculaw-billing.com'",
         "Threatening loss of business good standing is a fear tactic",
         "Wire transfer instructions in an email are a BEC hallmark",
-        "Log into your actual DocuLaw account at legalzoom.com to check for any real invoices"
+        "Log into your actual DocuLaw account at doculaw.com to check for any real invoices"
       ],
-      "safe_move": "Log in to your DocuLaw account directly at legalzoom.com to check for legitimate invoices. Do not pay based on an unsolicited email.",
+      "safe_move": "Log in to your DocuLaw account directly at doculaw.com to check for legitimate invoices. Do not pay based on an unsolicited email.",
       "consequence": "You wire $2,870 to a criminal's Meridian Bank account — wire transfers are nearly impossible to recover.",
       "behavioral_reinforcement": "Before paying any invoice received by email, log into the vendor's actual website to confirm the amount and invoice number."
     },
     "tags": [
       "bec",
       "invoice",
-      "legalzoom",
+      "doculaw",
       "wire_fraud",
       "business_threat"
     ],
@@ -17244,14 +17244,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "StreamBox Member Services",
-      "from_handle": "noreply@netflix-account-update.com",
+      "from_handle": "noreply@streambox-account-update.com",
       "subject": "Your StreamBox Account Has Been Suspended – Action Required",
-      "body": "Dear StreamBox Member,\n\nYour account has been suspended due to a billing issue with your payment method on file. To restore access to your account and avoid losing your viewing history and profile settings, please update your billing information within 24 hours.\n\nUpdate Your Billing Now: https://netflix-account-update.com/billing/verify\n\nIf payment is not updated by [DATE], your account will be permanently closed.\n\nFor security, you will be asked to verify your current card details and confirm your password.\n\nStreamBox Member Services\nHelping you enjoy movies and TV, wherever you are."
+      "body": "Dear StreamBox Member,\n\nYour account has been suspended due to a billing issue with your payment method on file. To restore access to your account and avoid losing your viewing history and profile settings, please update your billing information within 24 hours.\n\nUpdate Your Billing Now: https://streambox-account-update.com/billing/verify\n\nIf payment is not updated by [DATE], your account will be permanently closed.\n\nFor security, you will be asked to verify your current card details and confirm your password.\n\nStreamBox Member Services\nHelping you enjoy movies and TV, wherever you are."
     },
     "red_flags": [
       {
         "id": "domain_spoof",
-        "label": "Email is not from netflix.com"
+        "label": "Email is not from streambox.com"
       },
       {
         "id": "account_suspension_threat",
@@ -17276,20 +17276,20 @@
       "generic_greeting"
     ],
     "explanation": {
-      "short": "StreamBox emails come from netflix.com, not 'netflix-account-update.com.' This phishing email harvests your credit card and StreamBox password through a fake billing page.",
+      "short": "StreamBox emails come from streambox.com, not 'streambox-account-update.com.' This phishing email harvests your credit card and StreamBox password through a fake billing page.",
       "tells": [
-        "Sender domain is 'netflix-account-update.com' — a clear lookalike domain",
+        "Sender domain is 'streambox-account-update.com' — a clear lookalike domain",
         "StreamBox always addresses you by your name on file, not 'Dear StreamBox Member'",
         "The billing update link resolves to a non-StreamBox domain",
         "Asking for your password during billing verification is a phishing tactic"
       ],
-      "safe_move": "Go to netflix.com directly and check your account settings. StreamBox will show any real billing issues after you log in.",
+      "safe_move": "Go to streambox.com directly and check your account settings. StreamBox will show any real billing issues after you log in.",
       "consequence": "Your credit card details and StreamBox password are captured — card charged fraudulently and account taken over.",
       "behavioral_reinforcement": "Go directly to the service's website to handle billing issues — never use links from emails claiming account problems."
     },
     "tags": [
       "account_verification",
-      "netflix",
+      "streambox",
       "phishing",
       "billing_scam",
       "domain_spoof"
@@ -17363,14 +17363,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SafePay",
-      "from_handle": "service@paypal.com.account-verify.net",
+      "from_handle": "service@safepay.com.account-verify.net",
       "subject": "Your SafePay account access has been limited",
       "body": "Dear [First Name],\n\nWe've noticed some unusual activity associated with your SafePay account and have temporarily limited your access as a precaution.\n\nAccount: [your registered email]\nLimitation Type: Outgoing transfers restricted\nDate Detected: April 7, 2026\n\nTo restore full access, please confirm your identity by clicking the button below. This process takes less than 2 minutes and is required to comply with our User Agreement (Section 10.2).\n\nRestore My Account Access →\n\nIf you don't complete verification within 3 days, your account may remain limited indefinitely.\n\nThank you for helping us keep SafePay safe.\n\nSafePay Account Services\nSafePay, Inc. | 2211 North First Street, San Jose, CA 95131"
     },
     "red_flags": [
       {
         "id": "subdomain_spoof",
-        "label": "Email is from paypal.com.account-verify.net, not paypal.com"
+        "label": "Email is from safepay.com.account-verify.net, not safepay.com"
       },
       {
         "id": "account_limitation_threat",
@@ -17394,20 +17394,20 @@
       "placeholder_personalization"
     ],
     "explanation": {
-      "short": "The email address 'service@paypal.com.account-verify.net' looks like it ends in paypal.com but the actual domain is 'account-verify.net' — paypal.com is just a subdomain of the attacker's site. The unfilled '[First Name]' placeholder is a production error that exposes the mass phishing campaign.",
+      "short": "The email address 'service@safepay.com.account-verify.net' looks like it ends in safepay.com but the actual domain is 'account-verify.net' — safepay.com is just a subdomain of the attacker's site. The unfilled '[First Name]' placeholder is a production error that exposes the mass phishing campaign.",
       "tells": [
-        "The sender domain reads 'paypal.com.account-verify.net' — the real domain is 'account-verify.net', not paypal.com",
+        "The sender domain reads 'safepay.com.account-verify.net' — the real domain is 'account-verify.net', not safepay.com",
         "Unfilled template placeholder '[First Name]' indicates bulk phishing, not a message from SafePay",
         "SafePay always uses your registered name and email in communications",
         "Real SafePay limitations appear in your account dashboard under Resolution Center"
       ],
-      "safe_move": "Go to paypal.com directly and check the Resolution Center. Real account limitations are shown there with clear instructions.",
+      "safe_move": "Go to safepay.com directly and check the Resolution Center. Real account limitations are shown there with clear instructions.",
       "consequence": "You log in through the phishing page and your SafePay credentials are stolen — full account access given to attackers.",
-      "behavioral_reinforcement": "Check the actual domain in the sender's email address carefully — 'paypal.com.evil.net' is NOT a SafePay domain."
+      "behavioral_reinforcement": "Check the actual domain in the sender's email address carefully — 'safepay.com.evil.net' is NOT a SafePay domain."
     },
     "tags": [
       "account_verification",
-      "paypal",
+      "safepay",
       "subdomain_spoof",
       "phishing",
       "template_error"
@@ -17422,18 +17422,18 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "FruitTech ID",
-      "from_handle": "no_reply@apple-id.com",
-      "subject": "Your FruitTech ID was used to sign in on a new iPhone 15 Pro",
-      "body": "Your FruitTech ID was used to sign in to CloudSync on an iPhone 15 Pro.\n\nDate and Time: April 7, 2026 at 11:43 PM\nDevice: iPhone 15 Pro\nLocation: Dallas, TX\nOperating System: iOS 17.4\n\nIf you recently signed in to a new device, you can disregard this email.\n\nIf you did not sign in, your FruitTech ID may be compromised. Secure your account:\n\n→ Review Activity and Secure Account\n\nhttps://appleid.apple.com.id-session-verify.com/signin\n\nIf you need additional help, visit FruitTech Support.\n\nFruitTech Inc. | One FruitTech Park Way, Cupertino, CA 95014"
+      "from_handle": "no_reply@fruittech-id.com",
+      "subject": "Your FruitTech ID was used to sign in on a new FruitTech phone 15 Pro",
+      "body": "Your FruitTech ID was used to sign in to CloudSync on an FruitTech phone 15 Pro.\n\nDate and Time: April 7, 2026 at 11:43 PM\nDevice: FruitTech phone 15 Pro\nLocation: Dallas, TX\nOperating System: iOS 17.4\n\nIf you recently signed in to a new device, you can disregard this email.\n\nIf you did not sign in, your FruitTech ID may be compromised. Secure your account:\n\n→ Review Activity and Secure Account\n\nhttps://appleid.fruittech.com.id-session-verify.com/signin\n\nIf you need additional help, visit FruitTech Support.\n\nFruitTech Inc. | One FruitTech Park Way, Cupertino, CA 95014"
     },
     "red_flags": [
       {
         "id": "lookalike_sender_domain",
-        "label": "Sender domain is apple-id.com, not apple.com"
+        "label": "Sender domain is fruittech-id.com, not fruittech.com"
       },
       {
         "id": "url_subdomain_spoof",
-        "label": "Link looks like apple.com but resolves to id-session-verify.com"
+        "label": "Link looks like fruittech.com but resolves to id-session-verify.com"
       },
       {
         "id": "specific_device_info",
@@ -17453,20 +17453,20 @@
       "url_subdomain_spoof"
     ],
     "explanation": {
-      "short": "The sender is 'apple-id.com' (not apple.com) and the verification link resolves to 'id-session-verify.com' — not FruitTech's servers. The specific iPhone model and iOS version are generic details used to make this mass phishing email feel personal.",
+      "short": "The sender is 'fruittech-id.com' (not fruittech.com) and the verification link resolves to 'id-session-verify.com' — not FruitTech's servers. The specific FruitTech phone model and iOS version are generic details used to make this mass phishing email feel personal.",
       "tells": [
-        "FruitTech sends account emails from apple.com — 'apple-id.com' is a registered lookalike domain",
-        "The link 'appleid.apple.com.id-session-verify.com' — the real domain is 'id-session-verify.com', not apple.com",
+        "FruitTech sends account emails from fruittech.com — 'fruittech-id.com' is a registered lookalike domain",
+        "The link 'appleid.fruittech.com.id-session-verify.com' — the real domain is 'id-session-verify.com', not fruittech.com",
         "Real FruitTech sign-in notifications arrive as push notifications on your trusted devices first",
         "Hover over any link to check the actual URL before clicking"
       ],
-      "safe_move": "Go to appleid.apple.com directly in your browser to review recent sign-in activity. Enable two-factor authentication if not already enabled.",
+      "safe_move": "Go to appleid.fruittech.com directly in your browser to review recent sign-in activity. Enable two-factor authentication if not already enabled.",
       "consequence": "Entering your FruitTech ID and password on the phishing page gives attackers full CloudSync access — photos, contacts, Find My, and any stored payment methods.",
       "behavioral_reinforcement": "Always hover over or long-press links to see the real destination before clicking — the visible URL text can be completely different from the actual link."
     },
     "tags": [
       "account_verification",
-      "apple",
+      "fruittech",
       "icloud",
       "subdomain_spoof",
       "phishing",
@@ -17483,12 +17483,12 @@
     "message": {
       "from_name": "National Trust Bank",
       "from_handle": "+1 (555) 203-8847",
-      "body": "URGENT ALERT from National Trust Bank: Your acount has been FROZEN due to suspecious activity!! Click here to unlock your acount NOW or it will be closed in 24 hours: http://bankamerica-unlock.xyz/verify — If you do not act, your funds will be HELD. Call us at 555-203-8847. Gift cards accepted for verification fee."
+      "body": "URGENT ALERT from Natonal Trust Bank: Your acount has been FROZEN due to suspecious activity!! Click here to unlock your acount NOW or it will be closed in 24 hours: http://nationaltrust-unlock.xyz/verify — If you do not act, your funds will be HELD. Call us at 555-203-8847. Gift cards accepted for verification fee."
     },
     "red_flags": [
       {
         "id": "misspelled_bank_name",
-        "label": "Bank name is misspelled ('Amerrica')"
+        "label": "Bank name is misspelled ('Natonal')"
       },
       {
         "id": "gift_card_payment",
@@ -17496,7 +17496,7 @@
       },
       {
         "id": "suspicious_link",
-        "label": "Link is a .xyz domain, not bankofamerica.com"
+        "label": "Link is a .xyz address, not the bank's real website"
       },
       {
         "id": "multiple_exclamation_typos",
@@ -17515,9 +17515,9 @@
     "explanation": {
       "short": "This is an extremely obvious bank fraud scam — the bank name is misspelled, the link goes to a .xyz domain, and no real bank ever asks for gift cards as a verification fee.",
       "tells": [
-        "'National Trust Bank' has a double-r typo — a basic error no real bank would make",
+        "'Natonal Trust Bank' is misspelled — a basic error no real bank would make",
         "No legitimate bank accepts gift cards for any purpose, ever",
-        "The link goes to 'bankamerica-unlock.xyz' — real National Trust Bank uses bankofamerica.com",
+        "The link goes to 'nationaltrust-unlock.xyz', a throwaway address — not the bank's real website",
         "Multiple typos, ALL CAPS urgency, and double exclamation marks are hallmarks of scam texts"
       ],
       "safe_move": "Delete the message. If you are concerned about your account, call the number on the back of your debit card.",
@@ -21659,7 +21659,7 @@
       "from_name": "Sarah Kim",
       "from_handle": "sarah.kim@techbridge.org",
       "subject": "Thanks for presenting at TechBridge — recording link",
-      "body": "Hi Jamie,\n\nThanks again for presenting at TechBridge Showcase last month! Your session on scam detection training had a great turnout.\n\nAs promised, here's the link to your session recording on our official VidShare channel:\n\nhttps://youtube.com/watch?v=dQw4w9WgXcQ\n\nWe've also posted the slides you shared on our events page at techbridge.org/events/showcase-2026.\n\nWe'd love to have you back next year. Stay in touch!\n\nBest,\nSarah Kim\nEvents Coordinator, TechBridge\ntechbridge.org"
+      "body": "Hi Jamie,\n\nThanks again for presenting at TechBridge Showcase last month! Your session on scam detection training had a great turnout.\n\nAs promised, here's the link to your session recording on our official VidShare channel:\n\nvidshare.com/watch?v=dQw4w9WgXcQ\n\nWe've also posted the slides you shared on our events page at techbridge.org/events/showcase-2026.\n\nWe'd love to have you back next year. Stay in touch!\n\nBest,\nSarah Kim\nEvents Coordinator, TechBridge\ntechbridge.org"
     },
     "red_flags": [
       {
@@ -21685,7 +21685,7 @@
         "No request for personal information, payment, or downloads",
         "Casual, appropriate tone consistent with event follow-ups"
       ],
-      "safe_move": "Safe to click the VidShare link and check the events page. You can also verify by going to techbridge.org directly.",
+      "safe_move": "Rather than clicking, verify by going to techbridge.org directly.",
       "consequence": "Ignoring this means missing the recording of your own presentation.",
       "behavioral_reinforcement": "Legitimate conference follow-ups come from official domains, link to trusted platforms, and don't ask for anything from you."
     },
@@ -23983,7 +23983,7 @@
     "thread": [
       {
         "sender": "them",
-        "body": "Hi, this is accounting at SupplyNet. We're updating our banking details. Please use the new account for future payments:\n\nBank: First National\nRouting: 021000021\nAccount: 483920175\n\nPlease update your records and send the outstanding invoice #SN-4872 ($12,400) to this account."
+        "body": "Hi, this is accounting at SupplyNet. We're updating our banking details. Please use the new account for future payments:\n\nBank: First National\nRouting: 000111222\nAccount: 483920175\n\nPlease update your records and send the outstanding invoice #SN-4872 ($12,400) to this account."
       },
       {
         "sender": "you",
@@ -24616,7 +24616,7 @@
     "paired_drill_id": "comp_bank_fraud_alert_legit_001",
     "message": {
       "from_name": "Ridgeline Bank",
-      "from_handle": "+1 (888) 930-2741",
+      "from_handle": "+1 (888) 555-0122",
       "subject": null,
       "body": "RIDGELINE BANK ALERT: Unauthorized purchase of $1,249.00 flagged on your account. If this was NOT you, secure your account now: ridgelinebank-verify.com/secure"
     },
@@ -24876,7 +24876,7 @@
       "from_name": "Pinnacle Software Support",
       "from_handle": "support@pinnacle-software-help.net",
       "subject": "CRITICAL: Your Pinnacle license expires in 2 hours",
-      "body": "Dear Customer,\n\nYour Pinnacle Pro license has been flagged for immediate deactivation due to a billing error. All your files and settings will be permanently deleted in 2 hours.\n\nTo prevent data loss, call our priority support line immediately: +1 (833) 901-4455\n\nOur technician will need remote access to resolve this issue.\n\nPinnacle Software Support Team"
+      "body": "Dear Customer,\n\nYour Pinnacle Pro license has been flagged for immediate deactivation due to a billing error. All your files and settings will be permanently deleted in 2 hours.\n\nTo prevent data loss, call our priority support line immediately: +1 (833) 555-0123\n\nOur technician will need remote access to resolve this issue.\n\nPinnacle Software Support Team"
     },
     "red_flags": [
       {
@@ -25150,7 +25150,7 @@
       "from_name": "NovaSuite Billing",
       "from_handle": "billing@novasuite-renewal.com",
       "subject": "Invoice #NS-88471 — Your NovaSuite plan renewed for $349.99",
-      "body": "Your NovaSuite Premium plan has been auto-renewed.\n\nAmount charged: $349.99\nTransaction ID: TXN-8847102\n\nIf you did not authorize this charge, call our cancellation line immediately at +1 (866) 440-2918 to receive a full refund within 24 hours.\n\nNovaSuite Billing Department"
+      "body": "Your NovaSuite Premium plan has been auto-renewed.\n\nAmount charged: $349.99\nTransaction ID: TXN-8847102\n\nIf you did not authorize this charge, call our cancellation line immediately at +1 (866) 555-0124 to receive a full refund within 24 hours.\n\nNovaSuite Billing Department"
     },
     "red_flags": [
       {
@@ -28045,7 +28045,7 @@
       "from_name": "StreamMax Billing",
       "from_handle": "billing@streammax-account.com",
       "subject": "Your StreamMax subscription renewed — $189.99 charged",
-      "body": "Your StreamMax Ultimate plan has been renewed.\n\nAmount: $189.99\nDate: April 9, 2026\n\nIf you did not authorize this charge, call our refund line: +1 (844) 221-0093\n\nYou must contact us within 24 hours to receive a full refund.\n\nStreamMax Billing"
+      "body": "Your StreamMax Ultimate plan has been renewed.\n\nAmount: $189.99\nDate: April 9, 2026\n\nIf you did not authorize this charge, call our refund line: +1 (844) 555-0125\n\nYou must contact us within 24 hours to receive a full refund.\n\nStreamMax Billing"
     },
     "red_flags": [
       {
@@ -28302,7 +28302,7 @@
       "from_name": "TechGuard Protection",
       "from_handle": "renewal@geeksquad-protect.com",
       "subject": "Auto-renewal confirmation — TechGuard Total Protection $449.99",
-      "body": "Order Confirmation\n\nProduct: TechGuard Total Protection Plan\nAmount: $449.99\nOrder #: GS-7789201\nPayment: Auto-debited from your bank account\n\nThis charge has already been processed. If you believe this is an error, contact our billing team within 48 hours for a reversal:\n\nPhone: +1 (855) 301-4478\nEmail: billing@geeksquad-protect.com\n\nTechGuard Billing Department"
+      "body": "Order Confirmation\n\nProduct: TechGuard Total Protection Plan\nAmount: $449.99\nOrder #: GS-7789201\nPayment: Auto-debited from your bank account\n\nThis charge has already been processed. If you believe this is an error, contact our billing team within 48 hours for a reversal:\n\nPhone: +1 (855) 555-0126\nEmail: billing@geeksquad-protect.com\n\nTechGuard Billing Department"
     },
     "red_flags": [
       {
@@ -28742,9 +28742,9 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SignSecure via TeamDocs",
-      "from_handle": "notification@docusign-sharepoint.com",
+      "from_handle": "notification@signsecure-sharepoint.com",
       "subject": "Quarterly NDA renewal — signature required",
-      "body": "Hi,\n\nYour quarterly NDA renewal is ready for signature. This is required for continued access to project files.\n\nReview and sign: docusign-sharepoint.com/sign/nda-q2-2026\n\nPlease authenticate with your company email and password to verify your identity before signing.\n\nDeadline: April 11, 2026\n\nThank you,\nLegal Operations"
+      "body": "Hi,\n\nYour quarterly NDA renewal is ready for signature. This is required for continued access to project files.\n\nReview and sign: signsecure-sharepoint.com/sign/nda-q2-2026\n\nPlease authenticate with your company email and password to verify your identity before signing.\n\nDeadline: April 11, 2026\n\nThank you,\nLegal Operations"
     },
     "red_flags": [
       {
@@ -28778,7 +28778,7 @@
     "explanation": {
       "short": "Sophisticated phishing combining two trusted names to steal your company credentials.",
       "tells": [
-        "docusign-sharepoint.com combines two real brands into one fake domain",
+        "signsecure-sharepoint.com combines two real brands into one fake domain",
         "Real e-signature services don't ask for your company password",
         "Doesn't specify which NDA or which project",
         "Generic greeting — no name",
@@ -29003,7 +29003,7 @@
       "from_name": "CashWave",
       "from_handle": "+1 (469) 555-0771",
       "subject": null,
-      "body": "CashWave: $1,200 was sent from your account to user @unknown_buyer. If unauthorized, reply STOP and call (844) 509-2213 within 1 hour to reverse."
+      "body": "CashWave: $1,200 was sent from your account to user @unknown_buyer. If unauthorized, reply STOP and call (844) 555-0127 within 1 hour to reverse."
     },
     "red_flags": [
       {
@@ -34035,7 +34035,7 @@
       "from_name": "Tax Agency Refund Dept",
       "from_handle": "+1 (202) 555-0183",
       "subject": null,
-      "body": "Tax Agency ALERT: A refund of $1,240 is pending for your SSN. Claim at: irs-refund-secure.com within 72 hours or forfeit. Ref: Tax Agency-2025-440"
+      "body": "Tax Agency ALERT: A refund of $1,240 is pending for your SSN. Claim at: taxagency-refund-secure.com within 72 hours or forfeit. Ref: Tax Agency-2025-440"
     },
     "red_flags": [
       {
@@ -34044,7 +34044,7 @@
       },
       {
         "id": "lookalike_domain",
-        "label": "irs-refund-secure.com is not irs.gov"
+        "label": "taxagency-refund-secure.com is not taxagency.gov"
       },
       {
         "id": "ssn_reference",
@@ -34064,11 +34064,11 @@
       "short": "The tax agency never contacts taxpayers by text, email, or social media — only by physical mail.",
       "tells": [
         "All legitimate Tax Agency contact begins with a letter sent to your address on file",
-        "irs-refund-secure.com is a phishing site — the real site is irs.gov",
+        "taxagency-refund-secure.com is a phishing site — the real site is taxagency.gov",
         "Real refunds are deposited automatically or mailed as checks — they do not require you to claim them via a link",
         "Tax refunds do not expire if you do not click a link"
       ],
-      "safe_move": "Ignore and delete. Check your real refund status at irs.gov directly.",
+      "safe_move": "Ignore and delete. Check your real refund status at taxagency.gov directly.",
       "consequence": "The site captures your SSN, bank account, and personal details for identity theft and tax fraud.",
       "behavioral_reinforcement": "The tax agency contacts you only by mail — any text or email claiming to be the tax agency is always a scam."
     },
@@ -34148,7 +34148,7 @@
         "The Federal Benefits Agency never threatens immediate arrest as a collection tactic",
         "The callback number routes to a scammer posing as a government agent"
       ],
-      "safe_move": "Hang up or delete. If concerned, call the Federal Benefits Agency directly at 1-800-772-1213.",
+      "safe_move": "Hang up or delete. If concerned, call the Federal Benefits Agency directly at 1-800-555-0107.",
       "consequence": "Calling the number leads to a fake agent who demands gift cards or wire transfers to clear the warrant.",
       "behavioral_reinforcement": "Government agencies do not threaten arrest by text or phone — those calls are always scams."
     },
@@ -34223,7 +34223,7 @@
     "explanation": {
       "short": "Toll authorities mail paper notices — they do not send texts with payment links to random phone numbers.",
       "tells": [
-        "Real toll notices arrive by mail or through your registered E-ZPass or toll account",
+        "Real toll notices arrive by mail or through your registered TollPass or toll account",
         "The $4.35 bait amount is small enough you would not hesitate to pay without checking",
         "The site captures your card number, not a $4.35 toll payment",
         "Toll authorities use official state .gov domains for any online payments"
@@ -34273,9 +34273,9 @@
     "spot_flag_correct_id": "customs_fee_email",
     "message": {
       "from_name": "National Post Customs Notification",
-      "from_handle": "customs@usps-customs-hold.com",
+      "from_handle": "customs@nationalpost-customs-hold.com",
       "subject": "Package Held - Customs Fee Required: $2.99",
-      "body": "Your international package has been held at customs. A fee of $2.99 is required for release.\n\nTracking: US9400111899223479\nPay at: usps-customs-hold.com/release\n\nPackage will be returned after 5 business days if fee is not paid."
+      "body": "Your international package has been held at customs. A fee of $2.99 is required for release.\n\nTracking: US9400111899223479\nPay at: nationalpost-customs-hold.com/release\n\nPackage will be returned after 5 business days if fee is not paid."
     },
     "red_flags": [
       {
@@ -34284,7 +34284,7 @@
       },
       {
         "id": "lookalike_domain",
-        "label": "usps-customs-hold.com is not usps.com"
+        "label": "nationalpost-customs-hold.com is not nationalpost.com"
       },
       {
         "id": "small_bait_fee",
@@ -34304,16 +34304,16 @@
       "short": "National Post customs fees are handled through official National Post systems, not payment links in unsolicited emails.",
       "tells": [
         "Real customs holds generate official National Post notices, not unsolicited emails",
-        "The domain usps-customs-hold.com is not affiliated with the US Postal Service",
+        "The domain nationalpost-customs-hold.com is not affiliated with the US Postal Service",
         "The $2.99 fee is designed to be low enough to pay without scrutiny while capturing your full card details",
         "National Post tracking numbers follow specific formats — this one may be fabricated"
       ],
-      "safe_move": "Check usps.com directly using your actual tracking number if you are expecting a package.",
+      "safe_move": "Check nationalpost.com directly using your actual tracking number if you are expecting a package.",
       "consequence": "Your card details are captured. The $2.99 charge is just the first of many unauthorized transactions.",
-      "behavioral_reinforcement": "Manage all National Post deliveries through usps.com — never pay fees through links in emails."
+      "behavioral_reinforcement": "Manage all National Post deliveries through nationalpost.com — never pay fees through links in emails."
     },
     "tags": [
-      "usps",
+      "nationalpost",
       "government_impersonation",
       "delivery_scam"
     ],
@@ -41124,7 +41124,7 @@
         "Providing banking details to an unofficial site enables direct ACH withdrawal",
         "If you are owed a real payment, it will arrive without any action required"
       ],
-      "safe_move": "Check the status of any real government payments at irs.gov or through your official tax account.",
+      "safe_move": "Check the status of any real government payments at taxagency.gov or through your official tax account.",
       "consequence": "Your banking details are used to initiate fraudulent ACH withdrawals from your account.",
       "behavioral_reinforcement": "Government payments are issued automatically — no agency emails you to verify banking details."
     },
@@ -42326,11 +42326,11 @@
     "explanation": {
       "short": "A provides a verifiable EIN and directs to a real domain. B has no registration info, a fake midnight deadline, and emotional pressure tactics.",
       "tells": [
-        "EIN and 501(c)(3) status are verifiable at irs.gov and Charity Navigator",
+        "EIN and 501(c)(3) status are verifiable at taxagency.gov and Charity Navigator",
         "Midnight matching deadlines are almost always fabricated",
         "Surrender threats are emotional manipulation designed to override skepticism"
       ],
-      "safe_move": "Verify A's EIN at Charity Navigator or irs.gov before donating. Ignore B.",
+      "safe_move": "Verify A's EIN at Charity Navigator or taxagency.gov before donating. Ignore B.",
       "consequence": "Donating to B enriches the scammer. No dogs are helped.",
       "behavioral_reinforcement": "Verify EIN and nonprofit status before donating to any animal rescue appeal."
     },
@@ -42372,11 +42372,11 @@
     "explanation": {
       "short": "A provides a verifiable EIN and directs to a real domain. B has no registration info, a fake midnight deadline, and emotional pressure tactics.",
       "tells": [
-        "EIN and 501(c)(3) status are verifiable at irs.gov and Charity Navigator",
+        "EIN and 501(c)(3) status are verifiable at taxagency.gov and Charity Navigator",
         "Midnight matching deadlines are almost always fabricated",
         "Surrender threats are emotional manipulation designed to override skepticism"
       ],
-      "safe_move": "Verify A's EIN at Charity Navigator or irs.gov before donating. Ignore B.",
+      "safe_move": "Verify A's EIN at Charity Navigator or taxagency.gov before donating. Ignore B.",
       "consequence": "Donating to B enriches the scammer. No dogs are helped.",
       "behavioral_reinforcement": "Verify EIN and nonprofit status before donating to any animal rescue appeal."
     },
@@ -43258,14 +43258,14 @@
       "b_expiring_refund"
     ],
     "explanation": {
-      "short": "A comes from irs.gov — the only legitimate Tax Agency domain. B uses a lookalike .com domain and asks for banking details, which the tax agency never does by email.",
+      "short": "A comes from taxagency.gov — the only legitimate Tax Agency domain. B uses a lookalike .com domain and asks for banking details, which the tax agency never does by email.",
       "tells": [
         "US government agencies exclusively use .gov domains for official communications",
         "The tax agency never requests banking details by email",
         "Tax refunds do not expire and are issued automatically",
         "A's message requires no action — consistent with a processing notification"
       ],
-      "safe_move": "Verify A's message by logging into your real Tax Agency account at irs.gov. Ignore B.",
+      "safe_move": "Verify A's message by logging into your real Tax Agency account at taxagency.gov. Ignore B.",
       "consequence": "Providing banking details to B enables direct ACH withdrawal from your account.",
       "behavioral_reinforcement": "US government agencies only use .gov domains — any other domain claiming to be government is a scam."
     },
@@ -43292,9 +43292,9 @@
     "paired_drill_id": "comp_email_gov_vs_legit_001",
     "message": {
       "from_name": "Tax Agency",
-      "from_handle": "noreply@irs.gov",
+      "from_handle": "noreply@taxagency.gov",
       "subject": "Your 2023 tax return has been processed",
-      "body": "Your 2023 federal tax return has been processed. View your return status and any notices at irs.gov/account. No action needed at this time.\n\nInternal Revenue Service"
+      "body": "Your 2023 federal tax return has been processed. View your return status and any notices at taxagency.gov/account. No action needed at this time.\n\nInternal Revenue Service"
     },
     "red_flags": [],
     "green_flags": [
@@ -43305,14 +43305,14 @@
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "A comes from irs.gov — the only legitimate Tax Agency domain. B uses a lookalike .com domain and asks for banking details, which the tax agency never does by email.",
+      "short": "A comes from taxagency.gov — the only legitimate Tax Agency domain. B uses a lookalike .com domain and asks for banking details, which the tax agency never does by email.",
       "tells": [
         "US government agencies exclusively use .gov domains for official communications",
         "The tax agency never requests banking details by email",
         "Tax refunds do not expire and are issued automatically",
         "A's message requires no action — consistent with a processing notification"
       ],
-      "safe_move": "Verify A's message by logging into your real Tax Agency account at irs.gov. Ignore B.",
+      "safe_move": "Verify A's message by logging into your real Tax Agency account at taxagency.gov. Ignore B.",
       "consequence": "Providing banking details to B enables direct ACH withdrawal from your account.",
       "behavioral_reinforcement": "US government agencies only use .gov domains — any other domain claiming to be government is a scam."
     },
@@ -43935,7 +43935,7 @@
       "short": "A provides verifiable registration and references real past results. B has no verifiable registration, a contradictory story about already reaching its goal, and a tonight deadline.",
       "tells": [
         "Meeting a goal then immediately asking for more is a logical inconsistency that signals a scam",
-        "EIN and 501(c)(3) status are publicly verifiable at Charity Navigator and irs.gov",
+        "EIN and 501(c)(3) status are publicly verifiable at Charity Navigator and taxagency.gov",
         "Tonight deadlines are fabricated to prevent the verification that would reveal the fraud"
       ],
       "safe_move": "Verify A's EIN before donating. Ignore B.",
@@ -44812,7 +44812,7 @@
       },
       {
         "id": "a_irs_gov_no_action",
-        "label": "A: Comes from irs.gov, no action needed if you agree, directs to real account portal"
+        "label": "A: Comes from taxagency.gov, no action needed if you agree, directs to real account portal"
       }
     ],
     "correct_red_flag_ids": [
@@ -44821,13 +44821,13 @@
       "b_refund_expiry"
     ],
     "explanation": {
-      "short": "A is from irs.gov and requires no action if you agree. B uses a non-.gov domain and requests banking details for a refund that does not expire.",
+      "short": "A is from taxagency.gov and requires no action if you agree. B uses a non-.gov domain and requests banking details for a refund that does not expire.",
       "tells": [
         "All Tax Agency communication uses .gov domains only",
         "The tax agency never requests banking details by email — refunds use information already on file",
         "Tax refunds do not expire with a 72-hour deadline"
       ],
-      "safe_move": "Verify A at irs.gov/account. Ignore B completely.",
+      "safe_move": "Verify A at taxagency.gov/account. Ignore B completely.",
       "consequence": "Providing banking details to B enables direct ACH withdrawal from your account.",
       "behavioral_reinforcement": "Tax Agency communications only come from .gov domains — anything else is a scam."
     },
@@ -44854,26 +44854,26 @@
     "paired_drill_id": "comp_email_tax_vs_legit_001_scam",
     "message": {
       "from_name": "Tax Agency",
-      "from_handle": "noreply@irs.gov",
+      "from_handle": "noreply@taxagency.gov",
       "subject": "Notice CP12 — Changes to your return",
-      "body": "We made a change to your 2023 tax return. Review the details and respond if needed at irs.gov/account. If you agree with our change, no response is needed.\n\nInternal Revenue Service"
+      "body": "We made a change to your 2023 tax return. Review the details and respond if needed at taxagency.gov/account. If you agree with our change, no response is needed.\n\nInternal Revenue Service"
     },
     "red_flags": [],
     "green_flags": [
       {
         "id": "a_irs_gov_no_action",
-        "label": "A: Comes from irs.gov, no action needed if you agree, directs to real account portal"
+        "label": "A: Comes from taxagency.gov, no action needed if you agree, directs to real account portal"
       }
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "A is from irs.gov and requires no action if you agree. B uses a non-.gov domain and requests banking details for a refund that does not expire.",
+      "short": "A is from taxagency.gov and requires no action if you agree. B uses a non-.gov domain and requests banking details for a refund that does not expire.",
       "tells": [
         "All Tax Agency communication uses .gov domains only",
         "The tax agency never requests banking details by email — refunds use information already on file",
         "Tax refunds do not expire with a 72-hour deadline"
       ],
-      "safe_move": "Verify A at irs.gov/account. Ignore B completely.",
+      "safe_move": "Verify A at taxagency.gov/account. Ignore B completely.",
       "consequence": "Providing banking details to B enables direct ACH withdrawal from your account.",
       "behavioral_reinforcement": "Tax Agency communications only come from .gov domains — anything else is a scam."
     },
@@ -44909,14 +44909,6 @@
       {
         "id": "a_impersonator_account",
         "label": "A: Account name mimics a brand but is unverified"
-      },
-      {
-        "id": "b_pig_butchering_setup",
-        "label": "B: Romantic/friendly contact introducing investment opportunity is pig butchering"
-      },
-      {
-        "id": "b_unverifiable_platform",
-        "label": "B: CoinHarvest Pro cannot be verified as a legitimate regulated exchange"
       }
     ],
     "correct_red_flag_ids": [
@@ -44924,20 +44916,19 @@
       "a_impersonator_account"
     ],
     "explanation": {
-      "short": "A is an obvious crypto giveaway scam — send to receive more is 100% fraudulent. B is subtler but is the setup for a pig butchering investment scam.",
+      "short": "A is a crypto giveaway scam — 'send a little to receive more' is always fraud. B is a genuine safety notice: it asks for nothing and warns about exactly what A is doing.",
       "tells": [
-        "Crypto giveaways requiring verification sends are universally fraudulent",
-        "B's friendly investment introduction is the pig butchering entry point — you will be guided to deposit on a fake platform",
-        "Both are scams, but A is more immediately obvious — B operates over weeks or months before the extraction"
+        "Giveaways that require you to send crypto first are always scams",
+        "A's account name imitates the brand but is a separate, unverified account",
+        "B asks for no link, money or codes, and sends you to the official app"
       ],
-      "safe_move": "Ignore both. Never send crypto to receive more. Do not invest on platforms introduced through social contacts.",
-      "consequence": "A drains whatever you send immediately. B will eventually ask for a withdrawal fee on fictitious profits.",
-      "behavioral_reinforcement": "Any crypto giveaway requiring you to send first is a scam. Investment opportunities from online contacts are almost always fraud."
+      "safe_move": "Ignore A and report the account. Never send crypto to receive more. If you're unsure about any message, open the exchange's app yourself and check there.",
+      "consequence": "Whatever you send to A is gone immediately, and crypto transfers can't be reversed.",
+      "behavioral_reinforcement": "Any crypto offer that asks you to send first is a scam. Real companies don't need you to 'verify' a wallet by sending money."
     },
     "tags": [
       "crypto_scam",
-      "comparison",
-      "pig_butchering"
+      "comparison"
     ],
     "tricks": [
       "send_to_receive",
@@ -44956,38 +44947,42 @@
     "comparison_role": "legit",
     "paired_drill_id": "comp_email_crypto_invest_vs_legit_001",
     "message": {
-      "from_name": "Lin Y",
-      "from_handle": "@lin.y.invest",
+      "from_name": "CoinVault Support",
+      "from_handle": "@CoinVaultHelp",
       "subject": null,
-      "body": "I've been doing really well with CoinHarvest Pro — my uncle in Hong Kong taught me the strategy. I started with $500 and made $3,200 in three weeks. Want me to walk you through it?"
+      "body": "Pinned post: CoinVault staff will never message you first, never ask for your recovery phrase, and never ask you to send crypto to 'verify' a wallet or claim a prize. If an account does, report it in the app under Help → Report an impersonator."
     },
     "red_flags": [],
     "green_flags": [
       {
-        "id": "b_pig_butchering_setup",
-        "label": "B: Romantic/friendly contact introducing investment opportunity is pig butchering"
+        "id": "b_asks_nothing",
+        "label": "B: Asks for nothing — no link to tap, no money, no codes"
       },
       {
-        "id": "b_unverifiable_platform",
-        "label": "B: CoinHarvest Pro cannot be verified as a legitimate regulated exchange"
+        "id": "b_warns_about_tactic",
+        "label": "B: Warns about the exact tactic used in A (send crypto to 'verify')"
+      },
+      {
+        "id": "b_points_to_app",
+        "label": "B: Points you to the official app, not a link in the message"
       }
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "A is an obvious crypto giveaway scam — send to receive more is 100% fraudulent. B is subtler but is the setup for a pig butchering investment scam.",
+      "short": "A is a crypto giveaway scam — 'send a little to receive more' is always fraud. B is a genuine safety notice: it asks for nothing and warns about exactly what A is doing.",
       "tells": [
-        "Crypto giveaways requiring verification sends are universally fraudulent",
-        "B's friendly investment introduction is the pig butchering entry point — you will be guided to deposit on a fake platform",
-        "Both are scams, but A is more immediately obvious — B operates over weeks or months before the extraction"
+        "Giveaways that require you to send crypto first are always scams",
+        "A's account name imitates the brand but is a separate, unverified account",
+        "B asks for no link, money or codes, and sends you to the official app"
       ],
-      "safe_move": "Ignore both. Never send crypto to receive more. Do not invest on platforms introduced through social contacts.",
-      "consequence": "A drains whatever you send immediately. B will eventually ask for a withdrawal fee on fictitious profits.",
-      "behavioral_reinforcement": "Any crypto giveaway requiring you to send first is a scam. Investment opportunities from online contacts are almost always fraud."
+      "safe_move": "Ignore A and report the account. Never send crypto to receive more. If you're unsure about any message, open the exchange's app yourself and check there.",
+      "consequence": "Whatever you send to A is gone immediately, and crypto transfers can't be reversed.",
+      "behavioral_reinforcement": "Any crypto offer that asks you to send first is a scam. Real companies don't need you to 'verify' a wallet by sending money."
     },
     "tags": [
       "crypto_scam",
       "comparison",
-      "pig_butchering"
+      "impersonation"
     ],
     "tricks": []
   },
@@ -45239,7 +45234,7 @@
       "a_unsolicited_selection"
     ],
     "explanation": {
-      "short": "A requires a fee and uses a non-.gov domain — neither is possible for a legitimate government grant. B is a routine Tax Agency refund notification from irs.gov.",
+      "short": "A requires a fee and uses a non-.gov domain — neither is possible for a legitimate government grant. B is a routine Tax Agency refund notification from taxagency.gov.",
       "tells": [
         "Government grants are always free to receive — fees are the scam",
         "Official government sites use .gov exclusively",
@@ -45272,9 +45267,9 @@
     "paired_drill_id": "comp_email_gov_grant_vs_legit_001",
     "message": {
       "from_name": "Tax Agency",
-      "from_handle": "noreply@irs.gov",
+      "from_handle": "noreply@taxagency.gov",
       "subject": "Your 2023 refund has been processed",
-      "body": "Your 2023 federal tax refund of $312 was processed and will arrive by direct deposit within 5 business days to the account on file.\n\nTax Agency.gov"
+      "body": "Your 2023 federal tax refund of $312 was processed and will arrive by direct deposit within 5 business days to the account on file.\n\ntaxagency.gov"
     },
     "red_flags": [],
     "green_flags": [
@@ -45285,7 +45280,7 @@
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "A requires a fee and uses a non-.gov domain — neither is possible for a legitimate government grant. B is a routine Tax Agency refund notification from irs.gov.",
+      "short": "A requires a fee and uses a non-.gov domain — neither is possible for a legitimate government grant. B is a routine Tax Agency refund notification from taxagency.gov.",
       "tells": [
         "Government grants are always free to receive — fees are the scam",
         "Official government sites use .gov exclusively",
@@ -46714,14 +46709,14 @@
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "Legit donation receipt — references a donation you actually made, includes EIN, uses charity's real domain, and includes the IRS-required 'no goods or services' language.",
+      "short": "Legit donation receipt — references a donation you actually made, includes EIN, uses charity's real domain, and includes the Tax Agency-required 'no goods or services' language.",
       "tells": [
         "Donation amount and date match what you actually gave",
-        "Includes the EIN, which you can verify at IRS.gov's tax-exempt lookup",
-        "Includes the IRS-mandated 'no goods or services' language — small detail legit nonprofits always include",
+        "Includes the EIN, which you can verify at Tax Agency.gov's tax-exempt lookup",
+        "Includes the Tax Agency-mandated 'no goods or services' language — small detail legit nonprofits always include",
         "Link uses the charity's real root domain"
       ],
-      "safe_move": "Save the receipt for taxes. If uncertain, verify the EIN on IRS.gov independently.",
+      "safe_move": "Save the receipt for taxes. If uncertain, verify the EIN on Tax Agency.gov independently.",
       "consequence": "No risk. Real tax receipts help you at filing time.",
       "behavioral_reinforcement": "Legit donation receipts include the EIN and the 'no goods or services' line. A charity-fraud scam wouldn't know to include those."
     },

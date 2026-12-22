@@ -260,9 +260,9 @@ function HomePageInner() {
                   >
                     {demoAnswer === "scam" ? "✓ Correct! This is a scam." : "✗ Not quite — this is a scam."}
                   </div>
-                  <p className="text-xs font-semibold mb-2" style={{ color: "var(--text)" }}>Red flags:</p>
+                  <p className="text-xs font-semibold mb-2" style={{ color: "var(--text)" }}>Warning signs:</p>
                   <ul className="text-xs leading-relaxed mb-4 space-y-1" style={{ color: "var(--text-muted)" }}>
-                    <li>• Domain mismatch (amaz<strong style={{ color: "var(--text)" }}>0</strong>n vs amazon)</li>
+                    <li>• Fake web address (megash<strong style={{ color: "var(--text)" }}>0</strong>p-secure-login.com, with a zero instead of an &quot;o&quot;)</li>
                     <li>• Urgent language (&quot;immediately&quot;)</li>
                     <li>• No personalization (no name used)</li>
                   </ul>

@@ -31,8 +31,8 @@ test("new user is not auto-redirected to /drill", async ({ page }) => {
 test("demo drill: scam answer shows correct feedback", async ({ page }) => {
   await demoScam(page).click();
   await expect(page.getByText("✓ Correct! This is a scam.")).toBeVisible();
-  await expect(page.getByText("Red flags:")).toBeVisible();
-  await expect(page.getByText(/Domain mismatch/)).toBeVisible();
+  await expect(page.getByText("Warning signs:")).toBeVisible();
+  await expect(page.getByText(/Fake web address/)).toBeVisible();
 });
 
 test("demo drill: legit answer shows wrong feedback", async ({ page }) => {

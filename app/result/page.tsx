@@ -26,7 +26,7 @@ import { shouldShowInterstitial, dismissInterstitial, isGated, recordGateHit, TR
 import { maybeRequestReview } from "@/lib/nativeReview";
 import ConversionInterstitial from "@/components/ConversionInterstitial";
 
-// Plausible cohort miss rates by pattern family (seeded; replace with real stats post-launch)
+// Rough difficulty estimate by pattern family (NOT real data — never show these numbers to users)
 const COHORT_MISS_RATES: Record<string, number> = {
   delivery_toll: 0.52,
   bank_fraud_alert: 0.48,
@@ -130,6 +130,19 @@ export default function ResultPage() {
   const [overallAccuracy, setOverallAccuracy] = useState(0.5);
   const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
   const revealedRef = useRef<HTMLDivElement>(null);
+  // The footer stops being pinned when it would cover too much of the screen (large text, gated box).
+  const footerRef = useRef<HTMLDivElement>(null);
+  const [footerTall, setFooterTall] = useState(false);
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const check = () => setFooterTall(el.offsetHeight > window.innerHeight * 0.25);
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    window.addEventListener("resize", check);
+    check();
+    return () => { ro.disconnect(); window.removeEventListener("resize", check); };
+  });
 
   type ContentFlag = {
     reason: "answer_wrong" | "question_unclear" | "red_flags_wrong" | "other";
@@ -232,11 +245,12 @@ export default function ResultPage() {
     if (!isPremium()) {
       const today = new Date().toISOString().slice(0, 10);
       const stored = localStorage.getItem("scamgym_daily_explains");
-      const data = stored ? JSON.parse(stored) : { date: today, count: 0 };
-      if (data.date !== today) {
-        localStorage.setItem("scamgym_daily_explains", JSON.stringify({ date: today, count: 1 }));
-      } else {
-        localStorage.setItem("scamgym_daily_explains", JSON.stringify({ date: today, count: data.count + 1 }));
+      const raw = stored ? JSON.parse(stored) : null;
+      const data = raw && raw.date === today ? raw : { date: today, count: 0, ids: [] };
+      const ids: string[] = Array.isArray(data.ids) ? data.ids : [];
+      // Revealing the same round again (reload, back button) doesn't use up another free explanation.
+      if (!ids.includes(attempt.id)) {
+        localStorage.setItem("scamgym_daily_explains", JSON.stringify({ date: today, count: data.count + 1, ids: [...ids, attempt.id] }));
       }
     }
 
@@ -292,6 +306,7 @@ export default function ResultPage() {
     const stored = localStorage.getItem("scamgym_daily_explains");
     const data = stored ? JSON.parse(stored) : { date: today, count: 0 };
     if (data.date !== today) return false; // new day = fresh quota
+    if (attempt && Array.isArray(data.ids) && data.ids.includes(attempt.id)) return false; // already explained
     return data.count >= FREE_DAILY_LIMIT;
   })();
   const correctIds = new Set(drill.correct_red_flag_ids);
@@ -465,8 +480,10 @@ export default function ResultPage() {
           className="rounded-2xl py-4 px-4 border"
           style={{ background: bannerBg, borderColor: bannerBorder }}
         >
-          <div className="font-display text-3xl font-extrabold flex items-center gap-2" style={{ color: bannerColor, lineHeight: 1.1 }}>
-            {bannerIcon} {bannerText}
+          {/* Font size is capped by screen width so long words ("overcautious") fit at large text sizes. */}
+          <div className="font-display font-extrabold flex items-center gap-2" style={{ color: bannerColor, lineHeight: 1.1, fontSize: "min(1.875rem, 9vw)" }}>
+            <span className="shrink-0">{bannerIcon}</span>
+            <span className="min-w-0" style={{ overflowWrap: "anywhere" }}>{bannerText}</span>
           </div>
         </div>
 
@@ -488,24 +505,12 @@ export default function ResultPage() {
           </p>
         </div>
 
-        {/* Cohort feedback — normalizing / encouraging */}
-        {(() => {
-          const missRate = getCohortMissRate(drill);
-          const pct = Math.round(missRate * 100);
-          if (attempt.isCorrect) {
-            return (
-              <p className="text-sm text-center" style={{ color: "var(--text-muted)" }}>
-                Nice. This one fools <strong style={{ color: "var(--text)" }}>{pct}%</strong> of people.
-              </p>
-            );
-          } else {
-            return (
-              <p className="text-sm text-center" style={{ color: "var(--text-muted)" }}>
-                This one fools <strong style={{ color: "var(--text)" }}>{pct}%</strong> of people. You&apos;re not alone.
-              </p>
-            );
-          }
-        })()}
+        {/* Encouragement — no statistics until real data exists */}
+        {!attempt.isCorrect && drill.ground_truth === "scam" && (
+          <p className="text-sm text-center" style={{ color: "var(--text-muted)" }}>
+            Messages like this catch plenty of careful people. You&apos;re not alone.
+          </p>
+        )}
 
         {/* Behavior feedback — only warn when the user picked something dangerous */}
         {attempt.behaviorChoice && behaviorSafety === "risky" && (
@@ -959,7 +964,8 @@ export default function ResultPage() {
 
       {/* Sticky footer */}
       <div
-        className="sticky bottom-[57px] px-4 py-4 border-t"
+        ref={footerRef}
+        className={`${footerTall ? "" : "sticky bottom-[57px] "}px-4 py-4 border-t`}
         style={{ background: "var(--background)", borderColor: "var(--border)" }}
       >
         {revealed ? (
@@ -993,14 +999,24 @@ export default function ResultPage() {
             </div>
           </div>
         ) : explanationGated ? (
-            /* Soft gate — show upsell instead of explanation on gated drills */
+            /* Soft gate — the safe action is always free; only the deeper breakdown is Pro */
             <div className="space-y-3">
+              {drill.explanation.safe_move && (
+                <div className="rounded-2xl px-4 py-3 border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--success)" }}>
+                    What to do
+                  </p>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text)" }}>
+                    {drill.explanation.safe_move}
+                  </p>
+                </div>
+              )}
               <div
                 className="rounded-2xl px-4 py-4 border text-center"
                 style={{ background: "var(--accent-subtle)", borderColor: "var(--accent)" }}
               >
                 <p className="text-sm font-bold mb-1" style={{ color: "var(--text)" }}>
-                  You&apos;ve used today&apos;s 3 free explanations
+                  You&apos;ve used today&apos;s 3 free full explanations
                 </p>
                 <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--text-muted)" }}>
                   Pro explains every round: the warning signs, which ones you caught and which you missed. It also shows which scam types fool you most.
