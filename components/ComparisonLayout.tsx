@@ -11,14 +11,18 @@ type Props = {
 
 export default function ComparisonLayout({ drillA, drillB, selected, onSelect }: Props) {
   return (
-    <div className="space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
+    <div className="space-y-4" role="radiogroup" aria-labelledby="cmp-question">
+      <p id="cmp-question" className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
         Which one is the scam?
       </p>
 
       {/* Message A */}
       <button
         onClick={() => { tap(); onSelect("A"); }}
+        role="radio"
+        aria-checked={selected === "A"}
+        aria-label={`Message A${selected === "A" ? ", picked as the scam" : ""}`}
+        aria-describedby="cmp-msg-A"
         className="w-full text-left rounded-2xl border-2 p-1 transition-colors duration-150"
         style={{
           borderColor: selected === "A" ? "var(--danger)" : "var(--border)",
@@ -39,12 +43,16 @@ export default function ComparisonLayout({ drillA, drillB, selected, onSelect }:
             Message A
           </span>
         </div>
-        <MessageCard drill={drillA} />
+        <div id="cmp-msg-A"><MessageCard drill={drillA} /></div>
       </button>
 
       {/* Message B */}
       <button
         onClick={() => { tap(); onSelect("B"); }}
+        role="radio"
+        aria-checked={selected === "B"}
+        aria-label={`Message B${selected === "B" ? ", picked as the scam" : ""}`}
+        aria-describedby="cmp-msg-B"
         className="w-full text-left rounded-2xl border-2 p-1 transition-colors duration-150"
         style={{
           borderColor: selected === "B" ? "var(--danger)" : "var(--border)",
@@ -65,7 +73,7 @@ export default function ComparisonLayout({ drillA, drillB, selected, onSelect }:
             Message B
           </span>
         </div>
-        <MessageCard drill={drillB} />
+        <div id="cmp-msg-B"><MessageCard drill={drillB} /></div>
       </button>
     </div>
   );

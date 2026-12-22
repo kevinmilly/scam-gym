@@ -7,7 +7,7 @@ import Link from "next/link";
 import type { Attempt, Drill, CalibrationVerdict, DrillType } from "@/lib/types";
 import MessageCard from "@/components/MessageCard";
 import { redFlagRecall } from "@/lib/scoring";
-import { trickLabel } from "@/lib/stats";
+import { trickLabel, familyLabel } from "@/lib/stats";
 import { saveAttempt, saveContentFlag, db } from "@/lib/db";
 import { v4 as uuidv4 } from "uuid";
 import { tap, correctVibrate, wrongVibrate } from "@/lib/haptics";
@@ -25,7 +25,10 @@ import { getLevelInfo } from "@/lib/xp";
 import { shouldShowInterstitial, dismissInterstitial, isGated, recordGateHit, TRIAL_LIMITS } from "@/lib/trial";
 import { maybeRequestReview } from "@/lib/nativeReview";
 import ConversionInterstitial from "@/components/ConversionInterstitial";
+import AlreadyRespondedHelp from "@/components/AlreadyRespondedHelp";
 import { SOTW_SESSION_KEY, type ScamOfWeekEntry } from "@/lib/scamOfWeek";
+import { localDateStr } from "@/lib/localDate";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 // Rough difficulty estimate by pattern family (NOT real data — never show these numbers to users)
 const COHORT_MISS_RATES: Record<string, number> = {
@@ -133,6 +136,15 @@ export default function ResultPage() {
   const revealedRef = useRef<HTMLDivElement>(null);
   // The footer stops being pinned when it would cover too much of the screen (large text, gated box).
   const footerRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const resultTitle = attempt && drill
+    ? (!attempt.isCorrect && drill.ground_truth === "scam" ? "You were at risk" : attempt.isCorrect ? "You were safe" : "You were overcautious")
+    : null;
+  usePageTitle(resultTitle ? `Result: ${resultTitle}` : "Result");
+  // Move focus to the result so screen readers announce it instead of falling back to the page body.
+  useEffect(() => {
+    if (resultTitle) headingRef.current?.focus();
+  }, [resultTitle]);
   const [footerTall, setFooterTall] = useState(false);
   useEffect(() => {
     const el = footerRef.current;
@@ -149,15 +161,15 @@ export default function ResultPage() {
     reason: "answer_wrong" | "question_unclear" | "red_flags_wrong" | "other";
   };
 
-  // Intercept browser back gesture — re-push state so back does nothing
+  // Back (browser or Android) goes Home rather than to the already-answered question.
   useEffect(() => {
     window.history.pushState(null, "", window.location.href);
     const handlePopState = () => {
-      window.history.pushState(null, "", window.location.href);
+      router.replace("/");
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     const a = sessionStorage.getItem("lastAttempt");
@@ -244,7 +256,7 @@ export default function ResultPage() {
 
     // Increment daily explanation counter for free users
     if (!isPremium()) {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = localDateStr();
       const stored = localStorage.getItem("scamgym_daily_explains");
       const raw = stored ? JSON.parse(stored) : null;
       const data = raw && raw.date === today ? raw : { date: today, count: 0, ids: [] };
@@ -297,13 +309,20 @@ export default function ResultPage() {
   }
 
   const vc = VERDICT_CONFIG[calVerdict];
+  // A confident wrong answer on a real message is a false alarm, not the moment scams get people.
+  const verdictDescription =
+    calVerdict === "overconfident-miss" && drill.ground_truth === "legit"
+      ? "This one was real. Being careful is good, but checking through the official app or number would have told you it was safe."
+      : vc.description;
+  // Scam of the week results already show their own "Already responded?" advice.
+  const isScamOfWeek = typeof window !== "undefined" && sessionStorage.getItem("isScamOfWeek") === "1";
 
   // Soft-gate explanation for free users: 3 free explanations per day,
   // then gated until the next calendar day.
   const explanationGated = (() => {
     if (isPremium()) return false;
     const FREE_DAILY_LIMIT = 3;
-    const today = new Date().toISOString().slice(0, 10); // "YYYY-MM-DD"
+    const today = localDateStr(); // "YYYY-MM-DD"
     const stored = localStorage.getItem("scamgym_daily_explains");
     const data = stored ? JSON.parse(stored) : { date: today, count: 0 };
     if (data.date !== today) return false; // new day = fresh quota
@@ -482,10 +501,10 @@ export default function ResultPage() {
           style={{ background: bannerBg, borderColor: bannerBorder }}
         >
           {/* Font size is capped by screen width so long words ("overcautious") fit at large text sizes. */}
-          <div className="font-display font-extrabold flex items-center gap-2" style={{ color: bannerColor, lineHeight: 1.1, fontSize: "min(1.875rem, 9vw)" }}>
-            <span className="shrink-0">{bannerIcon}</span>
+          <h1 ref={headingRef} tabIndex={-1} className="font-display font-extrabold flex items-center gap-2 outline-none" style={{ color: bannerColor, lineHeight: 1.1, fontSize: "min(1.875rem, 9vw)" }}>
+            <span className="shrink-0" aria-hidden="true">{bannerIcon}</span>
             <span className="min-w-0" style={{ overflowWrap: "anywhere" }}>{bannerText}</span>
-          </div>
+          </h1>
         </div>
 
         {/* Summary line */}
@@ -501,7 +520,7 @@ export default function ResultPage() {
           if (!sotw || sotw.drill?.id !== drill.id) return null;
           return (
             <div className="rounded-2xl p-3 border" style={{ background: "var(--surface)", borderColor: "var(--signature)" }}>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--signature)" }}>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--signature-text)" }}>
                 Scam of the week
               </p>
               <p className="text-sm leading-relaxed mb-2" style={{ color: "var(--text)" }}>
@@ -521,7 +540,7 @@ export default function ResultPage() {
           className="rounded-2xl p-3 border"
           style={{ background: "var(--surface)", borderColor: "var(--border)" }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--warning)" }}>
+          <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--warning-strong)" }}>
             {consequenceLabel}
           </p>
           <p className="text-sm leading-relaxed italic" style={{ color: "var(--text-muted)" }}>
@@ -707,7 +726,7 @@ export default function ResultPage() {
 
               </div>
               <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-                {vc.description}
+                {verdictDescription}
               </p>
             </div>
 
@@ -747,7 +766,7 @@ export default function ResultPage() {
                 className="text-xs px-3 py-1 rounded-full border font-medium"
                 style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
               >
-                {drill.pattern_family.replace(/_/g, " ")}
+                {familyLabel(drill.pattern_family)}
               </span>
               {drill.tricks?.map((trick) => (
                 <span
@@ -793,6 +812,7 @@ export default function ResultPage() {
                 {drill.explanation.safe_move}
               </p>
             </div>
+            {drill.ground_truth === "scam" && !isScamOfWeek && <AlreadyRespondedHelp />}
 
             {/* Occasional Pro prompt: a miss on a type most people miss, every 5th round at most */}
             {!attempt.isCorrect && !isPremium() && getCohortMissRate(drill) >= 0.5 && attemptCount % 5 === 0 && (
@@ -848,7 +868,7 @@ export default function ResultPage() {
                 <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
                   What you spotted
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2" role="list">
                   {drill.red_flags.map((flag) => {
                     const isCorrectFlag = correctIds.has(flag.id);
                     const wasSelected = selectedFlags.has(flag.id);
@@ -856,12 +876,12 @@ export default function ResultPage() {
                     let color = "var(--text-muted)";
                     let suffix = "";
                     if (isCorrectFlag && wasSelected) {
-                      borderColor = "#22c55e";
-                      color = "#22c55e";
+                      borderColor = "var(--success)";
+                      color = "var(--success)";
                       suffix = " ✓ you spotted it";
                     } else if (isCorrectFlag && !wasSelected) {
-                      borderColor = "#f59e0b";
-                      color = "#f59e0b";
+                      borderColor = "var(--warning-strong)";
+                      color = "var(--warning-strong)";
                       suffix = " (you missed this)";
                     } else if (!isCorrectFlag && wasSelected) {
                       // Non-key flags mix secondary warning signs and decoys, so stay neutral rather than "wrong".
@@ -872,6 +892,7 @@ export default function ResultPage() {
                     return (
                       <span
                         key={flag.id}
+                        role="listitem"
                         className="px-3 py-1.5 rounded-xl text-sm border"
                         style={{ borderColor, color }}
                       >
@@ -911,7 +932,7 @@ export default function ResultPage() {
                 {!reportOpen ? (
                   <button
                     onClick={() => setReportOpen(true)}
-                    className="text-xs"
+                    className="text-xs underline min-h-11 inline-flex items-center"
                     style={{ color: "var(--text-muted)" }}
                   >
                     Report a problem with this question
@@ -980,7 +1001,7 @@ export default function ResultPage() {
       {/* Points — one quiet line */}
       {xpBreakdown && (
         <p className="px-4 pt-3 pb-1 text-xs text-center" style={{ color: "var(--text-muted)" }}>
-          <strong style={{ color: "var(--signature)" }}>+{displayedXp} points</strong>
+          <strong style={{ color: "var(--signature-text)" }}>+{displayedXp} points</strong>
           {typeof window !== "undefined" && sessionStorage.getItem("isDailyChallenge") === "1" && " (double for the daily challenge)"}
           {reward && ` · Level ${reward.levelInfo.level}, ${reward.levelInfo.title}`}
         </p>
@@ -1005,7 +1026,7 @@ export default function ResultPage() {
                 className="flex-1 py-4 rounded-full font-display font-extrabold text-lg transition-all active:scale-95"
                 style={{
                   background: "var(--signature)",
-                  color: "#fff",
+                  color: "var(--on-signature)",
                   boxShadow: "0 8px 24px rgba(247,122,15,0.38)",
                   letterSpacing: "-0.01em",
                 }}
@@ -1035,6 +1056,7 @@ export default function ResultPage() {
                   </p>
                 </div>
               )}
+              {drill.ground_truth === "scam" && !isScamOfWeek && <AlreadyRespondedHelp />}
               <div
                 className="rounded-2xl px-4 py-4 border text-center"
                 style={{ background: "var(--accent-subtle)", borderColor: "var(--accent)" }}

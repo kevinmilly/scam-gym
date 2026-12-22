@@ -583,7 +583,7 @@ function HomePageInner() {
             <button
               onClick={() => { tap(); handleStart(); }}
               className="w-full py-4 rounded-full font-bold text-lg transition-all active:scale-95"
-              style={{ background: "var(--signature)", color: "#fff", boxShadow: "0 6px 20px rgba(247,122,15,0.35)" }}
+              style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.35)" }}
             >
               Start Practice →
             </button>

@@ -1,59 +1,31 @@
 # Data Safety Form Answers
 
-Paste into Play Console → App content → Data safety.
+Matches the form submitted and approved in Play Console on 2026-12-21 (App content → Data safety).
+If the app starts collecting anything new, update the live form first, then this file.
 
 ## Top-level
 - **Does your app collect or share any of the required user data types?** YES
-- **Is all of the user data collected by your app encrypted in transit?** YES (HTTPS, Firebase, Stripe — all TLS)
-- **Do you provide a way for users to request that their data is deleted?** YES (Settings → Delete Account, or email kevincoder@protonmail.com)
+- **Is all of the user data collected by your app encrypted in transit?** YES (HTTPS / TLS everywhere)
+- **Account creation:** optional, through Google sign-in only.
+- **Do you provide a way for users to request that their data is deleted?** YES
+  - Account deletion URL: https://www.scamgym.com/delete-account
+  - Data deletion URL: https://www.scamgym.com/delete-account
 
-## Data types collected
+## Data types collected (all collected, none shared)
 
-### 1. Personal info → Email address
-- **Collected?** YES
-- **Shared?** NO
-- **Optional?** YES (only if user signs in with Google to sync Pro across devices)
-- **Purposes:**
-  - Account management
-  - App functionality (sync premium status across devices)
-- **Processed ephemerally?** NO
+Service providers (Firebase, PostHog, RevenueCat, Stripe, Vercel) process data for us, which Play does not count as sharing.
 
-### 2. Financial info → Purchase history
-- **Collected?** YES (Stripe session ID stored to verify Pro purchase on restore)
-- **Shared?** NO (Stripe handles the card directly; we never see card data)
-- **Optional?** YES (only if user buys Pro)
-- **Purposes:**
-  - App functionality (verify Pro entitlement)
-- **Processed ephemerally?** NO
+| Data type | Why | Optional? | Source |
+|---|---|---|---|
+| Personal info → Name | Account management | Yes (sign-in is optional) | Google sign-in, stored in Firestore |
+| Personal info → Email address | Account management | Yes | Google sign-in, stored in Firestore |
+| Personal info → User IDs | Account management | Yes | Firebase user ID |
+| Financial info → Purchase history | App functionality (unlock Pro) | Yes (only if Pro is bought) | RevenueCat (Android), Stripe (web) |
+| Location → Approximate location | Analytics | Yes (Settings → Analytics) | PostHog estimates it from the IP address |
+| App activity → App interactions | Analytics | Yes (Settings → Analytics) | PostHog: screens, finished rounds, "Get help now" situation type |
+| Device or other IDs | App functionality, Analytics | **Required** (errs toward disclosing more) | PostHog anonymous ID, reminder notification token, RevenueCat app user ID |
 
-### 3. App activity → App interactions
-- **Collected?** YES (PostHog: screen views, drill completions, anonymous)
-- **Shared?** NO
-- **Optional?** YES (toggle in Settings → Analytics)
-- **Purposes:**
-  - Analytics
-  - App functionality (improve the product)
-- **Processed ephemerally?** NO
+None of it is processed ephemerally.
 
-## Data types NOT collected
-Confirm "No" for all of these (manifest only requests INTERNET permission):
-- Location (precise or approximate)
-- Contacts
-- Photos / videos / files
-- Calendar
-- SMS / call logs
-- Microphone / camera
-- Health & fitness
-- Device or other identifiers
-- Web browsing history
-- Installed apps
-
-## Security practices
-- **Data is encrypted in transit:** YES
-- **Users can request data deletion:** YES
-- **Independent security review:** NO
-- **Committed to Play Families Policy:** N/A (not targeted at children)
-
-## Notes
-- All "personal" data (email, purchase, activity) is OPTIONAL — the core app works fully without sign-in or analytics.
-- Practice attempts, stats, streaks, and bookmarks stay in IndexedDB on the device. Not collected by us, so they don't go on this form.
+## Not collected
+Precise location, contacts, messages, photos, files, calendar, health, financial account details (card numbers are handled by Google Play and Stripe, never by us), web browsing, audio, and practice answers (those stay on the device).

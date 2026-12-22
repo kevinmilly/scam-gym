@@ -117,7 +117,7 @@ export default function QuizPage() {
         <button
           onClick={() => { tap(); setState("question"); }}
           className="w-full py-4 rounded-full font-bold text-lg transition-all active:scale-95"
-          style={{ background: "var(--signature)", color: "#fff", boxShadow: "0 6px 20px rgba(247,122,15,0.35)" }}
+          style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.35)" }}
         >
           Start Quiz →
         </button>
@@ -206,7 +206,7 @@ export default function QuizPage() {
           <button
             onClick={() => { tap(); router.push("/?src=quiz"); }}
             className="w-full py-4 rounded-full font-bold text-base transition-all active:scale-95 flex items-center justify-center gap-2"
-            style={{ background: "var(--signature)", color: "#fff", boxShadow: "0 6px 20px rgba(247,122,15,0.30)" }}
+            style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.30)" }}
           >
             {finalScore < 10 ? "Want to get to 10/10? Practice free" : "Keep practicing — stay sharp"}
             <ArrowRight size={18} strokeWidth={2} />
@@ -330,7 +330,7 @@ export default function QuizPage() {
             <button
               onClick={handleNext}
               className="w-full py-4 rounded-full font-bold text-base transition-all active:scale-95"
-              style={{ background: "var(--signature)", color: "#fff", boxShadow: "0 6px 20px rgba(247,122,15,0.30)" }}
+              style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.30)" }}
             >
               {current + 1 >= quizDrills.length ? "See my score →" : "Next →"}
             </button>

@@ -25,6 +25,8 @@
   --signature-hover: #e86a00;
   --signature-subtle: rgba(247,122,15,0.08);
   --signature-border: rgba(247,122,15,0.35);
+  --on-signature: #0d1f3c; /* text on orange buttons: navy passes 4.5:1, white does not */
+  --signature-text: #a84f00; /* orange that is readable as text on light surfaces */
 
   --arc: #5eead4;
 
@@ -93,6 +95,7 @@
   --signature-hover: #ffa04a;
   --signature-subtle: rgba(255,143,46,0.12);
   --signature-border: rgba(255,143,46,0.4);
+  --signature-text: #ff8f2e;
 
   --arc: #5eead4;
 

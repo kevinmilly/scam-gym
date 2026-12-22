@@ -1,4 +1,5 @@
 import { track } from "./analytics";
+import { localDateStr } from "./localDate";
 
 const STREAK_KEY = "scamgym_streak";
 const VACATION_KEY = "scamgym_vacation_mode";
@@ -12,13 +13,13 @@ type StreakData = {
 };
 
 function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return localDateStr();
 }
 
 function yesterday(): string {
   const d = new Date();
   d.setDate(d.getDate() - 1);
-  return d.toISOString().slice(0, 10);
+  return localDateStr(d);
 }
 
 function mondayOf(dateStr: string): string {

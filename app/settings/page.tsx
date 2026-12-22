@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { exportData, importData, resetAllData } from "@/lib/db";
+import { remindersOn, setRemindersOn, removePushToken } from "@/lib/pushNotifications";
 import { useDrillContext, allDrills } from "@/lib/DrillContext";
 import { familyLabel } from "@/lib/stats";
 import { tap } from "@/lib/haptics";
@@ -44,6 +45,7 @@ export default function SettingsPage() {
   const [audio, setAudio] = useState(false);
   const [alerts, setAlerts] = useState(true);
   const [vacationMode, setVacationModeState] = useState(false);
+  const [reminders, setReminders] = useState(false);
   const [analytics, setAnalytics] = useState(true);
   const [pilotCode, setPilotCodeState] = useState("");
   const [pilotStatus, setPilotStatus] = useState<string | null>(null);
@@ -63,6 +65,7 @@ export default function SettingsPage() {
     setAnalytics(isAnalyticsEnabled());
     setPilotCodeState(getPilotCode() ?? "");
     setVacationModeState(getVacationMode());
+    setReminders(remindersOn());
 
     // When Stripe completes in another tab, localStorage updates there.
     // The storage event fires in THIS tab so we can reflect the unlock immediately.
@@ -146,17 +149,13 @@ export default function SettingsPage() {
       return;
     }
     await resetAllData();
-    [
-      "scamgym_onboarded",
-      "scamgym_streak",
-      "scamgym_bookmarks",
-      "scamgym_focus_families",
-      "scamgym_slowmode",
-      "scamgym_theme",
-      "scamgym_sound_default",
-      "scamgym_analytics_enabled",
-      "scamgym_alerts",
-    ].forEach((k) => localStorage.removeItem(k));
+    await removePushToken();
+    // Everything Scam Gym keeps on this device, except a Pro purchase (that stays yours; Restore also brings it back).
+    const KEEP = new Set(["scamgym_premium", "scamgym_premium_token", "scamgym_pro_unlock"]);
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith("scamgym_") && !KEEP.has(k))
+      .forEach((k) => localStorage.removeItem(k));
+    sessionStorage.clear();
     setConfirmReset(false);
     setStatus("All data reset.");
   }
@@ -215,7 +214,7 @@ export default function SettingsPage() {
               }}
             >
               <div className="flex items-start gap-3 mb-3">
-                <span className="icon-chip" style={{ background: "var(--signature)" }}>
+                <span className="icon-chip" style={{ background: "var(--signature)", color: "var(--on-signature)" }}>
                   <Crown size={18} strokeWidth={2} style={{ color: "#fff" }} />
                 </span>
                 <div className="flex-1">
@@ -360,7 +359,7 @@ export default function SettingsPage() {
                   <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Larger text &amp; spacing</p>
                   <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>Increases font size and line spacing</p>
                 </div>
-                <button onClick={() => { tap(); toggleSlowMode(); }} role="switch" aria-checked={slowMode}
+                <button onClick={() => { tap(); toggleSlowMode(); }} role="switch" aria-checked={slowMode} aria-label="Larger text and spacing"
                   className="px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150"
                   style={{ borderColor: slowMode ? "var(--accent)" : "var(--border)", background: slowMode ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: slowMode ? "var(--accent)" : "var(--text-muted)" }}>
                   {slowMode ? "ON" : "OFF"}
@@ -375,7 +374,7 @@ export default function SettingsPage() {
                   <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Sound effects</p>
                   <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>Play a tone on correct or incorrect answers</p>
                 </div>
-                <button onClick={() => { tap(); const next = !audio; setAudio(next); setAudioEnabled(next); }} role="switch" aria-checked={audio}
+                <button onClick={() => { tap(); const next = !audio; setAudio(next); setAudioEnabled(next); }} role="switch" aria-checked={audio} aria-label="Sound effects"
                   className="px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150"
                   style={{ borderColor: audio ? "var(--accent)" : "var(--border)", background: audio ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: audio ? "var(--accent)" : "var(--text-muted)" }}>
                   {audio ? "ON" : "OFF"}
@@ -390,13 +389,30 @@ export default function SettingsPage() {
                   <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Realistic alerts</p>
                   <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>Chime, vibration, and banner animation when each drill arrives — matches the channel (SMS, email, DM).</p>
                 </div>
-                <button onClick={() => { tap(); const next = !alerts; setAlerts(next); setAlertsEnabled(next); }} role="switch" aria-checked={alerts}
+                <button onClick={() => { tap(); const next = !alerts; setAlerts(next); setAlertsEnabled(next); }} role="switch" aria-checked={alerts} aria-label="Realistic alerts"
                   className="px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150 shrink-0"
                   style={{ borderColor: alerts ? "var(--accent)" : "var(--border)", background: alerts ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: alerts ? "var(--accent)" : "var(--text-muted)" }}>
                   {alerts ? "ON" : "OFF"}
                 </button>
               </div>
             </div>
+
+            {/* Daily reminder (Android app only) */}
+            {isNative() && (
+              <div className="rounded-2xl border px-4 py-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="flex items-center justify-between">
+                  <div className="pr-3">
+                    <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Daily reminder</p>
+                    <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>One notification a day to practise. Turning it off also deletes this phone&apos;s reminder code from our server.</p>
+                  </div>
+                  <button onClick={async () => { tap(); setReminders(await setRemindersOn(!reminders)); }} role="switch" aria-checked={reminders} aria-label="Daily reminder"
+                    className="px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150 shrink-0"
+                    style={{ borderColor: reminders ? "var(--accent)" : "var(--border)", background: reminders ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: reminders ? "var(--accent)" : "var(--text-muted)" }}>
+                    {reminders ? "ON" : "OFF"}
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Vacation mode */}
             <div className="rounded-2xl border px-4 py-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
@@ -405,7 +421,7 @@ export default function SettingsPage() {
                   <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Vacation Mode</p>
                   <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>Pause your check-in streak while you're away</p>
                 </div>
-                <button onClick={() => { tap(); const next = !vacationMode; setVacationModeState(next); setVacationMode(next); track("vacation_mode_toggled", { enabled: next }); }} role="switch" aria-checked={vacationMode}
+                <button onClick={() => { tap(); const next = !vacationMode; setVacationModeState(next); setVacationMode(next); track("vacation_mode_toggled", { enabled: next }); }} role="switch" aria-checked={vacationMode} aria-label="Vacation mode"
                   className="px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150 shrink-0"
                   style={{ borderColor: vacationMode ? "var(--accent)" : "var(--border)", background: vacationMode ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: vacationMode ? "var(--accent)" : "var(--text-muted)" }}>
                   {vacationMode ? "ON" : "OFF"}
@@ -420,7 +436,7 @@ export default function SettingsPage() {
                   <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Theme</p>
                   <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>{theme === "dark" ? "Dark mode" : "Light mode"}</p>
                 </div>
-                <button onClick={() => { tap(); const next = theme === "dark" ? "light" : "dark"; setThemeState(next); setTheme(next); track("theme_changed", { theme: next }); }} role="switch" aria-checked={theme === "light"}
+                <button onClick={() => { tap(); const next = theme === "dark" ? "light" : "dark"; setThemeState(next); setTheme(next); track("theme_changed", { theme: next }); }} role="switch" aria-checked={theme === "light"} aria-label="Light mode"
                   className="px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150"
                   style={{ borderColor: theme === "light" ? "var(--accent)" : "var(--border)", background: theme === "light" ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: theme === "light" ? "var(--accent)" : "var(--text-muted)" }}>
                   {theme === "dark" ? <><Sun size={14} strokeWidth={1.75} className="inline mr-1" /> Light</> : <><Moon size={14} strokeWidth={1.75} className="inline mr-1" /> Dark</>}
@@ -455,7 +471,7 @@ export default function SettingsPage() {
               <p className="font-semibold text-sm mb-1" style={{ color: "var(--text-muted)" }}>Analytics</p>
               <div className="flex items-center justify-between">
                 <p className="text-xs" style={{ color: "var(--text-muted)" }}>Help improve Scam Gym with anonymous usage data</p>
-                <button onClick={() => { tap(); const next = !analytics; setAnalytics(next); setAnalyticsEnabled(next); }} role="switch" aria-checked={analytics}
+                <button onClick={() => { tap(); const next = !analytics; setAnalytics(next); setAnalyticsEnabled(next); }} role="switch" aria-checked={analytics} aria-label="Share anonymous usage data"
                   className="ml-4 px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150 shrink-0"
                   style={{ borderColor: analytics ? "var(--accent)" : "var(--border)", background: analytics ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: analytics ? "var(--accent)" : "var(--text-muted)" }}>
                   {analytics ? "ON" : "OFF"}
@@ -512,7 +528,7 @@ export default function SettingsPage() {
           </p>
           <div className="rounded-2xl border px-4 py-4" style={{ background: "var(--danger-bg)", borderColor: "var(--danger-border)" }}>
             <p className="font-semibold text-sm mb-1" style={{ color: "var(--danger)" }}>Reset All Data</p>
-            <p className="text-xs mb-4" style={{ color: "var(--text-muted)" }}>Permanently deletes all your attempts and flags. This cannot be undone.</p>
+            <p className="text-xs mb-4" style={{ color: "var(--text-muted)" }}>Permanently deletes everything Scam Gym keeps on this device: your answers, streak, saved items and settings. A Pro purchase stays unlocked. This cannot be undone.</p>
             {confirmReset ? (
               <div className="flex gap-2">
                 <button onClick={handleReset} className="px-4 py-2 rounded-xl text-sm font-bold" style={{ background: "var(--danger)", color: "#fff" }}>
@@ -538,14 +554,13 @@ export default function SettingsPage() {
           <div className="rounded-2xl border px-4 py-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
             <p className="font-semibold text-sm mb-2" style={{ color: "var(--text)" }}>About Scam Gym</p>
             <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--text-muted)" }}>
-              Your drill data stays on your device. We collect anonymous usage analytics to improve the app — no personal information is stored on our servers. You can opt out in the Data section above.
+              Your answers stay on your device. Anonymous usage data helps improve the app, and you can turn it off in the Data section above. If you sign in, we keep your email address and name so you can restore Pro; nothing else about you is stored on our servers. Details are on the privacy page.
               Scam Gym is a personal training tool — not a security product. It won&apos;t stop real scams, but it will sharpen your instincts.
             </p>
             <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
               <strong style={{ color: "var(--text)" }}>Disclaimer:</strong> For educational purposes only. All scenarios use fictional companies and brands. Drills cover common scam patterns — always verify suspicious messages through official channels.
             </p>
-            <p className="text-xs mt-3" style={{ color: "var(--text-muted)" }}>MVP v0.1</p>
-          </div>
+                      </div>
         </div>
 
       </div>

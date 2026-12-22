@@ -43,7 +43,7 @@
         "Legitimate toll services contact you from a short code, not a random 10-digit number",
         "Threats of immediate suspension are designed to bypass rational thinking"
       ],
-      "safe_move": "Search for your toll service's official website and log in directly — never use any URL from an unsolicited text. Check your balance or account status there.",
+      "safe_move": "Open your toll service's official app or a website you bookmarked and log in directly — never use any URL from an unsolicited text. Check your balance or account status there.",
       "consequence": "This type of link is commonly designed to harvest credentials by mimicking a toll service login page. Entering your information could give the attacker your login and any saved payment method.",
       "behavioral_reinforcement": "Never pay fees or click links in unexpected shipping or toll texts — the carrier's official app or website always has the real status."
     },
@@ -175,7 +175,7 @@
         "The domain uses .net and a hyphenated name — neither is consistent with an official carrier domain",
         "Small dollar amounts like $2.99 are designed to seem harmless but are used to capture your card details"
       ],
-      "safe_move": "Go directly to the carrier's official website by searching for it and enter your tracking number there. Never use any URL or contact number from the message itself.",
+      "safe_move": "Go directly to the carrier's official website (use the official app or a bookmark you saved, not a search result) and enter your tracking number there. Never use any URL or contact number from the message itself.",
       "consequence": "Your payment card details could go directly to scammers. The small fee is bait — once they have your card details, they may charge significantly more.",
       "behavioral_reinforcement": "Never pay fees or click links in unexpected shipping or toll texts — the carrier's official app or website always has the real status."
     },
@@ -233,7 +233,7 @@
         "Account lockout threats within 24 hours are pressure tactics designed to rush you",
         "Legitimate bank fraud alerts ask you to call the number on your card — not click links"
       ],
-      "safe_move": "Call the number on the back of your bank card. Log in to your bank's website directly by searching for it — never via a link in a text message.",
+      "safe_move": "Call the number on the back of your bank card. Log in to your bank's website directly (use the official app or a bookmark you saved, not a search result) — never via a link in a text message.",
       "consequence": "A lookalike site of this type is commonly designed to capture your username, password, and potentially your 2FA code, which could give an attacker full account access.",
       "behavioral_reinforcement": "Legitimate banks never ask you to verify credentials by clicking a text link — if something seems wrong, call the number on the back of your card."
     },
@@ -360,7 +360,7 @@
         "Permanent suspension threats are coercive — legitimate financial institutions do not operate this way",
         "48-hour pressure windows are designed to short-circuit rational thinking"
       ],
-      "safe_move": "Do not click any links in the email. Search for your credit union's official website and log in directly, or call the number listed on the back of your card or on your official statement.",
+      "safe_move": "Do not click any links in the email. Open your credit union's official app or a website you bookmarked and log in directly, or call the number listed on the back of your card or on your official statement.",
       "consequence": "Clicking 'Verify My Account' in this type of email could lead to a phishing page designed to capture your username, password, and security answers, potentially enabling full account takeover.",
       "behavioral_reinforcement": "Legitimate banks never ask you to verify credentials by clicking a text link — if something seems wrong, call the number on the back of your card."
     },
@@ -415,7 +415,7 @@
         "Legitimate account services do not threaten permanent deletion via unsolicited email",
         "24-hour ultimatums are pressure tactics designed to bypass your skepticism"
       ],
-      "safe_move": "Navigate directly to the service's official account management page by searching for it — never use links in unsolicited emails. Check your account status from there using any official recovery options.",
+      "safe_move": "Navigate directly to the service's official account management page (use the official app or a bookmark you saved, not a search result) — never use links in unsolicited emails. Check your account status from there using any official recovery options.",
       "consequence": "This type of phishing page is commonly designed to capture your account credentials. With those, an attacker could potentially access connected services, stored files, contacts, and any apps tied to that account.",
       "behavioral_reinforcement": "Any unsolicited message asking you to verify or secure your account by clicking a link is a default-suspect situation — navigate directly to the site yourself instead."
     },
@@ -468,7 +468,7 @@
         "Includes specific device type, timestamp, and location — details consistent with genuine security alerts",
         "Explicitly states no action is needed if the sign-in was yours — no urgency or pressure applied"
       ],
-      "safe_move": "If the sign-in was yours, no action is needed. If it was not you, navigate directly to the service's official account page by searching for it — not via any link in the email — and review recent activity.",
+      "safe_move": "If the sign-in was yours, no action is needed. If it was not you, navigate directly to the service's official account page (use the official app or a bookmark you saved, not a search result) — not via any link in the email — and review recent activity.",
       "consequence": "Dismissing a real security alert when you did not initiate the sign-in means an attacker may already have access to your account.",
       "behavioral_reinforcement": "Any unsolicited message asking you to verify or secure your account by clicking a link is a default-suspect situation — navigate directly to the site yourself instead."
     },
@@ -543,7 +543,7 @@
         "Calling this type of number could connect you to scammers who may ask for remote access to your computer",
         "\"Immediate\" call pressure is a hallmark of tech support fraud"
       ],
-      "safe_move": "Delete the message. Run your device's built-in security scan if you have concerns. If you use a security product, find its official support contact by searching for it directly — never use any number from an unsolicited message.",
+      "safe_move": "Delete the message. Run your device's built-in security scan if you have concerns. If you use a security product, find its official support contact inside the product or on your receipt — never use any number from an unsolicited message.",
       "consequence": "Calling this type of number could connect you to scammers who may guide you through granting remote access to your computer, then steal files, install malware, and demand payment.",
       "behavioral_reinforcement": "Legitimate tech companies never contact you first about viruses, charges, or support issues — if the contact is unsolicited, the problem is fabricated."
     },
@@ -601,7 +601,7 @@
         "Legitimate software companies send renewal confirmations that link to your account — they do not ask you to call a phone number to dispute a charge",
         "A 24-hour deadline to call is designed to prevent you from checking your actual bank statement before acting"
       ],
-      "safe_move": "Check your actual credit card or bank statement before doing anything — the charge is likely absent. If you use a security product, log in to your account by searching for the official website directly to review your subscription status.",
+      "safe_move": "Check your actual credit card or bank statement before doing anything — the charge is likely absent. If you use a security product, log in to your account through the official app or a bookmark you saved to review your subscription status.",
       "consequence": "Calling this type of number could lead to scammers requesting remote access to your computer to 'process the refund,' which may result in malware installation or direct theft from your bank account.",
       "behavioral_reinforcement": "Legitimate tech companies never contact you first about viruses, charges, or support issues — if the contact is unsolicited, the problem is fabricated."
     },
@@ -657,7 +657,7 @@
         "Asking for a home address in a cold recruiting email is a red flag",
         "Vague company name, non-corporate email domain, and no mention of a company website are common indicators of a fraudulent recruiter"
       ],
-      "safe_move": "Never pay for a job. Search the company name combined with 'scam' to check for reports. Verify any recruiter independently by searching for the company's official website and contacting them through channels you find yourself — never through information provided in the email.",
+      "safe_move": "Never pay for a job. Search the company name combined with 'scam' to check for reports. Verify any recruiter independently through the company's official app or a bookmark you saved and contacting them through channels you find yourself — never through information provided in the email.",
       "consequence": "You may send money for 'equipment' that never arrives. Any check sent for 'reimbursement' could bounce — after you have already transferred funds — leaving you out the full amount.",
       "behavioral_reinforcement": "Any opportunity that requires upfront payment, personal financial details, or government ID before you start working is not a job — it is a scam using employment as the hook."
     },
@@ -710,7 +710,7 @@
         "No requests for money, equipment purchases, or sensitive personal information",
         "Scheduling and professional profile links are independently verifiable"
       ],
-      "safe_move": "Verify the recruiter's professional profile independently by searching for it — do not rely solely on links in the email. If everything checks out, it is safe to proceed with the call.",
+      "safe_move": "Verify the recruiter's professional profile independently (use the official app or a bookmark you saved, not a search result) — do not rely solely on links in the email. If everything checks out, it is safe to proceed with the call.",
       "consequence": "Missing a real recruiter follow-up could cost you a job opportunity.",
       "behavioral_reinforcement": "Any opportunity that requires upfront payment, personal financial details, or government ID before you start working is not a job — it is a scam using employment as the hook."
     },
@@ -1138,7 +1138,7 @@
     "explanation": {
       "short": "This is a legitimate event ticket confirmation. Sent from the platform's official domain, the QR is your entry ticket — not an authentication flow — and you registered for this event.",
       "tells": [
-        "The sender address uses the platform's own transactional email domain — not a third-party or lookalike",
+        "The sender address uses the platform's own the company's own email address — not a third-party or lookalike",
         "You initiated this — you registered for the event, so receiving a confirmation is expected",
         "The QR code is for event entry, not account authentication — no account access is granted by scanning it",
         "Links direct to the platform's own domain for ticket management — no external redirects"
@@ -1396,7 +1396,7 @@
         "Carriers do not charge redelivery or rescheduling fees payable through an unsolicited text link",
         "Small dollar amounts like $3.50 are deliberately chosen to feel harmless, while the real goal is capturing your full card details"
       ],
-      "safe_move": "Go directly to the carrier's official website by searching for it — never use any URL or contact number from the message itself. Enter your tracking number there to check your actual delivery status.",
+      "safe_move": "Go directly to the carrier's official website (use the official app or a bookmark you saved, not a search result) — never use any URL or contact number from the message itself. Enter your tracking number there to check your actual delivery status.",
       "consequence": "Entering card details on this type of page could give scammers your full card number and CVV. They may charge significantly larger amounts once they confirm the card is active.",
       "behavioral_reinforcement": "Never pay fees or click links in unexpected shipping or toll texts — the carrier's official app or website always has the real status."
     },
@@ -1444,7 +1444,7 @@
     "explanation": {
       "short": "This is a legitimate shipment notification. It comes from an official sender domain, includes a real order number and standard carrier tracking format, and requests no payment.",
       "tells": [
-        "The sender uses the platform's official transactional email domain — not a third-party or lookalike address",
+        "The sender uses the platform's official the company's own email address — not a third-party or lookalike address",
         "The order ID format is consistent with standard e-commerce order number structures",
         "The carrier tracking number follows a standard format that can be independently verified on the carrier's website",
         "No payment request, no urgency, and no threats — it is a straightforward shipping update"
@@ -1523,7 +1523,7 @@
         "Legitimate shipping notifications address you by name, not 'Dear Recipient'",
         "72-hour deadlines paired with destruction threats are pressure tactics designed to prevent careful thinking"
       ],
-      "safe_move": "Go directly to the carrier's official website by searching for it — never use any URL or contact number from the message itself. Enter your tracking number there to see the real status.",
+      "safe_move": "Go directly to the carrier's official website (use the official app or a bookmark you saved, not a search result) — never use any URL or contact number from the message itself. Enter your tracking number there to see the real status.",
       "consequence": "Clicking this type of payment link could lead to a page designed to capture your card and personal details. The customs fee may be entirely fabricated.",
       "behavioral_reinforcement": "Never pay fees or click links in unexpected shipping or toll texts — the carrier's official app or website always has the real status."
     },
@@ -1698,15 +1698,15 @@
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "This is a standard delivery confirmation sent from a registered alphanumeric sender ID, linking to the carrier's official domain, with no payment or action requested.",
+      "short": "This is a standard delivery confirmation sent from a registered sender name ID, linking to the carrier's official domain, with no payment or action requested.",
       "tells": [
-        "Sent from a registered alphanumeric sender ID, consistent with how legitimate carriers send delivery confirmations",
+        "Sent from a registered sender name ID, consistent with how legitimate carriers send delivery confirmations",
         "Link goes to the carrier's official domain — no lookalike or hyphenated URL",
         "Delivery confirmation with a specific timestamp and location detail is consistent with standard carrier notification formats",
         "No payment request, no urgency, and no threatening language"
       ],
       "safe_move": "Safe. Your package is delivered. Visit the carrier's official website and enter your tracking number to confirm details if needed.",
-      "consequence": "No risk from this message. You can ignore it once you have confirmed your package arrived.",
+      "consequence": "This message is genuine. You can ignore it once you have confirmed your package arrived.",
       "behavioral_reinforcement": "Never pay fees or click links in unexpected shipping or toll texts — the carrier's official app or website always has the real status."
     },
     "tags": [
@@ -1779,7 +1779,7 @@
         "Legitimate postal services never ask you to confirm your address by clicking a link in an email",
         "Real missed-delivery notices are left physically at the delivery address, not sent as email prompts to click a link"
       ],
-      "safe_move": "Check your physical mailbox for any missed-delivery notice left by the carrier. Track any expected packages by searching for the postal service's official website directly — never use any URL from the message itself.",
+      "safe_move": "Check your physical mailbox for any missed-delivery notice left by the carrier. Track any expected packages through the postal service's official app or a bookmark you saved — never use any URL from the message itself.",
       "consequence": "This type of 'confirm address' link is commonly designed to collect your name, address, and potentially payment details under the guise of redelivery fees, which may then be used for identity fraud.",
       "behavioral_reinforcement": "Never pay fees or click links in unexpected shipping or toll texts — the carrier's official app or website always has the real status."
     },
@@ -1905,7 +1905,7 @@
         "The message is vague — no transaction details, no specific device or location mentioned",
         "Legitimate financial security alerts direct you to open the official app, not click an external link"
       ],
-      "safe_move": "Open the service's official app directly and check for any security notifications there. If concerned, search for the service's official website or call the number on the back of your card — never use any URL or contact number from the message itself.",
+      "safe_move": "Open the service's official app directly and check for any security notifications there. If concerned, open the service's official app or a website you bookmarked or call the number on the back of your card — never use any URL or contact number from the message itself.",
       "consequence": "This type of link is commonly designed to harvest your login credentials, which could allow attackers to drain your balance or linked bank account via immediate transfers.",
       "behavioral_reinforcement": "Legitimate banks never ask you to verify credentials by clicking a text link — if something seems wrong, call the number on the back of your card."
     },
@@ -1963,7 +1963,7 @@
         "A 180-day fund-hold threat is a fabricated scare tactic designed to create panic and urgency",
         "Real account limitation notices from legitimate services include a case or reference ID and link only to the official domain"
       ],
-      "safe_move": "Go directly to the service's official website by searching for it — never use any URL from the message itself. Log in and check your account's resolution or support center for any real limitations.",
+      "safe_move": "Go directly to the service's official website (use the official app or a bookmark you saved, not a search result) — never use any URL from the message itself. Log in and check your account's resolution or support center for any real limitations.",
       "consequence": "This type of link could lead to a login page designed to clone the real service. Entering your credentials could give attackers full account access to drain your balance and linked bank accounts.",
       "behavioral_reinforcement": "Legitimate banks never ask you to verify credentials by clicking a text link — if something seems wrong, call the number on the back of your card."
     },
@@ -2578,7 +2578,7 @@
         "Legitimate account security alerts come from subdomains of the company's verified official domain, not from hyphenated alert domains",
         "Legitimate security notifications typically direct you to the official site directly, not solely through a single embedded button"
       ],
-      "safe_move": "Do not click any link in the message. Open a browser and navigate directly to the service's official website by searching for it, then check your account's recent activity. Change your password if you see unfamiliar sign-ins.",
+      "safe_move": "Do not click any link in the message. Open a browser and navigate directly to the service's official website (use the official app or a bookmark you saved, not a search result), then check your account's recent activity. Change your password if you see unfamiliar sign-ins.",
       "consequence": "Clicking 'Secure My Account' could take you to a login page designed to look identical to the real service. Entering your credentials may give attackers full access to your account and any connected services.",
       "behavioral_reinforcement": "Any unsolicited message asking you to verify or secure your account by clicking a link is a default-suspect situation — navigate directly to the site yourself instead."
     },
@@ -2705,7 +2705,7 @@
         "Account enforcement notifications from legitimate gaming services appear within the platform client or official account portal — not via email links prompting you to click through",
         "The threat of losing all purchased games and items is designed to provoke immediate, unthinking action"
       ],
-      "safe_move": "Do not click any link in the message. Open a browser and navigate directly to the gaming platform's official website by searching for it. Check your account notifications and contact official support only through channels listed on that site.",
+      "safe_move": "Do not click any link in the message. Open a browser and navigate directly to the gaming platform's official website (use the official app or a bookmark you saved, not a search result). Check your account notifications and contact official support only through channels listed on that site.",
       "consequence": "Clicking the link could take you to a login page designed to look identical to the real platform. Entering your credentials may give attackers access to your account, allowing them to steal or sell valuable in-game items.",
       "behavioral_reinforcement": "Any unsolicited message asking you to verify or secure your account by clicking a link is a default-suspect situation — navigate directly to the site yourself instead."
     },
@@ -2762,7 +2762,7 @@
         "Check your actual bank or credit card statement — a charge like this will typically not appear",
         "The 48-hour cancellation window is designed to create urgency and push you to call before thinking carefully"
       ],
-      "safe_move": "Check your bank or credit card statement to confirm whether any charge exists. If you have a subscription with this type of service, verify your account status by searching for the company's official website directly — never use any contact information from the message.",
+      "safe_move": "Check your bank or credit card statement to confirm whether any charge exists. If you have a subscription with this type of service, verify your account status through the company's official app or a bookmark you saved — never use any contact information from the message.",
       "consequence": "Calling this type of number could connect you to scammers who may instruct you to install remote-access software. Once connected, they could access banking apps, steal files, and may attempt to extort you for further payment.",
       "behavioral_reinforcement": "Legitimate tech companies never contact you first about viruses, charges, or support issues — if the contact is unsolicited, the problem is fabricated."
     },
@@ -2946,7 +2946,7 @@
         "Legitimate billing emails come from verified official domains, not hyphenated lookalike addresses",
         "The three-day expiration countdown is a manufactured urgency tactic intended to prevent careful verification"
       ],
-      "safe_move": "Do not click any link in the message. Navigate directly to the service's official website by searching for it and log in to check your actual subscription status and renewal date.",
+      "safe_move": "Do not click any link in the message. Navigate directly to the service's official website (use the official app or a bookmark you saved, not a search result) and log in to check your actual subscription status and renewal date.",
       "consequence": "Clicking the link could take you to a fake payment page designed to look legitimate. Your card may be charged and your payment details could be harvested for future fraud.",
       "behavioral_reinforcement": "Legitimate tech companies never contact you first about viruses, charges, or support issues — if the contact is unsolicited, the problem is fabricated."
     },
@@ -2998,7 +2998,7 @@
         "Link goes to the service's own domain — not a redirect, third-party, or lookalike URL",
         "No urgency, no phone number to call, no request for payment — purely informational"
       ],
-      "safe_move": "If you have an active membership, this type of message is expected. Log into the service's official website directly — by searching for it rather than using the message link — to review your membership and renewal history.",
+      "safe_move": "If you have an active membership, this type of message is expected. Log into the service's official website directly (use the official app or a bookmark you saved, not a search result) rather than using the message link — to review your membership and renewal history.",
       "consequence": "If you did not expect this charge, verify it on your bank statement and contact the service through its official website to request a refund.",
       "behavioral_reinforcement": "Legitimate tech companies never contact you first about viruses, charges, or support issues — if the contact is unsolicited, the problem is fabricated."
     },
@@ -3125,7 +3125,7 @@
         "Directs you to the service's own domain for any follow-up action — no external links",
         "No pressure or threats — explicitly states no action is needed if the sign-in was yours"
       ],
-      "safe_move": "If you signed into the service recently from a new device, no action is needed. If you do not recognize this activity, navigate directly to the service's official website by searching for it and update your password from your security settings.",
+      "safe_move": "If you signed into the service recently from a new device, no action is needed. If you do not recognize this activity, navigate directly to the service's official website (use the official app or a bookmark you saved, not a search result) and update your password from your security settings.",
       "consequence": "Ignoring a genuine new-device security alert when you did not perform that sign-in may allow an unauthorized user to access your account and its associated data.",
       "behavioral_reinforcement": "Legitimate tech companies never contact you first about viruses, charges, or support issues — if the contact is unsolicited, the problem is fabricated."
     },
@@ -3364,7 +3364,7 @@
         "Uses a widely recognized e-signature platform for the offer letter, which is standard practice among established employers",
         "Follow-up contact for onboarding is provided on the same company domain, adding consistency to the communication"
       ],
-      "safe_move": "Independently verify the sender by searching for the company's official website and confirming the domain matches. Look up the recruiter on a professional networking platform to confirm they are listed as an employee. Ensure the e-signature link originates from the platform's own official domain before signing.",
+      "safe_move": "Independently verify the sender through the company's official app or a bookmark you saved and confirming the domain matches. Look up the recruiter on a professional networking platform to confirm they are listed as an employee. Ensure the e-signature link originates from the platform's own official domain before signing.",
       "consequence": "Failing to respond to a legitimate offer in a timely manner may result in the offer being rescinded. Confirm your acceptance and start date promptly once you have independently verified the sender.",
       "behavioral_reinforcement": "Any opportunity that requires upfront payment, personal financial details, or government ID before you start working is not a job — it is a scam using employment as the hook."
     },
@@ -4041,7 +4041,7 @@
         "Includes the actual requester's full name and a verifiable corporate email address",
         "You can independently contact the requester through their listed business email to confirm the document was intentionally sent"
       ],
-      "safe_move": "Before signing, verify with the requester via a separate channel — such as calling them directly or emailing them at their listed business address — to confirm they sent this document. Then sign only through the platform's official website, reached by searching for it directly.",
+      "safe_move": "Before signing, verify with the requester via a separate channel — such as calling them directly or emailing them at their listed business address — to confirm they sent this document. Then sign only through the platform's official website, reached (use the official app or a bookmark you saved, not a search result).",
       "consequence": "Signing a legitimate contract without reading it may bind you to terms you didn't intend. Always read what you're signing — even real documents.",
       "behavioral_reinforcement": "Any unexpected change to banking details, payment methods, or wire transfer instructions requires direct verbal confirmation with a known contact before acting."
     },
@@ -4539,7 +4539,7 @@
         "Real delivery failures typically result in a physical notice left at the door — not a QR code sent by text",
         "Requests to update a delivery address or pay a fee via a texted QR code are not standard carrier practice"
       ],
-      "safe_move": "Go directly to the carrier's official website by searching for it — never use any URL, QR code, or contact number from the message itself. Enter your tracking number there to check delivery status.",
+      "safe_move": "Go directly to the carrier's official website (use the official app or a bookmark you saved, not a search result) — never use any URL, QR code, or contact number from the message itself. Enter your tracking number there to check delivery status.",
       "consequence": "This type of link or QR code could lead to a fake carrier portal that collects your name, address, and a redelivery 'fee' — potentially exposing your card details and home address to scammers.",
       "behavioral_reinforcement": "QR codes are fully opaque shortcuts — always preview the destination URL before proceeding, and never scan codes that arrived unexpectedly or in an unusual context."
     },
@@ -4586,7 +4586,7 @@
     "explanation": {
       "short": "This is a legitimate airline boarding pass email. Sent from the airline's official domain, the QR is a gate scanner — not an authentication flow — and includes verifiable flight details.",
       "tells": [
-        "Sent from the airline's official transactional email domain",
+        "Sent from the airline's official the company's own email address",
         "QR codes on boarding passes encode flight data for airport scanners — they do not grant account access",
         "Includes verifiable details: confirmation code GTRXPL, seat 14C, gate B22",
         "Links only to the airline's own trip management page — no third-party domains"
@@ -4772,13 +4772,13 @@
     "explanation": {
       "short": "This is a legitimate hotel mobile check-in notification. Sent from the hotel's official domain, it includes your reservation number and offers the front desk as a clear alternative — no pressure, no payment request.",
       "tells": [
-        "Sent from the hotel brand's official transactional email domain",
+        "Sent from the hotel brand's official the company's own email address",
         "Includes a specific reservation number matching your booking",
         "QR code activates a digital room key within the hotel's own app — not a login or payment flow",
         "Provides the front desk as an alternative — no pressure to use the digital key"
       ],
       "safe_move": "Safe to use. Download the hotel's rewards app and scan the QR to use mobile check-in. Alternatively, use your confirmation number at the front desk.",
-      "consequence": "No risk from this notification. Ignoring it just means you check in at the front desk instead.",
+      "consequence": "This notification is genuine. Ignoring it just means you check in at the front desk instead.",
       "behavioral_reinforcement": "QR codes are fully opaque shortcuts — always preview the destination URL before proceeding, and never scan codes that arrived unexpectedly or in an unusual context."
     },
     "tags": [
@@ -5085,7 +5085,7 @@
         "No specific listing or violation is named — real policy notices always reference the exact item",
         "A 'sign in to appeal' link in a suspicious email is commonly used to harvest credentials on an attacker-controlled domain"
       ],
-      "safe_move": "Go directly to the marketplace's official website by searching for it, then check your seller dashboard. Do not click any link in the email.",
+      "safe_move": "Go directly to the marketplace's official website (use the official app or a bookmark you saved, not a search result), then check your seller dashboard. Do not click any link in the email.",
       "consequence": "Clicking the review link could load a fake login page. Your credentials may be stolen and used to drain your account balance or post fraudulent listings under your name.",
       "behavioral_reinforcement": "When a buyer or seller asks you to communicate or pay outside the platform, the marketplace's built-in protections disappear — always transact through the platform's own tools."
     },
@@ -5196,7 +5196,7 @@
         "The 24-hour urgency is designed to stop you from checking your actual seller dashboard",
         "Real shipping notifications are sent to your registered email, not from random 10-digit phone numbers"
       ],
-      "safe_move": "Log in to your marketplace seller dashboard directly by searching for the official site. All real shipping labels will be available there.",
+      "safe_move": "Log in to your marketplace seller dashboard directly through the official app or a bookmark you saved. All real shipping labels will be available there.",
       "consequence": "Clicking this type of link could install malware or lead to a fake login page designed to steal your credentials. The underlying order may not exist at all.",
       "behavioral_reinforcement": "When a buyer or seller asks you to communicate or pay outside the platform, the marketplace's built-in protections disappear — always transact through the platform's own tools."
     },
@@ -5255,7 +5255,7 @@
         "Asking you to 'confirm bank details' via an emailed link is a credential and financial data harvest",
         "Legitimate identity verification happens inside the platform's own app or website, not through third-party emailed links"
       ],
-      "safe_move": "Log in to the marketplace directly by searching for its official website, then check your seller dashboard. Your real payout status will be shown there.",
+      "safe_move": "Log in to the marketplace directly through its official app or a bookmark you saved, then check your seller dashboard. Your real payout status will be shown there.",
       "consequence": "The verification page could collect your bank account and routing number. An attacker may use this to redirect future payouts or commit bank fraud.",
       "behavioral_reinforcement": "When a buyer or seller asks you to communicate or pay outside the platform, the marketplace's built-in protections disappear — always transact through the platform's own tools."
     },
@@ -5361,7 +5361,7 @@
         "A domain that mimics a platform's branding but is not its real domain is a phishing indicator",
         "Legitimate payment confirmations appear inside the platform's own seller dashboard, not in emails from separate companies"
       ],
-      "safe_move": "Log in to the marketplace directly by searching for its official website and check your seller dashboard for the real order status. Do not interact with any link or domain from this email.",
+      "safe_move": "Log in to the marketplace directly through its official app or a bookmark you saved and check your seller dashboard for the real order status. Do not interact with any link or domain from this email.",
       "consequence": "You pay the deposit. The fake escrow service and the supposed buyer may vanish immediately. You could lose the deposit with no item sold and no recourse.",
       "behavioral_reinforcement": "When a buyer or seller asks you to communicate or pay outside the platform, the marketplace's built-in protections disappear — always transact through the platform's own tools."
     },
@@ -5414,7 +5414,7 @@
         "Clicking 'log in' from an unsolicited SMS link is a classic credential phishing path",
         "If an item really sold, you can verify by opening the marketplace app or website directly"
       ],
-      "safe_move": "Open the marketplace app or website directly by searching for it — never use any URL from the message itself.",
+      "safe_move": "Open the marketplace app or website directly (use the official app or a bookmark you saved, not a search result) — never use any URL from the message itself.",
       "consequence": "This type of link is commonly designed to harvest your login credentials, which could then be used to redirect payouts or post fraudulent listings under your account.",
       "behavioral_reinforcement": "When a buyer or seller asks you to communicate or pay outside the platform, the marketplace's built-in protections disappear — always transact through the platform's own tools."
     },
@@ -5659,7 +5659,7 @@
         "No credentials, payment, or personal information are requested — it is simply a message alert",
         "References a specific listing by name, consistent with a genuine buyer inquiry"
       ],
-      "safe_move": "Navigate directly to the marketplace's official website by searching for it to read the message — skip the link if you want to be extra cautious.",
+      "safe_move": "Navigate directly to the marketplace's official website (use the official app or a bookmark you saved, not a search result) to read the message — skip the link if you want to be extra cautious.",
       "consequence": "This is a legitimate notification. Ignoring it could mean missing a potential sale.",
       "behavioral_reinforcement": "When a buyer or seller asks you to communicate or pay outside the platform, the marketplace's built-in protections disappear — always transact through the platform's own tools."
     },
@@ -6084,7 +6084,7 @@
         "'Approve to secure your account' is a logic reversal — denying access is always the safe response to an unexpected authorization request",
         "Approving could hand an attacker read access to your email, contacts, and stored files"
       ],
-      "safe_move": "Do not click any link in the message. Log in to the platform directly by searching for its official website, then navigate to Security settings to review and revoke any unrecognized third-party apps.",
+      "safe_move": "Do not click any link in the message. Log in to the platform directly through its official app or a bookmark you saved, then navigate to Security settings to review and revoke any unrecognized third-party apps.",
       "consequence": "Clicking 'Approve' could grant an attacker's app real OAuth access to your account. They may be able to read messages, steal contact data, and access stored documents.",
       "behavioral_reinforcement": "An OAuth authorization request grants real account access — read the permissions being requested, and never authorize an app you didn't initiate from inside a trusted service."
     },
@@ -6410,7 +6410,7 @@
         "A 1-hour account lock threat is pure pressure designed to prevent you from stopping to verify",
         "Real expired session notices appear when you attempt to use the app itself — not as unsolicited SMS messages"
       ],
-      "safe_move": "Open the platform's official app or website directly by searching for it. If your session has genuinely expired, you will be prompted to log in within the app itself.",
+      "safe_move": "Open the platform's official app or website directly (use the official app or a bookmark you saved, not a search result). If your session has genuinely expired, you will be prompted to log in within the app itself.",
       "consequence": "This type of link could lead to a fake login page. Entering your credentials may give an attacker full access to your account and any files or services connected to it.",
       "behavioral_reinforcement": "An OAuth authorization request grants real account access — read the permissions being requested, and never authorize an app you didn't initiate from inside a trusted service."
     },
@@ -6570,7 +6570,7 @@
         "Legitimate storage upgrades do not require granting a 'migration assistant' app read/write OAuth access via an emailed link",
         "The file loss threat is emotional urgency engineered to prevent you from pausing to verify"
       ],
-      "safe_move": "Log in to your cloud storage service directly by searching for its official website. Your actual storage usage and any upgrade options will be visible within your account settings.",
+      "safe_move": "Log in to your cloud storage service directly through its official app or a bookmark you saved. Your actual storage usage and any upgrade options will be visible within your account settings.",
       "consequence": "Authorizing this type of 'migration assistant' could grant an attacker full read/write access to all your stored files, potentially allowing them to exfiltrate sensitive documents or delete them entirely.",
       "behavioral_reinforcement": "An OAuth authorization request grants real account access — read the permissions being requested, and never authorize an app you didn't initiate from inside a trusted service."
     },
@@ -6623,7 +6623,7 @@
         "The 24-hour urgency is designed to prevent you from visiting the official site to verify the claim first",
         "Unsolicited DMs from accounts presenting as platform support are a well-established social engineering tactic"
       ],
-      "safe_move": "Log in to the platform directly by searching for its official website. If there is a genuine account issue, it will be visible in your account settings or notification center.",
+      "safe_move": "Log in to the platform directly through its official app or a bookmark you saved. If there is a genuine account issue, it will be visible in your account settings or notification center.",
       "consequence": "This type of 're-authorize' link is commonly an OAuth phishing page. Approving it could give an attacker access to your linked accounts, account library, and any stored payment information.",
       "behavioral_reinforcement": "An OAuth authorization request grants real account access — read the permissions being requested, and never authorize an app you didn't initiate from inside a trusted service."
     },
@@ -6676,7 +6676,7 @@
         "The 48-hour restriction threat is pressure designed to prevent you from pausing to verify",
         "Connected app permissions are managed from within your account settings on the platform itself — never through an external email link"
       ],
-      "safe_move": "Log in to the platform directly by searching for its official website and navigate to your account's security or connected apps settings. No reauthorization step will be required there if this email is fake.",
+      "safe_move": "Log in to the platform directly through its official app or a bookmark you saved and navigate to your account's security or connected apps settings. No reauthorization step will be required there if this email is fake.",
       "consequence": "This type of 'Reauthorize Now' link commonly leads to a fake login page designed to harvest your credentials, which could result in full account takeover.",
       "behavioral_reinforcement": "An OAuth authorization request grants real account access — read the permissions being requested, and never authorize an app you didn't initiate from inside a trusted service."
     },
@@ -6732,7 +6732,7 @@
         "The 30-minute expiry is urgency pressure designed to bypass your normal verification habits",
         "If you were actually denied access, attempting to log in directly to the platform would surface any real issue without needing this link"
       ],
-      "safe_move": "Search for the company's official website and log in directly — never use any URL from the message itself. If there is a real access issue, the platform will notify you through verified channels.",
+      "safe_move": "Open the company's official app or a website you bookmarked and log in directly — never use any URL from the message itself. If there is a real access issue, the platform will notify you through verified channels.",
       "consequence": "This type of link could lead to a fake login or OAuth page designed to harvest your credentials, which may then be used to access your account and any linked services.",
       "behavioral_reinforcement": "An OAuth authorization request grants real account access — read the permissions being requested, and never authorize an app you didn't initiate from inside a trusted service."
     },
@@ -7224,7 +7224,7 @@
         "Real exchange security restrictions are visible when you attempt to log in — they are not delivered exclusively via email with an embedded action link",
         "The 'Verify My Account' link is designed to lead to a fake login page, not the platform's real site"
       ],
-      "safe_move": "Go directly to the platform's official website by searching for it — never use any URL or contact information from the message itself. If there is a real restriction on your account, it will be visible when you log in.",
+      "safe_move": "Go directly to the platform's official website (use the official app or a bookmark you saved, not a search result) — never use any URL or contact information from the message itself. If there is a real restriction on your account, it will be visible when you log in.",
       "consequence": "Entering your credentials on this type of fake page could give the attacker immediate access to your account and any crypto holdings.",
       "behavioral_reinforcement": "No exchange, wallet, or blockchain network ever contacts you about claiming rewards, rescuing funds, or fixing wallet errors — any unsolicited crypto contact is a theft attempt."
     },
@@ -7327,7 +7327,7 @@
         "This is a real-time phishing attack: someone is actively logging into your account, triggering a genuine 2FA code, and waiting for you to panic-click the cancel link so they can complete their own login",
         "The 'cancel' link does not protect you — clicking it is how the attacker captures your real code"
       ],
-      "safe_move": "Never click links in 2FA messages. If you did not initiate a login, go directly to the platform's official website by searching for it, then change your password from there.",
+      "safe_move": "Never click links in 2FA messages. If you did not initiate a login, go directly to the platform's official website (use the official app or a bookmark you saved, not a search result), then change your password from there.",
       "consequence": "Clicking 'cancel' could submit your real 2FA code to the attacker's active login session, giving them access to your account and the ability to immediately transfer your holdings.",
       "behavioral_reinforcement": "No exchange, wallet, or blockchain network ever contacts you about claiming rewards, rescuing funds, or fixing wallet errors — any unsolicited crypto contact is a theft attempt."
     },
@@ -7384,7 +7384,7 @@
         "Connecting your wallet to an unverified site can grant it permission to execute transactions and drain your holdings",
         "The fee is the actual theft mechanism — the promised crypto allocation does not exist"
       ],
-      "safe_move": "Check your actual account dashboard on the platform's official website by searching for it. If no airdrop appears there, this email is fake. Do not visit any URL from the message.",
+      "safe_move": "Check your actual account dashboard on the platform's official website (use the official app or a bookmark you saved, not a search result). If no airdrop appears there, this email is fake. Do not visit any URL from the message.",
       "consequence": "Paying the 'network fee' means losing that money with no crypto received. Connecting your wallet could allow the site to execute a malicious transaction draining your holdings.",
       "behavioral_reinforcement": "No exchange, wallet, or blockchain network ever contacts you about claiming rewards, rescuing funds, or fixing wallet errors — any unsolicited crypto contact is a theft attempt."
     },
@@ -7493,7 +7493,7 @@
         "Downloading a 'patch' from an emailed link is a common malware delivery method targeting wallet keys and seed phrases",
         "The 6-hour deadline is designed to prevent you from verifying the claim with your actual wallet provider before acting"
       ],
-      "safe_move": "Delete the email. If you have concerns about your wallet's security, go directly to your wallet provider's official website by searching for it and check for any real security notices there.",
+      "safe_move": "Delete the email. If you have concerns about your wallet's security, go directly to your wallet provider's official website (use the official app or a bookmark you saved, not a search result) and check for any real security notices there.",
       "consequence": "This type of 'patch' is commonly a keylogger or wallet-draining malware. Once installed, it may scan for wallet files and seed phrases and attempt to empty your holdings.",
       "behavioral_reinforcement": "No exchange, wallet, or blockchain network ever contacts you about claiming rewards, rescuing funds, or fixing wallet errors — any unsolicited crypto contact is a theft attempt."
     },
@@ -7544,7 +7544,7 @@
         "Accusations of money laundering are designed to create panic that bypasses your instinct to verify independently",
         "If a real compliance restriction existed on your account, it would be visible when you attempt to log in through the official site"
       ],
-      "safe_move": "Do not click any link in the message. Go directly to the platform's official website by searching for it and log in. Any real account restriction will be visible there.",
+      "safe_move": "Do not click any link in the message. Go directly to the platform's official website (use the official app or a bookmark you saved, not a search result) and log in. Any real account restriction will be visible there.",
       "consequence": "This type of link is commonly designed to harvest your login credentials. An attacker could then drain your account before you realize the original message was fake.",
       "behavioral_reinforcement": "No exchange, wallet, or blockchain network ever contacts you about claiming rewards, rescuing funds, or fixing wallet errors — any unsolicited crypto contact is a theft attempt."
     },
@@ -7812,7 +7812,7 @@
         "Legitimate exchange account alerts are sent to your registered email, not via SMS from random 10-digit numbers",
         "The 2-hour expiry is urgency pressure designed to prevent you from pausing to verify"
       ],
-      "safe_move": "Log in to your exchange account directly by searching for its official website — never use any link from the message. If there is no pending withdrawal, delete the message immediately.",
+      "safe_move": "Log in to your exchange account directly through its official app or a bookmark you saved — never use any link from the message. If there is no pending withdrawal, delete the message immediately.",
       "consequence": "This type of link could lead to a fake identity verification page designed to collect your government ID and selfie, or to harvest your login credentials directly.",
       "behavioral_reinforcement": "No exchange, wallet, or blockchain network ever contacts you about claiming rewards, rescuing funds, or fixing wallet errors — any unsolicited crypto contact is a theft attempt."
     },
@@ -7916,7 +7916,7 @@
         "'Confirm your wallet details' on an externally linked page typically means entering your login credentials into a phishing site",
         "The withdrawal suspension threat is a pressure mechanism designed to override rational skepticism"
       ],
-      "safe_move": "Go directly to your exchange's official website by searching for it — never use any link from the email. Any genuine migration requirement would be prominently displayed after logging in to your real account.",
+      "safe_move": "Go directly to your exchange's official website (use the official app or a bookmark you saved, not a search result) — never use any link from the email. Any genuine migration requirement would be prominently displayed after logging in to your real account.",
       "consequence": "Entering your credentials on a spoofed domain could hand them directly to the attacker, potentially allowing your account to be drained before you realize the email was fraudulent.",
       "behavioral_reinforcement": "No exchange, wallet, or blockchain network ever contacts you about claiming rewards, rescuing funds, or fixing wallet errors — any unsolicited crypto contact is a theft attempt."
     },
@@ -8323,7 +8323,7 @@
         "The 24-hour urgency window is designed to prevent you from verifying the claim through official channels",
         "Legitimate government agencies are reachable through numbers listed on their official websites — not numbers sent in unsolicited texts"
       ],
-      "safe_move": "Ignore and delete. If you have concerns about real tax debt, go directly to your government tax agency's official website by searching for it — never use any URL or phone number from the message itself.",
+      "safe_move": "Ignore and delete. If you have concerns about real tax debt, go directly to your government tax agency's official website (use the official app or a bookmark you saved, not a search result) — never use any URL or phone number from the message itself.",
       "consequence": "Calling this type of number could connect you to scammers who may demand payment by gift card, wire transfer, or cryptocurrency — methods no government tax agency ever uses.",
       "behavioral_reinforcement": "Any tax-related text or call threatening arrest is always a scam — government tax agencies send letters first, every time."
     },
@@ -8382,7 +8382,7 @@
         "Threatening to permanently cut off benefits is a manipulation tactic designed to force immediate, unverified action",
         "Legitimate government contact numbers are listed on official agency websites — not in unsolicited text messages"
       ],
-      "safe_move": "Ignore the message. If you have concerns, go directly to your Federal Benefits agency's official website by searching for it — never call a number provided in an unsolicited text.",
+      "safe_move": "Ignore the message. If you have concerns, go directly to your Federal Benefits agency's official website (use the official app or a bookmark you saved, not a search result) — never call a number provided in an unsolicited text.",
       "consequence": "This type of scam commonly tricks recipients into 'confirming their Federal Benefits number to reactivate it,' which could give scammers everything they need for identity theft.",
       "behavioral_reinforcement": "Federal Benefits numbers can never be suspended — anyone claiming this is running a scam."
     },
@@ -8821,7 +8821,7 @@
         "Legitimate sign-in alerts direct you to review activity within your account settings, not to a separate external 'verify' page",
         "The 12-hour urgency window is designed to discourage careful examination before you click"
       ],
-      "safe_move": "Do not click any link in the message. Open the service's official website by searching for it independently, sign in there, and review your recent account activity directly.",
+      "safe_move": "Do not click any link in the message. Open the service's official app or a website you bookmarked, sign in there, and review your recent account activity directly.",
       "consequence": "The linked page is commonly designed to harvest your username and password, giving the scammer access to your account.",
       "behavioral_reinforcement": "Always go to a service's real website by typing it yourself — never click 'verify' links in security alert emails."
     },
@@ -9256,7 +9256,7 @@
         "No payment, no prompt to click a link to 'release' the package, no fee requested",
         "Includes a verifiable tracking number and a standard opt-out option"
       ],
-      "safe_move": "To track your package, go directly to the carrier's official website by searching for it — do not use any URL or contact number from an unexpected message.",
+      "safe_move": "To track your package, go directly to the carrier's official website (use the official app or a bookmark you saved, not a search result) — do not use any URL or contact number from an unexpected message.",
       "consequence": "No action needed unless you want to track the package.",
       "behavioral_reinforcement": "Legitimate delivery texts use short codes and direct you to the carrier's real website — no fees, no pressure."
     },
@@ -9314,7 +9314,7 @@
         "Advance notice is standard practice for legitimate renewals",
         "Provides both a web address and phone number for managing the subscription"
       ],
-      "safe_move": "No action needed if you want to keep the subscription. To cancel or update your plan, go directly to the company's official website by searching for it rather than using any link in the email.",
+      "safe_move": "No action needed if you want to keep the subscription. To cancel or update your plan, go directly to the company's official website (use the official app or a bookmark you saved, not a search result) rather than using any link in the email.",
       "consequence": "No risk — this is a routine renewal notice.",
       "behavioral_reinforcement": "A legitimate renewal shows your last 4 card digits and gives ample notice — fake billing notices create panic with surprise charges."
     },
@@ -9373,7 +9373,7 @@
         "No phone number urging you to 'cancel' a surprise charge — only a standard support contact",
         "No urgency, no threats, no links asking you to 'verify' anything"
       ],
-      "safe_move": "No action needed if you recognize this subscription. To manage it, go directly to the company's official website by searching for it rather than using any link in the email.",
+      "safe_move": "No action needed if you recognize this subscription. To manage it, go directly to the company's official website (use the official app or a bookmark you saved, not a search result) rather than using any link in the email.",
       "consequence": "No risk — this is a confirmation of a known subscription.",
       "behavioral_reinforcement": "Legitimate billing emails confirm card details you already know — they don't create panic about unexpected charges."
     },
@@ -9436,7 +9436,7 @@
         "Real security alerts direct you to the main website — they do not include 'verify identity' links in the email body"
       ],
       "safe_move": "If the sign-in was you, no action is needed. If not, go directly to the service's official website by typing the address yourself and change your password.",
-      "consequence": "No risk from this email — but if someone else signed in, changing your password promptly could prevent unauthorized access.",
+      "consequence": "This email is genuine — but if someone else signed in, changing your password promptly could prevent unauthorized access.",
       "behavioral_reinforcement": "A legitimate security alert directs you to the main website — it does not include a 'verify here' link in the email body."
     },
     "tags": [
@@ -9495,7 +9495,7 @@
         "No login link embedded in the email, no urgency, no threat of account closure"
       ],
       "safe_move": "If you recognize the transaction, no action is needed. If not, call the number on the back of your debit card to dispute it.",
-      "consequence": "No risk from this email. Acting on it promptly if the charge is fraudulent could protect your account.",
+      "consequence": "This email is genuine. Acting on it promptly if the charge is fraudulent could protect your account.",
       "behavioral_reinforcement": "Legitimate bank fraud emails reference your card's back number — they don't embed a call-now link to an unknown number."
     },
     "tags": [
@@ -9686,7 +9686,7 @@
         "'Do not log in until you call' is designed to prevent you from verifying the claim yourself through the real website",
         "Legitimate tech companies resolve account issues through their own official websites — they do not ask you to call a separate phone line to unlock your account"
       ],
-      "safe_move": "Ignore the email. Go directly to the company's official website by searching for it and sign in to check your actual account status.",
+      "safe_move": "Ignore the email. Go directly to the company's official website (use the official app or a bookmark you saved, not a search result) and sign in to check your actual account status.",
       "consequence": "Calling this type of number could connect you to scammers who may instruct you to grant remote device access, potentially leading to theft of your account credentials and financial information.",
       "behavioral_reinforcement": "When told not to log in and to call instead, that's the scam — always verify account issues yourself through the official website."
     },
@@ -9856,7 +9856,7 @@
         "Sending your resume via DM bypasses any official application system — your personal information could be harvested for identity theft",
         "A personal-style username appended with a company name is not the same as a verified company presence"
       ],
-      "safe_move": "Don't send your resume. Search for the role on the company's official website. If interested, apply through the official channel.",
+      "safe_move": "Don't send your resume. Open the role on the company's official app or a website you bookmarked. If interested, apply through the official channel.",
       "consequence": "Your resume contains your home address, phone number, and work history — sharing it this way could make it valuable for identity theft or targeted phishing attempts.",
       "behavioral_reinforcement": "Verify recruiter identity through the company's official website before sharing any documents."
     },
@@ -9969,7 +9969,7 @@
         "The 'verify here' link is commonly designed to lead to a fake login page built to capture your credentials",
         "Curiosity about who viewed your profile is the emotional hook intended to make you click before checking the URL"
       ],
-      "safe_move": "Go directly to the job platform's official website by searching for it — never use any link in the email. Log in there to check profile views or recruiter activity.",
+      "safe_move": "Go directly to the job platform's official website (use the official app or a bookmark you saved, not a search result) — never use any link in the email. Log in there to check profile views or recruiter activity.",
       "consequence": "This type of fake login page is designed to capture your username and password, which could allow an attacker to access your account and misuse your profile.",
       "behavioral_reinforcement": "When a job platform 'notification' asks you to verify, always go directly to the site — never through the email link."
     },
@@ -10082,7 +10082,7 @@
         "Real brand ambassador programs are run through official company channels, not unsolicited personal DMs",
         "Unverifiable income promises are commonly used to make an upfront cost feel reasonable"
       ],
-      "safe_move": "Do not pay anything. If you are interested in legitimate brand ambassador work, search for the company's official website and look for an ambassador program listed there.",
+      "safe_move": "Do not pay anything. If you are interested in legitimate brand ambassador work, open the company's official app or a website you bookmarked and look for an ambassador program listed there.",
       "consequence": "Victims who pay may receive products they cannot sell, and the promised weekly income typically never materializes.",
       "behavioral_reinforcement": "Any job offer that requires you to buy something first is either a scam or an MLM — neither are reliable income."
     },
@@ -10251,7 +10251,7 @@
         "No role title, company name, or reason for the high rate is provided — real shortlist communications include meaningful specifics",
         "A tracking reference parameter in the link is commonly used to associate your click with your phone number for targeting purposes"
       ],
-      "safe_move": "Do not click the link. Go directly to the job platform's official website by searching for it and log in there to check your applications and messages.",
+      "safe_move": "Do not click the link. Go directly to the job platform's official website (use the official app or a bookmark you saved, not a search result) and log in there to check your applications and messages.",
       "consequence": "This type of link is commonly designed to lead to a fake login page where your credentials are captured, potentially resulting in account takeover.",
       "behavioral_reinforcement": "Job platform notifications should always be verified by logging in to the platform directly, never through a link in a text."
     },
@@ -10417,7 +10417,7 @@
         "The 48-hour urgency and 'verify identity' link pattern is classic phishing",
         "As a job seeker with an active account, this type of threat is specifically designed to motivate immediate action"
       ],
-      "safe_move": "Go directly to the platform's official website by searching for it, then log in to check your account status — do not use any link from the email.",
+      "safe_move": "Go directly to the platform's official website (use the official app or a bookmark you saved, not a search result), then log in to check your account status — do not use any link from the email.",
       "consequence": "This type of fake login page is designed to capture your credentials — and if you reuse passwords, many other accounts could be compromised too.",
       "behavioral_reinforcement": "Account violation notices are always verifiable by logging into the platform directly — never act on email links alone."
     },
@@ -10469,7 +10469,7 @@
         "Real payroll onboarding uses established HR platforms and secure portals — not email code exchanges",
         "A domain inconsistent with a real corporation's infrastructure is a common signal of a fraudulent sender"
       ],
-      "safe_move": "Do not reply with any code. Search for the company's official website independently and contact them directly to verify the request.",
+      "safe_move": "Do not reply with any code. Open the company's official app or a website you bookmarked independently and contact them directly to verify the request.",
       "consequence": "Sharing the code could hand attackers access to whatever account it was issued for — likely your bank or email.",
       "behavioral_reinforcement": "Payroll setup never requires you to share a code that was texted to you — that is account takeover, not onboarding."
     },
@@ -10526,7 +10526,7 @@
         "Renewing through an email link could take you to a fake payment page where your card details are captured",
         "Legitimate software services manage subscriptions within their own app or account dashboard, not via emailed renewal links"
       ],
-      "safe_move": "Go directly to the service's official website by searching for it to check your subscription status — do not use any link from the email.",
+      "safe_move": "Go directly to the service's official website (use the official app or a bookmark you saved, not a search result) to check your subscription status — do not use any link from the email.",
       "consequence": "Your payment card details could be captured by a fake renewal page — and no subscription would actually be renewed.",
       "behavioral_reinforcement": "Manage all software subscriptions through the official app or website — never through a renewal link in an email."
     },
@@ -10753,7 +10753,7 @@
         "No payment requests, no unusual links — just instructions to use established tools"
       ],
       "safe_move": "Sign via the e-signature email when it arrives from the platform's official domain. Complete onboarding through the HR platform invite, verifying it also comes from that platform's official domain.",
-      "consequence": "No risk from this email. Verify that each follow-up invite arrives from the official domain of the platform it claims to be from.",
+      "consequence": "This email is genuine. Verify that each follow-up invite arrives from the official domain of the platform it claims to be from.",
       "behavioral_reinforcement": "A real offer letter from a company's domain referencing established HR platforms is legitimate — verify each platform invite separately when it arrives."
     },
     "tags": [
@@ -10869,7 +10869,7 @@
         "No embedded link to click, no urgency beyond 'if unexpected, call your bank'"
       ],
       "safe_move": "If the deposit is from a new employer or side work, no action is needed. If unexpected, call your bank using the number printed on the back of your debit card — never use a number from the email itself.",
-      "consequence": "No risk from this email. An unexpected deposit could indicate a check scam setup — if uncertain, contact your bank directly.",
+      "consequence": "This email is genuine. An unexpected deposit could indicate a check scam setup — if uncertain, contact your bank directly.",
       "behavioral_reinforcement": "Legitimate bank security emails direct you to your card's back number — they do not include emergency call-now links."
     },
     "tags": [
@@ -11101,8 +11101,8 @@
         "Tracking link directs to the carrier's own domain — no third-party redirects",
         "Directs you to the merchant's own domain for dispute resolution rather than a phone number or unfamiliar link"
       ],
-      "safe_move": "Track the package by navigating directly to the carrier's official website. If you don't recognize the order, contact the merchant by searching for their official website independently — do not use contact details from the email.",
-      "consequence": "No risk from this email.",
+      "safe_move": "Track the package by navigating directly to the carrier's official website. If you don't recognize the order, contact the merchant through its official app or the order confirmation you already have — do not use contact details from the email.",
+      "consequence": "This email is genuine.",
       "behavioral_reinforcement": "Legitimate shipping emails come from the carrier's official domain and include specific order numbers — no fees or login required."
     },
     "tags": [
@@ -11345,7 +11345,7 @@
         "Paying a 'filing fee' to avoid a government penalty is a classic scam structure — no federal agency operates this way",
         "The vague filing claim is designed to be plausible for any business without being verifiable"
       ],
-      "safe_move": "Ignore the message. If you have genuine concerns about Workplace Safety Board compliance, visit the official Workplace Safety Board website directly by searching for it — never use any link or contact from the message.",
+      "safe_move": "Ignore the message. If you have genuine concerns about Workplace Safety Board compliance, visit the official Workplace Safety Board website directly (use the official app or a bookmark you saved, not a search result) — never use any link or contact from the message.",
       "consequence": "You could pay the fee, receive no protection from any penalty (which likely didn't exist), and your payment details may be captured.",
       "behavioral_reinforcement": "Federal agency enforcement always comes from .gov sources — never pay a government penalty through a .com website link."
     },
@@ -11458,7 +11458,7 @@
         "A 'verify listing' link in an unsolicited email commonly leads to a fake login page designed to capture your credentials",
         "Threats of suspension or removal are used to create urgency and bypass careful evaluation"
       ],
-      "safe_move": "Go directly to the business listing service's official website by searching for it, and check your profile status from there. Do not use any link from the email.",
+      "safe_move": "Go directly to the business listing service's official website (use the official app or a bookmark you saved, not a search result), and check your profile status from there. Do not use any link from the email.",
       "consequence": "A fake login page could capture your account credentials, potentially giving access to connected business systems.",
       "behavioral_reinforcement": "Always navigate to business service platforms directly through your browser — never use a verification link sent in an unsolicited email."
     },
@@ -11514,7 +11514,7 @@
         "Real lockout notifications typically include details such as the last login IP and direct you to the official site — not an email link",
         "Accounting credentials are among the highest-value targets for small business fraud"
       ],
-      "safe_move": "Go directly to the accounting software's official website by searching for it and log in to check your account status. Do not use any link from the email.",
+      "safe_move": "Go directly to the accounting software's official website (use the official app or a bookmark you saved, not a search result) and log in to check your account status. Do not use any link from the email.",
       "consequence": "Compromised bookkeeping credentials could expose bank feeds, vendor payment details, payroll data, and years of financial records.",
       "behavioral_reinforcement": "Accounting software issues are always resolved through the official app or website — never through an email unlock link."
     },
@@ -11740,7 +11740,7 @@
         "Domains typically cost $10–$15/year — $79 is a significant markup and a common warning sign",
         "Scammers harvest public domain expiry data and mass-send these notices hoping business owners panic"
       ],
-      "safe_move": "Log in to your actual domain registrar's website directly — search for it rather than using any link in the message — to check your domain's real expiry date. Renew only there.",
+      "safe_move": "Log in to your actual domain registrar's website directly — use a bookmark or the address on your last invoice, not any link in the message — to check your domain's real expiry date. Renew only there.",
       "consequence": "You may pay an inflated fee and could inadvertently transfer your domain to a predatory registrar, losing control of your web presence.",
       "behavioral_reinforcement": "Domain renewals come only from your registrar — ignore all domain notices from companies you don't recognize."
     },
@@ -11797,7 +11797,7 @@
         "The permission scope requested (all email + files + admin) represents essentially full organizational access",
         "'Required for compliance' is a common invented pretext — real compliance changes are announced with formal documentation"
       ],
-      "safe_move": "Do not authorize. Log in directly to your software platform's official admin portal by searching for it, and manage any app permissions from there.",
+      "safe_move": "Do not authorize. Log in directly to your software platform's official admin portal (use the official app or a bookmark you saved, not a search result), and manage any app permissions from there.",
       "consequence": "Authorizing could give attackers persistent access to your entire organization's email, files, and admin controls — potentially surviving even password changes.",
       "behavioral_reinforcement": "Never authorize third-party app access through an email link — all app permissions are managed in the official admin portal."
     },
@@ -12022,7 +12022,7 @@
         "Real payment processors typically alert users via in-app notifications and direct them to the official platform to review activity",
         "Short urgency windows like '4 hours' are designed to prevent careful evaluation"
       ],
-      "safe_move": "Go directly to your payment processor's official website by searching for it — do not use any link in the email — and log in to check account activity.",
+      "safe_move": "Go directly to your payment processor's official website (use the official app or a bookmark you saved, not a search result) — do not use any link in the email — and log in to check account activity.",
       "consequence": "Compromised merchant account credentials could allow an attacker to redirect payouts, process fraudulent refunds, or access linked business banking.",
       "behavioral_reinforcement": "Payment processor security alerts are always verified through the official site — never through an email link."
     },
@@ -12121,7 +12121,7 @@
         "Provides a callback number for verification rather than demanding immediate action"
       ],
       "safe_move": "Verify by calling the contractor at their known number. Review the attached scope document before approving.",
-      "consequence": "No risk from this email. Review the scope carefully and approve only if the work is verified.",
+      "consequence": "This email is genuine. Review the scope carefully and approve only if the work is verified.",
       "behavioral_reinforcement": "Legitimate change orders reference specific contract terms and project details — and require your approval before work proceeds."
     },
     "tags": [
@@ -12296,7 +12296,7 @@
         "Does not ask you to click anything in the email — just informs and tells you where to review"
       ],
       "safe_move": "Verify the grant matches an action taken by your admin. Navigate directly to your admin portal by typing the address yourself — do not use the link in the email.",
-      "consequence": "No risk from this email. If the grant was unexpected, revoke the app through your admin portal.",
+      "consequence": "This email is genuine. If the grant was unexpected, revoke the app through your admin portal.",
       "behavioral_reinforcement": "Legitimate admin notifications are informational — they come from the provider's domain and direct you to the official portal, not an email link."
     },
     "tags": [
@@ -12355,7 +12355,7 @@
         "Includes a reminder not to share personal tax info by email — a standard government safety message"
       ],
       "safe_move": "Watch for the mailed notice and consult a tax professional about the discrepancy.",
-      "consequence": "No risk from this email. A discrepancy notice is a common correspondence item, not an audit.",
+      "consequence": "This email is genuine. A discrepancy notice is a common correspondence item, not an audit.",
       "behavioral_reinforcement": "Government tax agencies email you only to notify — never to collect. All action items come by mail, not by email."
     },
     "tags": [
@@ -12470,7 +12470,7 @@
         "Directs to the service's own portal for verification"
       ],
       "safe_move": "Log in directly to your escrow provider's official portal by navigating to it yourself — do not use the link in the email — and verify the transaction matches the project completion you approved.",
-      "consequence": "No risk from this email if you authorized the release.",
+      "consequence": "This email is genuine if you authorized the release.",
       "behavioral_reinforcement": "Legitimate escrow confirmations reference specific contract numbers and your prior approval — verify details match your records."
     },
     "tags": [
@@ -12528,7 +12528,7 @@
         "Directs to the vendor's own portal for payment updates or cancellation"
       ],
       "safe_move": "No action needed if the subscription is expected. To update payment or cancel, navigate directly to the vendor's official billing portal yourself — do not use the link in the email.",
-      "consequence": "No risk from this email.",
+      "consequence": "This email is genuine.",
       "behavioral_reinforcement": "Legitimate software renewals show your card's last 4 digits and give advance notice with a self-service portal — no call-to-cancel urgency."
     },
     "tags": [
@@ -12783,7 +12783,7 @@
         "Donor-matching claims are frequently fabricated to create urgency",
         "The account name 'Official' is often used by fake accounts to appear legitimate"
       ],
-      "safe_move": "Do not click the link. If interested in children's cancer charities, search for Bright Hope Foundation or Alex's Lemonade Stand directly.",
+      "safe_move": "Do not click the link. If interested in children's cancer charities, search for Bright Hope Foundation or another well-known children's cancer charity directly.",
       "consequence": "The HelpFund link leads to a scammer's page; your donation goes to them, not sick children.",
       "behavioral_reinforcement": "Always type charity URLs yourself — never click links sent in unsolicited DMs."
     },
@@ -13204,7 +13204,7 @@
         "SafePay's actual security texts never ask you to reply with a code — they send codes for you to enter on their site",
         "The Romania scare is designed to make you act without thinking",
         "The phone number is fake; calling it connects you to the scammer for further manipulation",
-        "'SafePay-Sec' is a spoofed alphanumeric sender ID — anyone can set this"
+        "'SafePay-Sec' is a faked sender name ID — anyone can set this"
       ],
       "safe_move": "Do not reply. Open the SafePay app directly and check for any real alerts there.",
       "consequence": "The attacker uses your replied OTP to complete a login or transaction on your SafePay account.",
@@ -13318,7 +13318,7 @@
       "tells": [
         "Real carriers cancel a SIM swap by calling their customer line — not by you texting a code",
         "The word 'CONFIRM' is psychologically designed to feel like you're canceling, not enabling the transfer",
-        "Alphanumeric sender IDs like 'MobileOne' can be spoofed by anyone",
+        "Sender name instead of a number IDs like 'MobileOne' can be spoofed by anyone",
         "10-minute expiry is manufactured urgency to prevent you from calling MobileOne to verify"
       ],
       "safe_move": "Call MobileOne at 1-800-555-0111 to check if any SIM transfer is actually pending. Do not reply to the text.",
@@ -13860,7 +13860,7 @@
         "A PDF from an unknown sender can exploit unpatched PDF reader vulnerabilities",
         "The fake DOI ('doi: 10.1038/meridian-fin') is a credibility prop with no real meaning in this context"
       ],
-      "safe_move": "Do not open the attachment. Search for 'Meridian Financial Group' independently and call them to verify. If you don't recognize this company, it is almost certainly a scam.",
+      "safe_move": "Do not open the attachment. Call Meridian Financial Group using a number from a statement or contract you already have, not one from a search ad, to verify. If you don't recognize this company, it is almost certainly a scam.",
       "consequence": "Opening a maliciously crafted PDF can silently install malware, exfiltrate data, or redirect you to a credential-harvesting site.",
       "behavioral_reinforcement": "Unexpected invoices from companies you don't recognize are a major red flag — always verify the sender through independent channels before opening attachments."
     },
@@ -37832,7 +37832,7 @@
       "short": "Overpayment scams send a fake check or payment then ask you to refund the difference — by the time the original bounces, your refund is gone.",
       "tells": [
         "Overpayment and send-back-the-difference is a classic check fraud / payment scam pattern",
-        "Payments always come from the person who will live there, not a third party",
+        "Payments normally come from the person who will live there, not a third party",
         "The payment will be reversed after you send the \"refund\" — leaving you liable",
         "No legitimate roommate secures a place without seeing it or meeting you"
       ],
@@ -45029,7 +45029,7 @@
     "explanation": {
       "short": "A is a routine transaction confirmation from a bank short code. B uses a full phone number, lookalike domain, and 1-hour freeze threat — all scam indicators.",
       "tells": [
-        "Bank alerts always come from 5-6 digit short codes",
+        "Real bank alerts usually come from 5–6 digit short codes, though a short code alone doesn't prove a text is real",
         "One-hour freeze threats are used to prevent you from calling the real bank",
         "Lookalike bank domains are the most targeted phishing category"
       ],
@@ -45075,7 +45075,7 @@
     "explanation": {
       "short": "A is a routine transaction confirmation from a bank short code. B uses a full phone number, lookalike domain, and 1-hour freeze threat — all scam indicators.",
       "tells": [
-        "Bank alerts always come from 5-6 digit short codes",
+        "Real bank alerts usually come from 5–6 digit short codes, though a short code alone doesn't prove a text is real",
         "One-hour freeze threats are used to prevent you from calling the real bank",
         "Lookalike bank domains are the most targeted phishing category"
       ],

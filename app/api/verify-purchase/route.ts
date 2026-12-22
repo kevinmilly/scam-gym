@@ -1,18 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHmac } from "crypto";
+import { initializeApp, getApps, cert } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 
-// Verify a Stripe purchase by customer email and return a signed unlock token.
+// Verify a Stripe purchase for the signed-in user's Google email and return a signed unlock token.
+// The email comes from a verified Firebase ID token, never from the request body, so nobody can
+// unlock Pro (or learn whether someone bought it) by typing another person's email.
 // Set STRIPE_SECRET_KEY and PREMIUM_TOKEN_SECRET in your environment variables.
-// ADMIN_EMAILS (comma-separated) grants premium without a Stripe purchase.
-
-const DEFAULT_ADMIN_EMAILS = ["kevinmilly@gmail.com"];
+// ADMIN_EMAILS (comma-separated, env only) grants premium without a Stripe purchase.
 
 function getAdminEmails(): string[] {
-  const fromEnv = (process.env.ADMIN_EMAILS || "")
+  return (process.env.ADMIN_EMAILS || "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
-  return fromEnv.length > 0 ? fromEnv : DEFAULT_ADMIN_EMAILS;
+}
+
+function getAdminAuth() {
+  if (!getApps().length) {
+    initializeApp({
+      credential: cert({
+        projectId: process.env.FIREBASE_PROJECT_ID,
+        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+        privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+      }),
+    });
+  }
+  return getAuth();
 }
 
 function signToken(payload: string, secret: string): string {
@@ -21,10 +35,21 @@ function signToken(payload: string, secret: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const { email } = await req.json();
+  const { idToken } = await req.json().catch(() => ({}));
 
-  if (!email || typeof email !== "string") {
-    return NextResponse.json({ error: "Email is required." }, { status: 400 });
+  if (!idToken || typeof idToken !== "string") {
+    return NextResponse.json({ error: "Sign in with Google to restore a purchase." }, { status: 401 });
+  }
+
+  let email: string;
+  try {
+    const decoded = await getAdminAuth().verifyIdToken(idToken);
+    if (!decoded.email || decoded.email_verified === false) {
+      return NextResponse.json({ error: "Your Google account has no verified email." }, { status: 401 });
+    }
+    email = decoded.email;
+  } catch {
+    return NextResponse.json({ error: "Your sign-in has expired. Sign in again and retry." }, { status: 401 });
   }
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
@@ -86,7 +111,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       verified: false,
-      message: "No purchase found for this email. Make sure you use the same email you paid with.",
+      message: "No website purchase found for this Google account. If you paid with a different email, contact kevincoder@protonmail.com.",
     });
   } catch {
     return NextResponse.json(

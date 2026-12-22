@@ -27,7 +27,8 @@ export function calibrationVerdict(
   isCorrect: boolean
 ): CalibrationVerdict {
   if (isCorrect) {
-    return confidence >= 85 ? "well-calibrated" : "cautious-win";
+    // "Pretty sure" (70%) and up counts as knowing it; only 50–60% is "unsure".
+    return confidence >= 70 ? "well-calibrated" : "cautious-win";
   } else {
     return confidence >= 70 ? "overconfident-miss" : "self-aware-miss";
   }

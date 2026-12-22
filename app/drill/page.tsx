@@ -267,6 +267,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
 
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto px-4 py-5 pb-24 space-y-8">
+        <h1 className="sr-only">Practice round: is this message a scam or legit?</h1>
         {/* Scenario framing + training notice, merged into one slim card so the message sits higher */}
         <div
           className="px-3 py-2.5 rounded-xl"
@@ -274,7 +275,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
         >
           <p className="flex items-start gap-2 text-sm">
             <Inbox size={16} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden="true" />
-            <span>{currentDrill.framing ?? "This just hit your inbox. Scam or legit?"}</span>
+            <span>{currentDrill.framing ?? ({ sms: "This text just came in.", email: "This just hit your inbox.", dm: "This message just came in.", phone: "You just got this call." } as const)[currentDrill.channel] + " Scam or legit?"}</span>
           </p>
           {!bannerHidden && (
             <p className="flex items-center gap-2 text-xs mt-1.5 pt-1.5 border-t" style={{ borderColor: "var(--border)" }}>
@@ -443,7 +444,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
           className="w-full py-4 rounded-full font-display font-extrabold text-lg transition-all active:scale-95"
           style={{
             background: canSubmit ? "var(--signature)" : "var(--surface-2)",
-            color: canSubmit ? "#fff" : "var(--text-muted)",
+            color: canSubmit ? "var(--on-signature)" : "var(--text-muted)",
             cursor: canSubmit ? "pointer" : "not-allowed",
             boxShadow: canSubmit ? "0 8px 24px rgba(247,122,15,0.38)" : "none",
             letterSpacing: "-0.01em",

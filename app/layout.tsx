@@ -17,7 +17,7 @@ import InstallPrompt from "@/components/InstallPrompt";
 import BottomNav from "@/components/BottomNav";
 
 export const metadata: Metadata = {
-  title: "Scam Gym",
+  title: { default: "Scam Gym", template: "%s · Scam Gym" },
   description: "Train your brain to spot scams before they fool you.",
   manifest: "/manifest.json",
   icons: {

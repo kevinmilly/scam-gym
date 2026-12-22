@@ -88,23 +88,46 @@ export async function checkFirestorePremium(): Promise<boolean> {
   const snap = await getDoc(ref);
   if (!snap.exists() || !snap.data()?.premiumUnlockedAt) return false;
 
-  const email = auth.currentUser.email;
-  if (!email) return false;
+  const result = await requestWebPurchaseToken();
+  return result.ok;
+}
 
+/**
+ * Restore a website (Stripe) purchase for the signed-in Google account. Signs in first if needed.
+ * The server checks the Google-verified email, so a typed email is never trusted.
+ */
+export async function restoreWebPurchase(): Promise<{ ok: boolean; message?: string }> {
+  let user = getCurrentUser();
+  if (!user) {
+    try {
+      user = await signInWithGoogle();
+    } catch {
+      return { ok: false, message: "Sign-in was cancelled." };
+    }
+  }
+  if (!user) return { ok: false, message: "Sign in with Google to restore your purchase." };
+  return requestWebPurchaseToken();
+}
+
+async function requestWebPurchaseToken(): Promise<{ ok: boolean; message?: string }> {
+  const user = getCurrentUser();
+  if (!user) return { ok: false, message: "Sign in with Google to restore your purchase." };
   try {
+    const idToken = await user.getIdToken();
     const { apiUrl } = await import("@/lib/apiBase");
     const res = await fetch(apiUrl("/api/verify-purchase"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ idToken }),
     });
     const data = await res.json();
     if (data.verified && data.token) {
       unlockPremiumWithToken(data.token);
-      return true;
+      return { ok: true };
     }
+    return { ok: false, message: data.message || data.error || "No purchase found for this Google account." };
   } catch {
     // Network or server error — leave local state alone
+    return { ok: false, message: "Could not connect. Check your internet and try again." };
   }
-  return false;
 }

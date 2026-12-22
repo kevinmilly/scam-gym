@@ -176,26 +176,14 @@ test.describe("Upgrade page", () => {
     ).toBeVisible();
   });
 
-  test("restore section expands and shows email input", async ({ page }) => {
+  test("restore section asks for Google sign-in, not a typed email", async ({ page }) => {
     await page.goto("/upgrade");
     await page.getByText(/Already purchased|Restore here/i).click();
+    // A typed email is never trusted: restore uses the Google-verified email.
+    await expect(page.getByPlaceholder(/your@email.com/i)).toHaveCount(0);
     await expect(
-      page.getByPlaceholder(/your@email.com/i)
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: /Restore/i })
-    ).toBeVisible();
-  });
-
-  test("restore button disabled until email entered", async ({ page }) => {
-    await page.goto("/upgrade");
-    await page.getByText(/Already purchased|Restore here/i).click();
-    const restoreBtn = page.getByRole("button", { name: /^Restore$/i });
-    await expect(restoreBtn).toBeDisabled();
-
-    // Enter email
-    await page.getByPlaceholder(/your@email.com/i).fill("test@example.com");
-    await expect(restoreBtn).not.toBeDisabled();
+      page.getByRole("button", { name: /Sign in with Google and restore/i })
+    ).toBeEnabled();
   });
 
   test("upgrade page shows Pro Active for premium user", async ({ page }) => {

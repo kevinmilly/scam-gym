@@ -1,4 +1,4 @@
-const CACHE_NAME = "scamgym-v2";
+const CACHE_NAME = "scamgym-v3";
 const OFFLINE_URL = "/offline";
 
 // Assets to precache on install
@@ -13,10 +13,17 @@ const PRECACHE_ASSETS = [
   "/icon.svg",
 ];
 
+// Practice pages, so an answer submitted offline still shows its result. Best effort: one missing page must not stop install.
+const PRACTICE_PAGES = ["/drill", "/result", "/session"];
+
 // Install: precache critical assets + offline page
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(PRECACHE_ASSETS).then(() =>
+        Promise.all(PRACTICE_PAGES.map((p) => cache.add(p).catch(() => null)))
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -48,7 +55,15 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match(OFFLINE_URL)))
+        .catch(() =>
+          caches.match(request, { ignoreSearch: true }).then((cached) => {
+            if (cached) return cached;
+            // "/result/" and "/result" are the same page.
+            const url = new URL(request.url);
+            const alt = url.pathname.endsWith("/") ? url.pathname.slice(0, -1) : url.pathname + "/";
+            return caches.match(alt).then((c) => c || caches.match(OFFLINE_URL));
+          })
+        )
     );
     return;
   }

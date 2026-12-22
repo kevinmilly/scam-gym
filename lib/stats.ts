@@ -157,8 +157,37 @@ export function trickLabel(slug: string): string {
     .join(" ");
 }
 
+const FAMILY_LABELS: Record<string, string> = {
+  delivery_toll: "Delivery or toll",
+  bank_fraud_alert: "Bank alert",
+  account_verification: "Account check",
+  tech_support: "Tech support",
+  job_seeker: "Job offer",
+  invoice_vendor: "Invoice or bill",
+  romance_social: "Romance or friendship",
+  qr_code: "QR code",
+  marketplace: "Buying and selling online",
+  oauth_consent: "App access request",
+  crypto_wallet: "Crypto wallet",
+  government_impersonation: "Government",
+  subscription_renewal: "Subscription renewal",
+  otp_sim_swap: "Verification code",
+  credential_phishing: "Password or sign-in",
+  charity_fraud: "Charity",
+  malware_attachment: "Attachment",
+  payment_reversal: "Refund or overpayment",
+  rental_housing: "Rental housing",
+  package_delivery: "Package delivery",
+  deepfake_voice: "Cloned voice",
+  prize_lottery: "Prize or lottery",
+  ai_generated: "AI-written message",
+  crypto_investment: "Crypto investment",
+  fake_store: "Fake online store",
+};
+
 /** Format pattern_family slug to readable label */
 export function familyLabel(slug: string): string {
+  if (FAMILY_LABELS[slug]) return FAMILY_LABELS[slug];
   return slug
     .split("_")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))

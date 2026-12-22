@@ -29,7 +29,7 @@ export default function ScamOfWeekCard() {
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2">
         <Megaphone size={16} strokeWidth={1.75} aria-hidden="true" style={{ color: done ? "var(--success)" : "var(--signature)" }} />
-        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: done ? "var(--success)" : "var(--signature)" }}>
+        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: done ? "var(--success)" : "var(--signature-text)" }}>
           Scam of the week
         </span>
         <span className="text-xs" style={{ color: "var(--text-muted)" }}>

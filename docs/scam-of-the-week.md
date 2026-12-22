@@ -6,7 +6,7 @@ One drill a week based on a scam that is being reported right now, shown as a ca
 
 - The feed is `public/feed/scam-of-the-week.json`. Merging a change to `master` deploys it to
   `https://www.scamgym.com/feed/scam-of-the-week.json` (Vercel; CORS open for `/feed/*`).
-- The website reads it from its own origin. The Android app (1.0.13 and later) downloads it on Home,
+- The website reads it from its own origin. The Android app (1.0.12 and later) downloads it on Home,
   keeps the last good copy, and falls back to the copy bundled in the build. No user data is sent.
 - New weeks need **no Play release**. Past weeks can be moved into `data/drills.json` in a later release.
 - Code: `lib/scamOfWeek.ts` (loader), `components/ScamOfWeekCard.tsx` (Home card), result page shows the

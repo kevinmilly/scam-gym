@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { isPremium, unlockPremiumWithToken, PREMIUM_PRICE, PREMIUM_TAGLINE, PREMIUM_SUBTEXT, STRIPE_PAYMENT_URL } from "@/lib/premium";
 import { isNativeAndroid } from "@/lib/platform";
 import { purchasePremium, restorePurchases } from "@/lib/playBilling";
-import { apiUrl } from "@/lib/apiBase";
 import { track } from "@/lib/analytics";
 import { Search, TrendingUp, Cpu, Sparkles, ChevronRight, Check, Target, Zap, Bookmark, Flame } from "lucide-react";
 
@@ -36,7 +35,6 @@ export default function UpgradePage() {
   const [onAndroid, setOnAndroid] = useState(false);
 
   // Web-only restore (Stripe email lookup)
-  const [restoreEmail, setRestoreEmail] = useState("");
   const [restoreStatus, setRestoreStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [restoreMessage, setRestoreMessage] = useState("");
   const [showRestore, setShowRestore] = useState(false);
@@ -61,28 +59,17 @@ export default function UpgradePage() {
   }, []);
 
   async function handleRestore() {
-    if (!restoreEmail.trim()) return;
     setRestoreStatus("loading");
     setRestoreMessage("");
-    try {
-      const res = await fetch(apiUrl("/api/verify-purchase"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: restoreEmail.trim() }),
-      });
-      const data = await res.json();
-      if (data.verified && data.token) {
-        unlockPremiumWithToken(data.token);
-        setPremium(true);
-        setRestoreStatus("success");
-        setRestoreMessage("Premium restored! All features are now unlocked.");
-      } else {
-        setRestoreStatus("error");
-        setRestoreMessage(data.message || data.error || "No purchase found for this email.");
-      }
-    } catch {
+    const { restoreWebPurchase } = await import("@/lib/auth");
+    const result = await restoreWebPurchase();
+    if (result.ok) {
+      setPremium(true);
+      setRestoreStatus("success");
+      setRestoreMessage("Pro restored. All features are now unlocked.");
+    } else {
       setRestoreStatus("error");
-      setRestoreMessage("Could not connect. Check your internet and try again.");
+      setRestoreMessage(result.message ?? "No purchase found for this Google account.");
     }
   }
 
@@ -298,32 +285,15 @@ export default function UpgradePage() {
                       Restore your purchase
                     </p>
                     <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                      Enter the email you used when you paid. We&apos;ll verify your purchase and re-activate Pro on this device.
+                      Sign in with the Google account that has the email you paid with. We&apos;ll find your purchase and turn Pro back on for this device.
                     </p>
-                    <input
-                      type="email"
-                      placeholder="your@email.com…"
-                      autoComplete="email"
-                      spellCheck={false}
-                      value={restoreEmail}
-                      onChange={(e) => setRestoreEmail(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl text-sm border"
-                      style={{
-                        background: "var(--surface-2)",
-                        borderColor: "var(--border)",
-                        color: "var(--text)",
-                      }}
-                    />
                     <button
                       onClick={handleRestore}
-                      disabled={restoreStatus === "loading" || !restoreEmail.trim()}
-                      className="px-4 py-2 rounded-xl text-sm font-semibold transition-all active:scale-95"
-                      style={{
-                        background: restoreEmail.trim() ? "var(--accent)" : "var(--surface-2)",
-                        color: restoreEmail.trim() ? "var(--on-accent)" : "var(--text-muted)",
-                      }}
+                      disabled={restoreStatus === "loading"}
+                      className="px-4 py-2 min-h-11 rounded-xl text-sm font-semibold transition-all active:scale-95"
+                      style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                     >
-                      {restoreStatus === "loading" ? "Checking..." : "Restore"}
+                      {restoreStatus === "loading" ? "Checking…" : "Sign in with Google and restore"}
                     </button>
                     {restoreMessage && (
                       <p

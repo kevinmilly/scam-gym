@@ -146,7 +146,7 @@ export default function InstallPrompt() {
         </div>
         <button
           onClick={handleDismiss}
-          className="text-lg leading-none p-1"
+          className="text-lg leading-none min-h-11 min-w-11 inline-flex items-center justify-center -m-2"
           style={{ color: "var(--text-muted)" }}
           aria-label="Dismiss"
         >

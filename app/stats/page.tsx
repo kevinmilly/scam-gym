@@ -193,8 +193,10 @@ export default function StatsPage() {
 
       {/* Tab navigation */}
       <div
-        className="flex gap-1.5 px-4 py-2 border-b"
+        className="flex flex-wrap gap-1.5 px-4 py-2 border-b"
         style={{ borderColor: "var(--border)" }}
+        role="tablist"
+        aria-label="Progress sections"
       >
         {(["overview", "medals", "history"] as StatsTab[]).map((tab) => {
           const active = activeTab === tab;
@@ -203,7 +205,9 @@ export default function StatsPage() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className="px-4 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150"
+              role="tab"
+              aria-selected={active}
+              className="px-4 py-1.5 min-h-11 rounded-full text-xs font-semibold transition-colors duration-150"
               style={{
                 background: active ? "var(--accent)" : "var(--surface-2)",
                 color: active ? "var(--on-accent)" : "var(--text-muted)",

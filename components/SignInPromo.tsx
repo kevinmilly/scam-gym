@@ -102,7 +102,7 @@ export default function SignInPromo({ variant = "card" }: Props) {
           <button
             onClick={handleDismiss}
             aria-label="Dismiss"
-            className="p-1 rounded-md"
+            className="min-h-11 min-w-11 inline-flex items-center justify-center -my-2 -mr-2 rounded-md"
             style={{ color: "var(--text-subtle)" }}
           >
             <X size={14} strokeWidth={2} aria-hidden="true" />
@@ -123,7 +123,7 @@ export default function SignInPromo({ variant = "card" }: Props) {
       <button
         onClick={handleDismiss}
         aria-label="Dismiss"
-        className="absolute top-2 right-2 p-1.5 rounded-md"
+        className="absolute top-0 right-0 min-h-11 min-w-11 inline-flex items-center justify-center rounded-md"
         style={{ color: "var(--text-subtle)" }}
       >
         <X size={16} strokeWidth={2} aria-hidden="true" />

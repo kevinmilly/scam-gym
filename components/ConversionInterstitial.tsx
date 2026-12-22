@@ -63,7 +63,7 @@ export default function ConversionInterstitial({ totalAttempts, accuracy, onDism
       >
         {/* Dismiss button */}
         <div className="flex justify-end">
-          <button onClick={handleDismiss} aria-label="Close" style={{ color: "var(--text-muted)" }}>
+          <button onClick={handleDismiss} aria-label="Close" className="min-h-11 min-w-11 inline-flex items-center justify-center -mr-3 -mt-3 rounded-full" style={{ color: "var(--text-muted)" }}>
             <X size={20} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>

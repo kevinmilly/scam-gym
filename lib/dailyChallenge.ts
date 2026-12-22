@@ -1,4 +1,5 @@
 import type { Drill } from "./types";
+import { localDateStr } from "./localDate";
 
 const CHALLENGE_KEY = "scamgym_daily_challenge";
 
@@ -9,7 +10,7 @@ type ChallengeData = {
 };
 
 function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return localDateStr();
 }
 
 /** Deterministic pseudo-random number from a seed string. */

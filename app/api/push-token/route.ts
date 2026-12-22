@@ -33,3 +33,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Failed to store token" }, { status: 500 });
   }
 }
+
+/** Remove a device's reminder token (reminders switched off, data reset or account deleted). */
+export async function DELETE(req: NextRequest) {
+  const { token } = await req.json().catch(() => ({}));
+  if (!token || typeof token !== "string") {
+    return NextResponse.json({ error: "Missing token" }, { status: 400 });
+  }
+  try {
+    await getAdminDb().collection("push_tokens").doc(token).delete();
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: "Failed to delete token" }, { status: 500 });
+  }
+}
