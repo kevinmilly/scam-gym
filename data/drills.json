@@ -1090,7 +1090,7 @@
         "QR codes in phishing emails can initiate OAuth authentication flows that grant attackers access to your account",
         "The 48-hour deadline is designed to discourage you from verifying through proper channels"
       ],
-      "safe_move": "Contact your IT department directly through your internal directory — via Slack, Teams, or your company's known internal phone number — not by replying to this email or using any contact details it provides.",
+      "safe_move": "Contact your IT department directly through your internal directory — via your work chat or your company's known internal phone number — not by replying to this email or using any contact details it provides.",
       "consequence": "Scanning this type of QR code could trigger an OAuth authentication flow that grants an attacker full access to your work account, including email, files, and internal systems.",
       "behavioral_reinforcement": "QR codes are fully opaque shortcuts — always preview the destination URL before proceeding, and never scan codes that arrived unexpectedly or in an unusual context."
     },
@@ -1420,7 +1420,7 @@
       "from_name": "MarketHub",
       "from_handle": "shipment-tracking@markethub.com",
       "subject": "Your package has shipped — arriving tomorrow",
-      "body": "Hello Kevin,\n\nYour order has shipped and is on its way!\n\nOrder: #114-7829043-2938471\nItem: Anker USB-C Hub (7-in-1)\nEstimated delivery: Thursday, February 27\nCarrier: TrackPro | Tracking: 1Z999AA10123456784\n\nTrack your package at markethub.com/orders\n\nMarketHub Customer Service"
+      "body": "Hello Kevin,\n\nYour order has shipped and is on its way!\n\nOrder: #MH-7829043-2938\nItem: USB-C Hub (7-in-1)\nEstimated delivery: Thursday, February 27\nCarrier: TrackPro | Tracking: 1Z999AA10123456784\n\nTrack your package at markethub.com/orders\n\nMarketHub Customer Service"
     },
     "red_flags": [
       {
@@ -1803,7 +1803,7 @@
       "from_name": "Crestline Credit Union",
       "from_handle": "no-reply@crestlinecu.com",
       "subject": "New sign-in to your Crestline Credit Union account",
-      "body": "Hi Kevin,\n\nWe noticed a new sign-in to your Crestline Credit Union account.\n\nWhen: February 26, 2026 at 4:11 PM ET\nDevice: iPhone\nLocation: New York, NY\n\nIf this was you, no action is needed.\n\nIf you don't recognize this activity, please call the number on the back of your card or visit crestlinecu.com immediately.\n\nCrestline Credit Union"
+      "body": "Hi Kevin,\n\nWe noticed a new sign-in to your Crestline Credit Union account.\n\nWhen: February 26, 2026 at 4:11 PM ET\nDevice: smartphone\nLocation: New York, NY\n\nIf this was you, no action is needed.\n\nIf you don't recognize this activity, please call the number on the back of your card or visit crestlinecu.com immediately.\n\nCrestline Credit Union"
     },
     "red_flags": [
       {
@@ -2969,7 +2969,7 @@
       "from_name": "MarketHub",
       "from_handle": "372944",
       "subject": null,
-      "body": "MarketHub: Your Prime membership has been renewed for $139.00. Your next renewal date is 2/26/2027. Manage at markethub.com/primerenew"
+      "body": "MarketHub: Your MarketHub Plus membership has been renewed for $139.00. Your next renewal date is 2/26/2027. Manage at markethub.com/primerenew"
     },
     "red_flags": [
       {
@@ -5279,7 +5279,7 @@
       "from_name": "Listings_Mike",
       "from_handle": "@mike_listings_official",
       "subject": null,
-      "body": "Hi. I have the iPhone you're looking for — $340. I'm selling because I'm upgrading. Need a $50 QuickSend deposit to hold it for you, then pay the rest on pickup. 100% positive feedback on other platforms."
+      "body": "Hi. I have the phone you're looking for — $340. I'm selling because I'm upgrading. Need a $50 QuickSend deposit to hold it for you, then pay the rest on pickup. 100% positive feedback on other platforms."
     },
     "red_flags": [
       {
@@ -5933,7 +5933,7 @@
       "from_name": "DeviceHunter_Sam",
       "from_handle": "@device_hunter_sam",
       "subject": null,
-      "body": "Hi, I'm interested in the iPad mini you have listed. Could you send a couple more photos showing the corners and the screen? Want to make sure there's no cracking before I commit."
+      "body": "Hi, I'm interested in the tablet you have listed. Could you send a couple more photos showing the corners and the screen? Want to make sure there's no cracking before I commit."
     },
     "red_flags": [
       {
@@ -7835,7 +7835,7 @@
       "from_name": "CryptoSignals_VIP",
       "from_handle": "@crypto_signals_vip",
       "subject": null,
-      "body": "Join our private trading group — verified traders only. Minimum $200 USDT deposit to unlock signals. Our members averaged +340% last month. Limited slots. DM for deposit address."
+      "body": "Join our private trading group — verified traders only. Minimum $200 crypto deposit to unlock signals. Our members averaged +340% last month. Limited slots. DM for deposit address."
     },
     "red_flags": [
       {
@@ -8167,7 +8167,7 @@
       "from_name": "VaultX",
       "from_handle": "no-reply@vaultx.com",
       "subject": "New login detected on your VaultX account",
-      "body": "Hi,\n\nWe detected a new sign-in to your VaultX account.\n\nDevice: MacBook Pro\nLocation: San Francisco, CA\nTime: Feb 14, 2026 at 9:47 AM\n\nIf this was you: no action needed.\nIf this wasn't you: secure your account at vaultx.com/security\n\nVaultX Security"
+      "body": "Hi,\n\nWe detected a new sign-in to your VaultX account.\n\nDevice: laptop\nLocation: San Francisco, CA\nTime: Feb 14, 2026 at 9:47 AM\n\nIf this was you: no action needed.\nIf this wasn't you: secure your account at vaultx.com/security\n\nVaultX Security"
     },
     "red_flags": [
       {
@@ -9414,7 +9414,7 @@
       "from_name": "NovaSoft Account Team",
       "from_handle": "account-security@novasoft.com",
       "subject": "We noticed a new sign-in to your account",
-      "body": "Hi Margaret,\n\nWe noticed a sign-in to your NovaSoft account from a new device (iPhone, Chicago IL) on Feb 14 at 2:11 PM.\n\nIf this was you, no action is needed.\n\nIf this wasn't you, secure your account at novasoft.com/security — do not click any other links.\n\nNovaSoft Security Team"
+      "body": "Hi Margaret,\n\nWe noticed a sign-in to your NovaSoft account from a new device (smartphone, Chicago IL) on Feb 14 at 2:11 PM.\n\nIf this was you, no action is needed.\n\nIf this wasn't you, secure your account at novasoft.com/security — do not click any other links.\n\nNovaSoft Security Team"
     },
     "red_flags": [
       {
@@ -11875,7 +11875,7 @@
     "ai_amplified": false,
     "message": {
       "from_name": "TradeSpace Buyer",
-      "from_handle": "buyer.michael.1291@gmail.com",
+      "from_handle": "buyer.michael.1291@quickmail.com",
       "subject": "Purchase inquiry — I'll pay via certified check",
       "body": "Hi, I'm interested in the commercial equipment you listed for $3,200. I'll send a certified check for $5,500 — please keep your fee and use the remaining $2,300 to pay my shipping coordinator who will pick up the item. Let me know if this works!"
     },
@@ -12566,7 +12566,7 @@
     "message": {
       "from_name": "World Help Fund",
       "from_handle": "+15559280011",
-      "body": "URGENT!! Children in Africa r starving & need YOUR help NOW!! Text GIVE to donate $50 via iTunes gift card. God will bless u 🙏 Reply STOP to opt out"
+      "body": "URGENT!! Children in Africa r starving & need YOUR help NOW!! Text GIVE to donate $50 via app store gift card. God will bless u 🙏 Reply STOP to opt out"
     },
     "red_flags": [
       {
@@ -13921,7 +13921,7 @@
         "The '[FirstName]' placeholder reveals this is a mass phishing template, not a personalized internal email",
         "Framing as mandatory compliance with a deadline exploits workplace authority and fear of consequences"
       ],
-      "safe_move": "Do not open the attachment. Contact People Operations through your internal directory or Slack to verify this request before doing anything.",
+      "safe_move": "Do not open the attachment. Contact People Operations through your internal directory or work chat to verify this request before doing anything.",
       "consequence": "Enabling macros executes malicious VBA code that can install ransomware, exfiltrate files, or create a persistent backdoor — often without any visible signs.",
       "behavioral_reinforcement": "Enabling macros in a Word document is almost never legitimate. If any email instructs you to enable macros, treat it as a red flag and verify through another channel."
     },
@@ -14179,7 +14179,7 @@
       "from_name": "NovaMart Plus",
       "from_handle": "no-reply@novamart-plus-billing.com",
       "subject": "Your NovaMart Plus membership – payment method needs updating",
-      "body": "Hello,\n\nWe were unable to process the automatic renewal payment for your NovaMart Plus membership.\n\nMembership: NovaMart Plus Annual\nNext billing date: April 10, 2026\nAmount due: $139.00\n\nTo avoid losing your Prime benefits — including free two-day shipping, Prime Video, and Prime Music — please update your payment method within 48 hours.\n\n[Update Payment Method]\n\nIf you've recently updated your payment information, please disregard this notice.\n\nThank you for being a Prime member.\n\nNovaMart Customer Service\n410 Terry Ave N, Seattle, WA 98109"
+      "body": "Hello,\n\nWe were unable to process the automatic renewal payment for your NovaMart Plus membership.\n\nMembership: NovaMart Plus Annual\nNext billing date: April 10, 2026\nAmount due: $139.00\n\nTo avoid losing your Plus benefits — including free two-day shipping, Plus Video, and Plus Music — please update your payment method within 48 hours.\n\n[Update Payment Method]\n\nIf you've recently updated your payment information, please disregard this notice.\n\nThank you for being a Plus member.\n\nNovaMart Customer Service\n410 Terry Ave N, Seattle, WA 98109"
     },
     "red_flags": [
       {
@@ -14196,7 +14196,7 @@
       },
       {
         "id": "correct_prime_price",
-        "label": "Uses real Prime price to seem authentic"
+        "label": "Uses real Plus price to seem authentic"
       }
     ],
     "correct_red_flag_ids": [
@@ -14207,11 +14207,11 @@
       "short": "NovaMart only sends billing emails from novamart.com domains. The 'novamart-plus-billing.com' domain is a scammer-registered fake, designed to look real.",
       "tells": [
         "All legitimate NovaMart emails come from @novamart.com — 'novamart-plus-billing.com' is a scam domain registered to impersonate NovaMart",
-        "The correct Prime annual price ($139) and real NovaMart address are used to lower your guard",
+        "The correct Plus annual price ($139) and real NovaMart address are used to lower your guard",
         "Payment failure notices are a common pretext — NovaMart shows failed payments directly in your account",
         "The 48-hour deadline creates pressure to act without verifying"
       ],
-      "safe_move": "Log in directly to novamart.com and check your account's payment settings and Prime membership status.",
+      "safe_move": "Log in directly to novamart.com and check your account's payment settings and Plus membership status.",
       "consequence": "Clicking 'Update Payment Method' takes you to a convincing fake NovaMart login and payment page that harvests your credentials and card number.",
       "behavioral_reinforcement": "NovaMart billing emails only come from @novamart.com — check the domain carefully, not just the display name, before clicking anything."
     },
@@ -14705,7 +14705,7 @@
       "from_name": "SearchNet Security Alert",
       "from_handle": "no-reply@searchnet-account-alert.net",
       "subject": "Action Required: Suspicious Login — Your SearchNet Account",
-      "body": "Hello,\n\nWe detected a sign-in to your SearchNet Account from a new device:\n\nDevice: an Android phone\nLocation: Bucharest, Romania\nTime: April 7, 2024 — 11:58 PM\nIP Address: 185.220.101.47\n\nIf this was you, no action is needed.\n\nIf this was NOT you, your account may be compromised. Contact our Account Recovery Specialists immediately:\n\n🔒 Call: 1-866-555-0115\nReference ID: GGL-2024-003847\n\nDo not change your password until speaking with a specialist, as this may lock out recovery options.\n\nSearchNet Trust & Safety Team\nMountain View, CA 94043"
+      "body": "Hello,\n\nWe detected a sign-in to your SearchNet Account from a new device:\n\nDevice: a smartphone\nLocation: Bucharest, Romania\nTime: April 7, 2024 — 11:58 PM\nIP Address: 185.220.101.47\n\nIf this was you, no action is needed.\n\nIf this was NOT you, your account may be compromised. Contact our Account Recovery Specialists immediately:\n\n🔒 Call: 1-866-555-0115\nReference ID: GGL-2024-003847\n\nDo not change your password until speaking with a specialist, as this may lock out recovery options.\n\nSearchNet Trust & Safety Team\nMountain View, CA 94043"
     },
     "red_flags": [
       {
@@ -14816,7 +14816,7 @@
     "message": {
       "from_name": "FruitTechCare",
       "from_handle": "1-800-555-0104",
-      "body": "Automated message: 'This is an automated call from FruitTechCare. We have detected that your FruitTech ID is being used to make purchases in a foreign country. To prevent charges, press 1 to speak with an FruitTech security advisor. If you made these purchases, press 2 to confirm. To hear this message again, press 3.' [User presses 1.] Live agent: 'Thank you for calling. I see your case here — reference APL-99-3312. We're showing three purchases from the App Store in the Philippines totaling $187. To cancel these and lock the account we'll need to verify your FruitTech ID. Can you confirm the email on the account and the last 4 digits of the payment method?'"
+      "body": "Automated message: 'This is an automated call from FruitTechCare. We have detected that your FruitTech ID is being used to make purchases in a foreign country. To prevent charges, press 1 to speak with an FruitTech security advisor. If you made these purchases, press 2 to confirm. To hear this message again, press 3.' [User presses 1.] Live agent: 'Thank you for calling. I see your case here — reference APL-99-3312. We're showing three purchases from the FruitTech app store in the Philippines totaling $187. To cancel these and lock the account we'll need to verify your FruitTech ID. Can you confirm the email on the account and the last 4 digits of the payment method?'"
     },
     "red_flags": [
       {
@@ -14849,7 +14849,7 @@
         "Requesting last 4 digits of payment method is the first step in identity verification bypass",
         "Providing your FruitTech ID email + payment digits allows account takeover without a password"
       ],
-      "safe_move": "Hang up immediately. Check your App Store purchase history directly in Settings > [Your Name] > Media & Purchases > Purchase History.",
+      "safe_move": "Hang up immediately. Check your FruitTech app store purchase history directly in Settings > [Your Name] > Media & Purchases > Purchase History.",
       "consequence": "Providing your FruitTech ID email and payment digits allows the scammer to initiate a password reset and lock you out of your account, then make real purchases or sell the account.",
       "behavioral_reinforcement": "FruitTech sends fraud alerts as push notifications or emails — if your phone rings claiming to be FruitTech, hang up."
     },
@@ -15986,7 +15986,7 @@
       "from_name": "TechCorp Account Team",
       "from_handle": "account-security@techcorponline-support.net",
       "subject": "Unusual Sign-In Activity: Your TechCorp Account Requires Verification",
-      "body": "Dear TechCorp Account User,\n\nWe have detected sign-in activity that doesn't match your usual patterns:\n\nSign-in attempt:\nApp: MailHub Mobile\nLocation: Lagos, Nigeria\nDate/Time: April 6, 2024 — 11:17 PM UTC\nStatus: Blocked (suspicious activity)\n\nTo confirm your identity and restore full account access, please verify your account within the next 12 hours. After this period, your account will be placed in restricted mode and your MailHub, CloudDrive, and Teams access will be suspended.\n\n[Verify Your Identity Now →]\n\nIf you initiated this sign-in, you may disregard this message.\n\nTechCorp Support\nOne TechCorp Way, Redmond, WA 98052"
+      "body": "Dear TechCorp Account User,\n\nWe have detected sign-in activity that doesn't match your usual patterns:\n\nSign-in attempt:\nApp: MailHub Mobile\nLocation: Lagos, Nigeria\nDate/Time: April 6, 2024 — 11:17 PM UTC\nStatus: Blocked (suspicious activity)\n\nTo confirm your identity and restore full account access, please verify your account within the next 12 hours. After this period, your account will be placed in restricted mode and your MailHub, CloudDrive, and WorkChat access will be suspended.\n\n[Verify Your Identity Now →]\n\nIf you initiated this sign-in, you may disregard this message.\n\nTechCorp Support\nOne TechCorp Way, Redmond, WA 98052"
     },
     "red_flags": [
       {
@@ -15995,7 +15995,7 @@
       },
       {
         "id": "multiple_service_suspension",
-        "label": "Threatens to cut off MailHub, CloudDrive, Teams"
+        "label": "Threatens to cut off MailHub, CloudDrive, WorkChat"
       },
       {
         "id": "12hr_deadline",
@@ -16015,7 +16015,7 @@
       "short": "TechCorp account emails come from techcorp.com — techcorponline-support.net is a phishing domain, and the 12-hour deadline with multi-service suspension threat is designed to panic you into clicking.",
       "tells": [
         "techcorponline-support.net is not a TechCorp domain — legitimate emails come from @techcorp.com",
-        "The threat to suspend MailHub, CloudDrive, AND Teams simultaneously is disproportionate and fake",
+        "The threat to suspend MailHub, CloudDrive, AND WorkChat simultaneously is disproportionate and fake",
         "Real TechCorp security alerts don't use 12-hour deadlines for account verification",
         "Lagos, Nigeria is chosen as a maximally alarming location to override careful thinking"
       ],
@@ -16042,7 +16042,7 @@
       "from_name": "FruitTech",
       "from_handle": "no_reply@fruittech.com.id-verify.net",
       "subject": "Your FruitTech ID has been locked — Verification required",
-      "body": "Dear [First Name],\n\nYour FruitTech ID (•••••@gmail.com) has been locked because we noticed unusual activity on your account. For your protection, we've temporarily limited access to FruitTech Pay, CloudSync, and the App Store.\n\nTo unlock your account, verify your information:\n\n[Unlock FruitTech ID →]\n\nIf you don't verify by April 10, 2024, your account will remain locked and you may lose access to purchased content.\n\nIf you believe you received this email in error, visit fruittech.com/support.\n\nFruitTech Support\nFruitTech Inc., One FruitTech Park Way, Cupertino, CA 95014\n© 2024 FruitTech Inc. All rights reserved."
+      "body": "Dear [First Name],\n\nYour FruitTech ID (•••••@quickmail.com) has been locked because we noticed unusual activity on your account. For your protection, we've temporarily limited access to FruitTech Pay, CloudSync, and FruitTech Apps.\n\nTo unlock your account, verify your information:\n\n[Unlock FruitTech ID →]\n\nIf you don't verify by April 10, 2024, your account will remain locked and you may lose access to purchased content.\n\nIf you believe you received this email in error, visit fruittech.com/support.\n\nFruitTech Support\nFruitTech Inc., One FruitTech Park Way, Cupertino, CA 95014\n© 2024 FruitTech Inc. All rights reserved."
     },
     "red_flags": [
       {
@@ -16071,7 +16071,7 @@
       "tells": [
         "The real FruitTech sends email from @fruittech.com — in fruittech.com.id-verify.net, the actual domain is id-verify.net",
         "FruitTech does not threaten to remove purchased content for account verification delays",
-        "The masked email (•••••@gmail.com) is a social engineering trick to make the email feel targeted",
+        "The masked email (•••••@quickmail.com) is a social engineering trick to make the email feel targeted",
         "The formatting, address, and copyright are copied from real FruitTech emails to maximize deception"
       ],
       "safe_move": "Go to appleid.fruittech.com directly in your browser. FruitTech account lockouts are always manageable there without clicking email links.",
@@ -16415,7 +16415,7 @@
       "from_name": "Marcus Webb | NovaMart Recruiting",
       "from_handle": "mwebb@novamart-talent-hub.net",
       "subject": "Next Steps – Remote Operations Coordinator Role (NovaMart Logistics)",
-      "body": "Hi there,\n\nThank you for your interest in the Remote Operations Coordinator position with NovaMart Logistics (WAR5 fulfillment division). We reviewed your resume on JobBoard and believe you are a strong fit.\n\nYour starting pay is $27.50/hr with full benefits from day one. Before we can send your official offer letter, our HR system requires a background check authorization. Please provide the following to proceed:\n\n• Full legal name and date of birth\n• Current address\n• Last 4 digits of your SSN (for identity match)\n• A $35 background check processing fee via QuickSend to: payroll.novamart.checks@gmail.com\n\nOnce received, your offer letter will be emailed within 1 business day.\n\nBest,\nMarcus Webb\nTalent Acquisition | NovaMart Logistics"
+      "body": "Hi there,\n\nThank you for your interest in the Remote Operations Coordinator position with NovaMart Logistics (WAR5 fulfillment division). We reviewed your resume on JobBoard and believe you are a strong fit.\n\nYour starting pay is $27.50/hr with full benefits from day one. Before we can send your official offer letter, our HR system requires a background check authorization. Please provide the following to proceed:\n\n• Full legal name and date of birth\n• Current address\n• Last 4 digits of your SSN (for identity match)\n• A $35 background check processing fee via QuickSend to: payroll.novamart.checks@quickmail.com\n\nOnce received, your offer letter will be emailed within 1 business day.\n\nBest,\nMarcus Webb\nTalent Acquisition | NovaMart Logistics"
     },
     "red_flags": [
       {
@@ -16768,7 +16768,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Tyler Benson",
-      "from_handle": "tyler.benson882@gmail.com",
+      "from_handle": "tyler.benson882@quickmail.com",
       "subject": "Re: Your LocalList Listing – Yamaha RX-V685 Receiver ($350)",
       "body": "Hi,\n\nI saw your listing for the Yamaha receiver on LocalList and I'm very interested. I'm willing to pay your asking price of $350 — no haggling.\n\nI'm currently deployed overseas (Navy) so I can't pick it up in person, but I'll arrange a courier to come collect it. I'll send a cashier's check for $600 to cover the item plus the courier's fee. Once you receive the check, please just wire the $250 difference to my courier's payment account before they pick up.\n\nThe check will clear quickly. I just need your mailing address to send it. This is completely safe — cashier's checks are guaranteed funds.\n\nThanks,\nTyler"
     },
@@ -16887,8 +16887,8 @@
     "message": {
       "from_name": "SafePay Business Payments",
       "from_handle": "business-payments@safepay-seller-confirm.com",
-      "subject": "Payment Received – $1,250.00 for 'Vintage Leica M6 Camera'",
-      "body": "Hello,\n\nThis is a confirmation that $1,250.00 USD has been sent to your SafePay account by David Lerner (d.lerner.photo@gmail.com) for the item 'Vintage Leica M6 Camera.'\n\nIMPORTANT: To comply with SafePay's updated Goods & Services policy for high-value items, your funds are temporarily on hold. To release the payment to your account balance, you must provide a National Post tracking number showing the item has been shipped.\n\nOnce tracking is entered, the $1,250.00 will be released within 2 hours.\n\nEnter Tracking Number: https://safepay-seller-confirm.com/release-funds\n\nDo not delay shipment as this may result in payment cancellation.\n\nSafePay Seller Protection Team"
+      "subject": "Payment Received – $1,250.00 for 'Vintage 35mm Film Camera'",
+      "body": "Hello,\n\nThis is a confirmation that $1,250.00 USD has been sent to your SafePay account by David Lerner (d.lerner.photo@quickmail.com) for the item 'Vintage 35mm Film Camera.'\n\nIMPORTANT: To comply with SafePay's updated Goods & Services policy for high-value items, your funds are temporarily on hold. To release the payment to your account balance, you must provide a National Post tracking number showing the item has been shipped.\n\nOnce tracking is entered, the $1,250.00 will be released within 2 hours.\n\nEnter Tracking Number: https://safepay-seller-confirm.com/release-funds\n\nDo not delay shipment as this may result in payment cancellation.\n\nSafePay Seller Protection Team"
     },
     "red_flags": [
       {
@@ -17603,7 +17603,7 @@
       "from_name": "URGENT INVOCE DEPARTMENT",
       "from_handle": "invoces_dept@free-billing-notify.com",
       "subject": "UNPAID INVOCE #00291 – PAY IMEDIATELY TO AVOID LEGAL ACTION!!!",
-      "body": "DEAR SIR/MADAM,\n\nYOU HAVE A UNPAID INVOCE OF $3,200 THAT IS NOW SERIOUSLY OVERDUE!!!!\n\nIF YOU DO NOT PAY WITHIN 24 HOUR YOUR COMPANY WILL FACE LEGAL ACTION AND YOUR CREDIT WILL BE EFFECTED.\n\nSend payment via WESTERN UNION or GIFT CARD (iTunes or SearchNet Play) to avoid lawsuit.\n\nINVOCE NUMBER: #00291\nAMOUNT DUE: $3,200.00\n\nPLEASE CLICK LINK TO PAY: http://free-billing-notify.com/pay-now\n\nDO NOT IGORE THIS NOTISE.\n\nBilling Dept."
+      "body": "DEAR SIR/MADAM,\n\nYOU HAVE A UNPAID INVOCE OF $3,200 THAT IS NOW SERIOUSLY OVERDUE!!!!\n\nIF YOU DO NOT PAY WITHIN 24 HOUR YOUR COMPANY WILL FACE LEGAL ACTION AND YOUR CREDIT WILL BE EFFECTED.\n\nSend payment via WIRE TRANSFER or GIFT CARD (any store gift card) to avoid lawsuit.\n\nINVOCE NUMBER: #00291\nAMOUNT DUE: $3,200.00\n\nPLEASE CLICK LINK TO PAY: http://free-billing-notify.com/pay-now\n\nDO NOT IGORE THIS NOTISE.\n\nBilling Dept."
     },
     "red_flags": [
       {
@@ -18806,7 +18806,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "James Okafor",
-      "from_handle": "james.okafor.property@outlook.com",
+      "from_handle": "james.okafor.property@quickmail.com",
       "subject": "Re: Apartment at 510 River Road - Available for Immediate Move-in",
       "body": "Hello,\n\nThank you for your interest. I own the property at 510 River Road but I'm currently working in London for 6 months. My previous tenant just moved out.\n\nI've listed it at $950/month because I'd rather have a reliable tenant quickly than leave it empty. I can offer a virtual tour via video call and will send the keys by express courier once the lease is signed and first month + deposit ($1,900) is received.\n\nI accept payment via bank transfer or cryptocurrency for convenience. Please send a copy of your ID so I can run a background check on my end.\n\nBest,\nJames Okafor"
     },
@@ -20345,7 +20345,7 @@
       "from_name": "Coworker - Priya",
       "from_handle": "+1 (512) 555-0311",
       "subject": "Voicemail — 3:48 PM",
-      "body": "[Voicemail transcript]\n\n\"Hey, it's Priya. Just wanted to follow up on the marketing sync from this morning — I sent you the updated slide deck on Slack but wanted to make sure you saw it before tomorrow's presentation. No rush, just give me a shout when you get a chance. Talk later!\"\n\n[End of voicemail — 21 seconds]"
+      "body": "[Voicemail transcript]\n\n\"Hey, it's Priya. Just wanted to follow up on the marketing sync from this morning — I sent you the updated slide deck on work chat but wanted to make sure you saw it before tomorrow's presentation. No rush, just give me a shout when you get a chance. Talk later!\"\n\n[End of voicemail — 21 seconds]"
     },
     "red_flags": [
       {
@@ -20366,11 +20366,11 @@
       "short": "A normal coworker follow-up about a meeting and shared work documents. No requests for money, info, or urgent action.",
       "tells": [
         "References a specific, verifiable meeting that occurred",
-        "Points you to a legitimate work channel (Slack) you already use",
+        "Points you to a legitimate work channel (work chat) you already use",
         "No urgency — says 'no rush'",
         "No request for money, credentials, or personal information"
       ],
-      "safe_move": "Check Slack for the slide deck and respond to your coworker as normal.",
+      "safe_move": "Check work chat for the slide deck and respond to your coworker as normal.",
       "consequence": "Missing this means you might not review the slides before the presentation.",
       "behavioral_reinforcement": "Legitimate work voicemails reference specific events you can verify and direct you to channels you already use."
     },
@@ -20532,7 +20532,7 @@
       "from_name": "SweepWin",
       "from_handle": "+1 (833) 555-0771",
       "subject": null,
-      "body": "SweepWin Alert: Your number was selected in our monthly drawing! You've won a FREE iPhone 16 Pro! Claim now at sweepwin-prizes.com/claim before midnight tonight. Reply STOP to opt out."
+      "body": "SweepWin Alert: Your number was selected in our monthly drawing! You've won a FREE new smartphone! Claim now at sweepwin-prizes.com/claim before midnight tonight. Reply STOP to opt out."
     },
     "red_flags": [
       {
@@ -21472,7 +21472,7 @@
       "from_name": "Anika Sharma",
       "from_handle": "anika.sharma@meridian-vc.co",
       "subject": "Investment opportunity — loved your product demo",
-      "body": "Hi Jamie,\n\nI caught your product demo at the TechBridge Showcase last month and was really impressed by your approach to compliance workflow automation. We've been tracking this space at Meridian Ventures and think there's strong product-market fit.\n\nI'd love to explore whether there's a fit for our Series A program. We typically invest $2-5M with hands-on operational support.\n\nI've put together a preliminary term sheet framework based on what I saw — obviously just a starting point for discussion:\n\n📎 meridian-vc.co/deals/preliminary-terms-scamgym.pdf\n\nWould you be free for a 30-minute Zoom this week? I can work around your schedule.\n\nBest,\nAnika Sharma\nPartner, Meridian Ventures\nmeridian-vc.co"
+      "body": "Hi Jamie,\n\nI caught your product demo at the TechBridge Showcase last month and was really impressed by your approach to compliance workflow automation. We've been tracking this space at Meridian Ventures and think there's strong product-market fit.\n\nI'd love to explore whether there's a fit for our Series A program. We typically invest $2-5M with hands-on operational support.\n\nI've put together a preliminary term sheet framework based on what I saw — obviously just a starting point for discussion:\n\n📎 meridian-vc.co/deals/preliminary-terms-scamgym.pdf\n\nWould you be free for a 30-minute video call this week? I can work around your schedule.\n\nBest,\nAnika Sharma\nPartner, Meridian Ventures\nmeridian-vc.co"
     },
     "red_flags": [
       {
@@ -23857,7 +23857,7 @@
       },
       {
         "sender": "them",
-        "body": "Perfect. I've sent a calendar invite for Thursday at 11am ET via Zoom. The meeting link is in the invite. You'll be speaking with our Marketing Director, Lisa Chen. Let me know if you have any questions beforehand!"
+        "body": "Perfect. I've sent a calendar invite for Thursday at 11am ET by video call. The meeting link is in the invite. You'll be speaking with our Marketing Director, Lisa Chen. Let me know if you have any questions beforehand!"
       }
     ],
     "message": {
@@ -24484,7 +24484,7 @@
     "thread": [
       {
         "sender": "them",
-        "body": "Hi! I'm selling a PS5 Pro for $250 — barely used, still has warranty. Interested?"
+        "body": "Hi! I'm selling a game console for $250 — barely used, still has warranty. Interested?"
       },
       {
         "sender": "you",
@@ -24499,7 +24499,7 @@
       "from_name": "Tyler_Sells",
       "from_handle": "@tyler_sells_stuff",
       "subject": null,
-      "body": "Hi! I'm selling a PS5 Pro for $250... [seller uses fake escrow site to take payment without delivering]"
+      "body": "Hi! I'm selling a game console for $250... [seller uses fake escrow site to take payment without delivering]"
     },
     "red_flags": [
       {
@@ -24528,7 +24528,7 @@
     "explanation": {
       "short": "The 'escrow' site is fake — your payment goes straight to the scammer, and no item is shipped.",
       "tells": [
-        "A PS5 Pro for $250 is well below market value — classic bait pricing",
+        "A game console for $250 is well below market value — classic bait pricing",
         "Refusing to meet in person prevents you from verifying the item exists",
         "The escrow site is controlled by the scammer, not a real service",
         "'Moving tomorrow' creates urgency and an excuse to avoid meeting"
@@ -29897,7 +29897,7 @@
     "spot_flag_correct_id": "fee_required",
     "message": {
       "from_name": "Daniel Moss | Apex Staffing Group",
-      "from_handle": "dmoss.apexstaffing@gmail.com",
+      "from_handle": "dmoss.apexstaffing@quickmail.com",
       "subject": "Offer Letter - Remote Data Entry Specialist ($24/hr)",
       "body": "Hi there,\n\nCongratulations! After reviewing your profile on JobBoard, we would like to offer you the Remote Data Entry Specialist role at $24/hr starting immediately.\n\nTo activate your onboarding, please submit a $49 equipment deposit via QuickSend to: onboarding@apexstaffinggroup.net\n\nYour laptop will ship within 2 business days. Welcome to the team!\n\nDaniel Moss\nApex Staffing Group"
     },
@@ -32915,7 +32915,7 @@
     "spot_flag_correct_id": "personal_venmo",
     "message": {
       "from_name": "Eastview Elementary PTA",
-      "from_handle": "pta.eastview2025@gmail.com",
+      "from_handle": "pta.eastview2025@quickmail.com",
       "subject": "Spring Book Fair Fundraiser - Help Us Reach Our Goal!",
       "body": "Hi families!\n\nWe are $340 from our book fair goal. If every family gives just $10 we can give every student a free book!\n\nPlease send to our treasurer Sarah at PeerSend @sarah.pta.eastview by Friday. Thank you!\n\nEastview PTA"
     },
@@ -34353,7 +34353,7 @@
     "spot_flag_correct_id": "wire_deposit",
     "message": {
       "from_name": "James Harrington",
-      "from_handle": "j.harrington.property@gmail.com",
+      "from_handle": "j.harrington.property@quickmail.com",
       "subject": "Re: 2BR Apartment Listing - $950/mo",
       "body": "Hello,\n\nThank you for your interest in the apartment. I am currently on a mission trip in Ghana and cannot show the property in person. I will mail you the keys once I receive the first month and deposit via wire transfer.\n\nBank: Granite Credit Union\nRouting: 021000089\nAccount: 4481009922\n\nPlease wire $1,900 and keys will arrive within 3 days."
     },
@@ -34512,7 +34512,7 @@
     "spot_flag_correct_id": "listing_too_perfect",
     "message": {
       "from_name": "Maria G.",
-      "from_handle": "maria.g.rentals@gmail.com",
+      "from_handle": "maria.g.rentals@quickmail.com",
       "subject": "Re: Studio Rental $700/mo - Downtown",
       "body": "Hi! Yes the studio is still available. It is 650sqft, fully renovated kitchen and bath, in-unit laundry, rooftop access, and parking included — all for $700/mo. I just want a good tenant. No lease necessary for the first month, just pay and move in. When can you start?"
     },
@@ -36003,7 +36003,7 @@
         "Entering employee credentials on an external site gives attackers access to internal systems",
         "The Friday deadline creates urgency that discourages domain scrutiny"
       ],
-      "safe_move": "Contact HR directly through a known internal channel (Slack, internal email, phone) to get the correct portal link.",
+      "safe_move": "Contact HR directly through a known internal channel (work chat, internal email, phone) to get the correct portal link.",
       "consequence": "Your employee credentials are captured. Attackers access company systems, payroll, and HR data.",
       "behavioral_reinforcement": "Always access company portals through links provided by your IT or HR team through verified internal channels — not email links."
     },
@@ -37426,7 +37426,7 @@
     ],
     "message": {
       "from_name": "Pastor James Worthy",
-      "from_handle": "pastor.james.worthy@gmail.com",
+      "from_handle": "pastor.james.worthy@quickmail.com",
       "subject": null,
       "body": "Dear friend, I hope this message finds you well... [Thread: You get emails from someone claiming to be a pastor asking for urgent help]"
     },
@@ -37576,7 +37576,7 @@
     ],
     "message": {
       "from_name": "Mark Dalton",
-      "from_handle": "mark.dalton.rentals@gmail.com",
+      "from_handle": "mark.dalton.rentals@quickmail.com",
       "subject": null,
       "body": "Hi! Thanks for your interest in the 2BR at 4412 Maple Ave... [Thread: You inquire about an apartment listing and receive these emails]"
     },
@@ -37726,7 +37726,7 @@
     ],
     "message": {
       "from_name": "Coastal Rentals",
-      "from_handle": "beach.house.rentals.fl@gmail.com",
+      "from_handle": "beach.house.rentals.fl@quickmail.com",
       "subject": null,
       "body": "Thanks for your interest in our beachfront property in Clearwater... [Thread: You inquire about a vacation rental you found online]"
     },
@@ -38026,7 +38026,7 @@
     ],
     "message": {
       "from_name": "James Whitmore",
-      "from_handle": "james.whitmore.realty@outlook.com",
+      "from_handle": "james.whitmore.realty@quickmail.com",
       "subject": null,
       "body": "Thank you for your interest... [Thread: You email about a rental listing and receive these replies]"
     },
@@ -38701,7 +38701,7 @@
     ],
     "message": {
       "from_name": "David K",
-      "from_handle": "buyer.david.k@outlook.com",
+      "from_handle": "buyer.david.k@quickmail.com",
       "subject": null,
       "body": "Hello, I saw your laptop listing... [Thread: You are selling a laptop online and get these emails from a buyer]"
     },
@@ -39076,7 +39076,7 @@
     ],
     "message": {
       "from_name": "Margaret S",
-      "from_handle": "margaret.s.1962@gmail.com",
+      "from_handle": "margaret.s.1962@quickmail.com",
       "subject": null,
       "body": "I feel so comfortable sharing with you... [Thread: You have been emailing someone from a faith-based dating site for several weeks]"
     },
@@ -40100,7 +40100,7 @@
       "from_name": "MailVault",
       "from_handle": "security@mailvault.com",
       "subject": "New sign-in to your MailVault account",
-      "body": "Hi,\n\nWe noticed a new sign-in to your MailVault account from:\n\nDevice: MacBook Pro\nLocation: Chicago, IL\nTime: Today at 2:47 PM\n\nIf this was you, no action is needed. If you don't recognize this sign-in, visit mailvault.com/security to review your account.\n\nMailVault Security"
+      "body": "Hi,\n\nWe noticed a new sign-in to your MailVault account from:\n\nDevice: laptop\nLocation: Chicago, IL\nTime: Today at 2:47 PM\n\nIf this was you, no action is needed. If you don't recognize this sign-in, visit mailvault.com/security to review your account.\n\nMailVault Security"
     },
     "red_flags": [],
     "correct_red_flag_ids": [],
@@ -42814,7 +42814,7 @@
     "framing": "You inquire about two apartment listings. Which response is from a scammer?",
     "message": {
       "from_name": "Mark Dalton",
-      "from_handle": "mark.dalton.rentals@gmail.com",
+      "from_handle": "mark.dalton.rentals@quickmail.com",
       "subject": null,
       "body": "Thanks for your interest! I'm currently working overseas as a missionary. To hold the apartment, I need a $600 deposit via wire transfer. I'll mail you the keys once it clears."
     },
@@ -43022,7 +43022,7 @@
     "framing": "You have been emailing two people from a dating site. Which message is from a scammer?",
     "message": {
       "from_name": "James Harris",
-      "from_handle": "col.james.harris.usa@gmail.com",
+      "from_handle": "col.james.harris.usa@quickmail.com",
       "subject": null,
       "body": "I feel so connected to you already. My leave was approved but the military account holding my savings is frozen until I return stateside. Would you be able to help with the $680 ticket home? I'd repay you the moment I land."
     },
@@ -43083,7 +43083,7 @@
     "paired_drill_id": "comp_email_romance_vs_legit_001_scam",
     "message": {
       "from_name": "David C",
-      "from_handle": "david.chen.chicago@gmail.com",
+      "from_handle": "david.chen.chicago@quickmail.com",
       "subject": null,
       "body": "Hey! I had a great time on our call Tuesday. Still thinking about that restaurant conversation. Would you want to grab coffee Saturday? There's a nice place near Wicker Park."
     },
@@ -43962,7 +43962,7 @@
     "framing": "You are looking for a vacation rental. Two hosts reply. Which one is the scammer?",
     "message": {
       "from_name": "Coastal Rentals",
-      "from_handle": "beach.house.rentals.fl@gmail.com",
+      "from_handle": "beach.house.rentals.fl@quickmail.com",
       "subject": "Re: Clearwater July listing",
       "body": "Yes it's available! $175/night. To confirm your reservation, I need 50% upfront ($612.50) via gift card — call with the numbers. Balance due 7 days before. Check-in info sent once payment clears."
     },
@@ -45726,7 +45726,7 @@
     "framing": "You are selling electronics online. Two buyers offer to purchase. Which is the scammer?",
     "message": {
       "from_name": "David K",
-      "from_handle": "buyer.david.k@outlook.com",
+      "from_handle": "buyer.david.k@quickmail.com",
       "subject": null,
       "body": "I'll pay your full asking price. I use QuickSend Business Escrow for seller protection — you'll get a confirmation email. Ship after you receive it. I'll cover shipping."
     },
@@ -46061,7 +46061,7 @@
       "from_name": "Helix IT",
       "from_handle": "it-notify@helix-corp.com",
       "subject": "Your Helix password expires in 48 hours",
-      "body": "Hi Devon,\n\nYour Helix network password expires on Friday at 5:00 PM.\n\nRotate it before then via single sign-on at sso.helix-corp.com/account. You'll be redirected through the standard Okta flow and prompted for MFA.\n\nIf you've rotated recently and think this is a mistake, reply to this email or ping #it-help in Slack.\n\n— Helix IT"
+      "body": "Hi Devon,\n\nYour Helix network password expires on Friday at 5:00 PM.\n\nRotate it before then via single sign-on at sso.helix-corp.com/account. You'll be redirected through the standard Okta flow and prompted for MFA.\n\nIf you've rotated recently and think this is a mistake, reply to this email or ping #it-help in work chat.\n\n— Helix IT"
     },
     "red_flags": [
       {
@@ -46079,12 +46079,12 @@
     ],
     "correct_red_flag_ids": [],
     "explanation": {
-      "short": "Legit internal IT notice — sender matches company domain, sends you through the real SSO flow with MFA, offers a human-verifiable channel (Slack, reply-to).",
+      "short": "Legit internal IT notice — sender matches company domain, sends you through the real SSO flow with MFA, offers a human-verifiable channel (work chat, reply-to).",
       "tells": [
         "From-address domain matches the company's domain exactly",
         "Link goes to sso.helix-corp.com (the company's real SSO subdomain) — not a lookalike like helix-corp-sso.com",
         "Mentions the real MFA flow rather than asking for the password in the email",
-        "Offers a known secondary channel (Slack #it-help) for verification"
+        "Offers a known secondary channel (work chat #it-help) for verification"
       ],
       "safe_move": "Instead of clicking the link, open your browser and type the SSO URL directly, or launch it from your company bookmark. Both lead to the same place and remove any lookalike-domain risk.",
       "consequence": "Ignoring this legitimately will lock your account at password expiry. Reporting it as phishing wastes IT time but causes no damage.",
@@ -46108,7 +46108,7 @@
       },
       {
         "id": "secondary_verification_channel",
-        "label": "Offers Slack/reply as verification"
+        "label": "Offers work chat/reply as verification"
       },
       {
         "id": "real_subdomain",
@@ -46149,7 +46149,7 @@
         "No request for bank info, SSN, 'onboarding fee,' or gift cards — the usual job-scam tells are all absent",
         "Tone is casual and no-pressure — 'just a chat' contradicts the urgency scammers rely on"
       ],
-      "safe_move": "Verify by searching the recruiter on the company's careers page or LinkedIn before scheduling. If the match checks out, book the call through the link.",
+      "safe_move": "Verify by searching the recruiter on the company's careers page or their professional networking profile before scheduling. If the match checks out, book the call through the link.",
       "consequence": "No risk. A legit intro call is how most hires start — declining out of caution could cost you a real opportunity.",
       "behavioral_reinforcement": "Real recruiters reference specific applications and use company domains. Fake ones invent generic roles, rush you, and ask for money or personal data upfront."
     },
@@ -46406,7 +46406,7 @@
         "Transaction is specific: merchant, amount, time — and unusual (3 AM)",
         "Callback instruction is 'number on your card', not a number provided in the SMS"
       ],
-      "safe_move": "If you did not make the charge, reply NO, then call the number on the back of your card. Don't Google the credit union's fraud line — scammers buy ads on common searches.",
+      "safe_move": "If you did not make the charge, reply NO, then call the number on the back of your card. Don't search online for the credit union's fraud line — scammers buy ads on common searches.",
       "consequence": "Ignoring a real fraud alert can let further charges through. Replying YES when you didn't make the charge greenlights the thief.",
       "behavioral_reinforcement": "Real fraud alerts: short code, YES/NO reply, no links, card-back callback. Fake versions push a 'call this number NOW' with a new phone number embedded in the text."
     },
@@ -46944,7 +46944,7 @@
       "from_name": "Lumea Streaming",
       "from_handle": "billing@lumea.com",
       "subject": "Payment issue — your plan will pause April 28 if not updated",
-      "body": "Hi Chen,\n\nWe couldn't process your April payment for Lumea Premium ($12.99) on the Visa ending 0817.\n\nUpdate your payment method at lumea.com/account/billing (log in — we'll never ask for your card number by email).\n\nYour plan continues through April 28. After that, it pauses — no cancellation, just paused — until you update the card.\n\nLumea Billing"
+      "body": "Hi Chen,\n\nWe couldn't process your April payment for Lumea Premium ($12.99) on the card ending 0817.\n\nUpdate your payment method at lumea.com/account/billing (log in — we'll never ask for your card number by email).\n\nYour plan continues through April 28. After that, it pauses — no cancellation, just paused — until you update the card.\n\nLumea Billing"
     },
     "red_flags": [
       {
@@ -47409,7 +47409,7 @@
         "You pay with your own money, 'reimbursed later'",
         "Replying in a real thread is a sign of a hacked account, not of safety"
       ],
-      "safe_move": "Message or call Linda in another way you already use (Slack, desk phone, in person). Tell IT her account may be hacked.",
+      "safe_move": "Message or call Linda in another way you already use (work chat, desk phone, in person). Tell IT her account may be hacked.",
       "consequence": "You spend $800 of your own money, and the codes are drained within minutes.",
       "behavioral_reinforcement": "Gift card codes are cash. Any request to send them — even from your boss's real address — needs a check by voice or in person."
     },
