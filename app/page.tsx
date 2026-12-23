@@ -78,7 +78,7 @@ function HomePageInner() {
           if (data.token) {
             unlockPremiumWithToken(data.token);
             setPremiumJustActivated(true);
-            track("purchase_success");
+            track("purchase_success", { platform: "web" });
             // If signed in, persist to Firestore so other devices see the unlock
             syncPremiumToFirestore(sessionId).catch(() => {
               // Non-critical — local unlock still works

@@ -111,6 +111,23 @@ const BEHAVIOR_SAFETY: Record<string, Record<string, string>> = {
   legit: { ignore: "safe", verify: "safe", respond: "safe", click: "safe", call: "safe" },
 };
 
+// Soft-gate explanation for free users: 3 free explanations per day,
+// then gated until the next calendar day.
+const FREE_DAILY_LIMIT = 3;
+function isExplanationGated(attemptId: string): boolean {
+  if (isPremium()) return false;
+  try {
+    const today = localDateStr(); // "YYYY-MM-DD"
+    const stored = localStorage.getItem("scamgym_daily_explains");
+    const data = stored ? JSON.parse(stored) : { date: today, count: 0 };
+    if (data.date !== today) return false; // new day = fresh quota
+    if (Array.isArray(data.ids) && data.ids.includes(attemptId)) return false; // already explained
+    return data.count >= FREE_DAILY_LIMIT;
+  } catch {
+    return false;
+  }
+}
+
 export default function ResultPage() {
   const router = useRouter();
   const [attempt, setAttempt] = useState<Attempt | null>(null);
@@ -300,6 +317,15 @@ export default function ResultPage() {
     }
   }
 
+  // Record each time a free user reaches the daily explanation limit (once per round).
+  const gateTracked = useRef<string | null>(null);
+  useEffect(() => {
+    if (!attempt || !drill || revealed || gateTracked.current === attempt.id) return;
+    if (!isExplanationGated(attempt.id)) return;
+    gateTracked.current = attempt.id;
+    track("explanation_limit_hit", { drillId: drill.id, isCorrect: attempt.isCorrect, limit: FREE_DAILY_LIMIT });
+  }, [attempt, drill, revealed]);
+
   if (!attempt || !drill || !calVerdict) {
     return (
       <div className="flex items-center justify-center min-h-dvh">
@@ -317,18 +343,7 @@ export default function ResultPage() {
   // Scam of the week results already show their own "Already responded?" advice.
   const isScamOfWeek = typeof window !== "undefined" && sessionStorage.getItem("isScamOfWeek") === "1";
 
-  // Soft-gate explanation for free users: 3 free explanations per day,
-  // then gated until the next calendar day.
-  const explanationGated = (() => {
-    if (isPremium()) return false;
-    const FREE_DAILY_LIMIT = 3;
-    const today = localDateStr(); // "YYYY-MM-DD"
-    const stored = localStorage.getItem("scamgym_daily_explains");
-    const data = stored ? JSON.parse(stored) : { date: today, count: 0 };
-    if (data.date !== today) return false; // new day = fresh quota
-    if (attempt && Array.isArray(data.ids) && data.ids.includes(attempt.id)) return false; // already explained
-    return data.count >= FREE_DAILY_LIMIT;
-  })();
+  const explanationGated = isExplanationGated(attempt.id);
   const correctIds = new Set(drill.correct_red_flag_ids);
 
   // Personalized "just one more" nudge shown after reveal

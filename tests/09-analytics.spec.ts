@@ -136,3 +136,24 @@ test("session mode: session_id on events; reload does not re-fire slot 0 start",
   expect(named(log, "session_started")).toHaveLength(0);
   expect(named(log, "drill_started").filter((e) => e.properties.mode === "session")).toHaveLength(0);
 });
+
+test("reaching the daily explanation limit fires explanation_limit_hit once per round", async ({ page }) => {
+  // Pretend 3 free explanations were already used today.
+  await page.evaluate(() => {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    localStorage.setItem("scamgym_daily_explains", JSON.stringify({ date: today, count: 3, ids: ["a", "b", "c"] }));
+  });
+  await completeDrill(page);
+  await expect(page.getByText(/used today.s 3 free full explanations/)).toBeVisible();
+  await expect.poll(async () => named(await events(page), "explanation_limit_hit").length).toBe(1);
+  const hit = named(await events(page), "explanation_limit_hit")[0];
+  expect(hit.properties.limit).toBe(3);
+  expect(hit.properties.drillId).toEqual(expect.any(String));
+});
+
+test("under the limit, explanation_limit_hit does not fire", async ({ page }) => {
+  await completeDrill(page);
+  await expect(page.getByText(/Loading result/)).toHaveCount(0);
+  expect(named(await events(page), "explanation_limit_hit")).toHaveLength(0);
+});

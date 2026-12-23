@@ -30,6 +30,9 @@ Properties on **every** event (super properties + per-event): `app_version` (e.g
 | `first_practice_completed` | Same moment as the install's first `drill_completed`. Guarded by a localStorage flag and "no prior attempts", so upgraders who practised before this build don't fire it. | Any later completion. Fires again after reinstall or Clear data (new install). | same as `drill_completed` |
 | `session_started` | A new 10-drill session is created. | A stored session is resumed. | `session_id`, `planned_drills` |
 | `session_completed` | The 10th drill of a session is saved. | Session abandoned. | `session_id`, `duration_sec`, `total`, `correct`, `accuracy`, `xpEarned` |
+| `explanation_limit_hit` | A free user opens a result after using today's 3 full explanations, so the breakdown is held back (once per round). | Pro users; a round already explained today. | `drillId`, `isCorrect`, `limit` |
+| `purchase_success` | Pro is unlocked after a purchase: web after Stripe checkout, Android after Google Play and our server verify it (Android from 1.0.16). | Cancelled or failed purchase. | `platform` (`web`/`android`) |
+| `purchase_restored` | Android Restore purchases finds and unlocks Pro (from 1.0.16). | No purchase found. | `platform` |
 | `error_save_attempt` | IndexedDB save throws. | — | `practice_id`, `error_name` (no message text) |
 | `pilot_code_set` | Tester saves or clears a code in Settings. | Invalid input (rejected in UI). | `pilot_code` |
 | `push_permission_result` | Right after the OS notification-permission prompt. | Permission was already decided. | `result` (`granted`/`denied`) |

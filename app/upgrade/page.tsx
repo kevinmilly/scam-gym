@@ -97,6 +97,7 @@ export default function UpgradePage() {
     if (result.ok) {
       unlockPremiumWithToken(result.token);
       setPremium(true);
+      track("purchase_success", { platform: "android" });
       setPlayMessage({ kind: "success", text: "Pro unlocked. Thanks for supporting Scam Gym!" });
     } else if (result.reason !== "cancelled") {
       setPlayMessage({ kind: "error", text: result.message || "Could not complete purchase. Please try again." });
@@ -112,6 +113,7 @@ export default function UpgradePage() {
     if (result.found) {
       unlockPremiumWithToken(result.token);
       setPremium(true);
+      track("purchase_restored", { platform: "android" });
       setPlayMessage({ kind: "success", text: "Pro restored. All features are now unlocked." });
     } else {
       setPlayMessage({ kind: "error", text: result.reason || "No previous purchase found on this account." });

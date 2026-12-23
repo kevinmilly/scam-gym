@@ -21,7 +21,8 @@
     "android:build-full": "npm run build:mobile && npm run android:sync && npm run android:bundle",
     "check:brands": "node scripts/check-brands.mjs",
     "test:unit": "node --import tsx --test tests/unit/*.unit.ts",
-    "check:api": "node scripts/api-health.mjs"
+    "check:api": "node scripts/api-health.mjs",
+    "metrics": "node scripts/metrics-report.mjs"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^8.2.0",
