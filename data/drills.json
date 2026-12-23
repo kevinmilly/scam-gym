@@ -681,7 +681,7 @@
       "from_name": "Maya Patel",
       "from_handle": "maya.patel@paybridge.com",
       "subject": "Following up on your application - Software Engineer role at PayBridge",
-      "body": "Hi Kevin,\n\nThanks for applying to the Software Engineer position at PayBridge. I'm a recruiter on the engineering team here.\n\nI'd love to set up a 30-minute intro call to tell you more about the role and learn about your background.\n\nAre you available this week? You can book a time here: cal.com/maya-paybridge\n\nLooking forward to connecting!\n\nMaya Patel\nTechnical Recruiter, PayBridge\npaybridge.com | TalentLink: talentlink.com/in/maya-patel-paybridge"
+      "body": "Hi Kevin,\n\nThanks for applying to the Software Engineer position at PayBridge. I'm a recruiter on the engineering team here.\n\nI'd love to set up a 30-minute intro call to tell you more about the role and learn about your background.\n\nAre you available this week? You can book a time here: paybridge.com/meet/maya\n\nLooking forward to connecting!\n\nMaya Patel\nTechnical Recruiter, PayBridge\npaybridge.com | TalentLink: talentlink.com/in/maya-patel-paybridge"
     },
     "red_flags": [
       {
@@ -1000,7 +1000,7 @@
       "from_name": "ParkNow",
       "from_handle": "+1 (917) 555-0173",
       "subject": null,
-      "body": "ParkNow: Your parking session at Lot B has expired. Avoid a $75 fine — extend your session now: [QR Code image] or bit.ly/parknow-extend"
+      "body": "ParkNow: Your parking session at Lot B has expired. Avoid a $75 fine — extend your session now: [QR Code image] or qk-link.co/parknow-extend"
     },
     "red_flags": [
       {
@@ -1009,7 +1009,7 @@
       },
       {
         "id": "url_shortener",
-        "label": "Uses URL shortener (bit.ly)"
+        "label": "Uses URL shortener (qk-link.co)"
       },
       {
         "id": "urgency_fine_threat",
@@ -1029,7 +1029,7 @@
       "short": "Legitimate parking apps contact you through their own app, not random texts with shortlinks. This is a fake parking scam.",
       "tells": [
         "Legitimate parking apps send notifications through the app, not unsolicited SMS from random numbers",
-        "URL shorteners (bit.ly) hide the destination — a red flag in any payment context",
+        "URL shorteners (qk-link.co) hide the destination — a red flag in any payment context",
         "The fine threat ($75) is designed to make a small payment feel worth avoiding without thinking",
         "Real parking services only have your phone number if you registered through an official app — they don't text you out of the blue"
       ],
@@ -1235,7 +1235,7 @@
       "from_name": "Apex Devices Support",
       "from_handle": "no-reply@email.apexdevices.com",
       "subject": "Your Apex ID was used to sign in on a new device",
-      "body": "Your Apex ID (kevin@example.com) was used to sign in to ApexCloud via a web browser.\n\nDate and Time: February 26, 2026, 3:14 PM EST\nBrowser: Chrome on CompuOS\n\nIf you recently signed in, you can disregard this email.\n\nIf you didn't sign in, your account may be compromised. Go to your Apex ID account page at account.apexdevices.com.\n\nApex Devices Support"
+      "body": "Your Apex ID (kevin@example.com) was used to sign in to ApexCloud via a web browser.\n\nDate and Time: February 26, 2026, 3:14 PM EST\nBrowser: Web browser on CompuOS\n\nIf you recently signed in, you can disregard this email.\n\nIf you didn't sign in, your account may be compromised. Go to your Apex ID account page at account.apexdevices.com.\n\nApex Devices Support"
     },
     "red_flags": [
       {
@@ -1319,7 +1319,7 @@
       },
       {
         "id": "impersonation",
-        "label": "Handle mimics real company (LinkedlN vs TalentLink)"
+        "label": "Handle mimics real company (TalentLlnk vs TalentLink)"
       },
       {
         "id": "too_good_to_be_true",
@@ -2351,7 +2351,7 @@
       "from_name": "SocialHub",
       "from_handle": "security@socialhub-mail.com",
       "subject": "We noticed a new login to your SocialHub account",
-      "body": "Hi Kevin,\n\nWe noticed a new login to your SocialHub account from a device we don't recognize.\n\nBrowser: Chrome on CompuOS\nLocation: New York, NY\nDate: Feb 26, 2026 at 3:02 PM\n\nWas this you? If so, you don't need to do anything.\n\nIf this wasn't you, go to socialhub.com/hacked to secure your account.\n\nThe SocialHub Security Team"
+      "body": "Hi Kevin,\n\nWe noticed a new login to your SocialHub account from a device we don't recognize.\n\nBrowser: Web browser on CompuOS\nLocation: New York, NY\nDate: Feb 26, 2026 at 3:02 PM\n\nWas this you? If so, you don't need to do anything.\n\nIf this wasn't you, go to socialhub.com/hacked to secure your account.\n\nThe SocialHub Security Team"
     },
     "red_flags": [
       {
@@ -2601,7 +2601,7 @@
       "from_name": "CloudDrive",
       "from_handle": "no-reply@clouddrive.io",
       "subject": "New sign-in to CloudDrive",
-      "body": "Hi Kevin,\n\nA new device just signed in to your CloudDrive account.\n\nDevice: Chrome on CompuOS\nTime: February 26, 2026, 3:30 PM EST\nLocation: New York, NY\n\nIf this was you, you're all set. If not, visit clouddrive.io/account/security to review your sessions and sign out remotely.\n\nThe CloudDrive Team"
+      "body": "Hi Kevin,\n\nA new device just signed in to your CloudDrive account.\n\nDevice: Web browser on CompuOS\nTime: February 26, 2026, 3:30 PM EST\nLocation: New York, NY\n\nIf this was you, you're all set. If not, visit clouddrive.io/account/security to review your sessions and sign out remotely.\n\nThe CloudDrive Team"
     },
     "red_flags": [
       {
@@ -4379,7 +4379,7 @@
       "from_name": "Marcus Webb",
       "from_handle": "@marcuswebb83",
       "subject": null,
-      "body": "Hey Kevin! It's Marcus — we went to NYU together, I was in your Intro to CS class with Prof. Hernandez. I lost your number after changing phones a few years ago. Found you on here. I'm in NYC next week — would love to grab coffee and catch up if you're around?"
+      "body": "Hey Kevin! It's Marcus — we went to Midland State together, I was in your Intro to CS class with Prof. Hernandez. I lost your number after changing phones a few years ago. Found you on here. I'm in NYC next week — would love to grab coffee and catch up if you're around?"
     },
     "red_flags": [
       {
@@ -4748,7 +4748,7 @@
       "from_name": "HarborStay Hotels",
       "from_handle": "noreply@harborstay.com",
       "subject": "Your digital room key is ready — HarborStay NYC, March 1",
-      "body": "Hi Kevin,\n\nYour room is ready for mobile check-in.\n\nReservation: #HST-4421897\nProperty: HarborStay Marquis NYC\nCheck-in: March 1, 2026 | Room 1804\n\nScan the QR code below to activate your digital room key via the HarborStay Rewards app, or use your confirmation number to check in at the front desk.\n\nHarborStay Rewards"
+      "body": "Hi Kevin,\n\nYour room is ready for mobile check-in.\n\nReservation: #HST-4421897\nProperty: HarborStay Grand NYC\nCheck-in: March 1, 2026 | Room 1804\n\nScan the QR code below to activate your digital room key via the HarborStay Rewards app, or use your confirmation number to check in at the front desk.\n\nHarborStay Rewards"
     },
     "red_flags": [
       {
@@ -4874,8 +4874,8 @@
     "message": {
       "from_name": "TicketVault",
       "from_handle": "noreply@ticketvault.com",
-      "subject": "Your tickets for The Weeknd — March 8, Madison Square Garden",
-      "body": "Hi Kevin,\n\nYour tickets are confirmed!\n\nEvent: The Weeknd — After Hours Til Dawn Tour\nDate: Saturday, March 8, 2026\nVenue: Madison Square Garden, New York\nSection: 104 | Row 12 | Seats 7–8\n\nShow your QR code at the gate. Access your tickets anytime in the TicketVault app.\n\nTicketVault"
+      "subject": "Your tickets for Nora Vale — March 8, Harborview Arena",
+      "body": "Hi Kevin,\n\nYour tickets are confirmed!\n\nEvent: Nora Vale — Open Skies Tour\nDate: Saturday, March 8, 2026\nVenue: Harborview Arena, New York\nSection: 104 | Row 12 | Seats 7–8\n\nShow your QR code at the gate. Access your tickets anytime in the TicketVault app.\n\nTicketVault"
     },
     "red_flags": [
       {
@@ -10382,14 +10382,14 @@
     "ai_amplified": false,
     "message": {
       "from_name": "JobBoard Alerts",
-      "from_handle": "alerts@glassdoor-jobs.net",
+      "from_handle": "alerts@jobboard-jobs.net",
       "subject": "Your JobBoard review was flagged — verify account to avoid suspension",
-      "body": "A recent review you posted may violate our community guidelines. To prevent account suspension, please verify your identity at the link below within 48 hours.\n\nVerify: glassdoor-jobs.net/verify-account\n\nFailure to verify will result in removal of your profile and reviews."
+      "body": "A recent review you posted may violate our community guidelines. To prevent account suspension, please verify your identity at the link below within 48 hours.\n\nVerify: jobboard-jobs.net/verify-account\n\nFailure to verify will result in removal of your profile and reviews."
     },
     "red_flags": [
       {
         "id": "lookalike_domain",
-        "label": "glassdoor-jobs.net, not glassdoor.com"
+        "label": "jobboard-jobs.net, not jobboard.com"
       },
       {
         "id": "account_suspension_threat",
@@ -10662,10 +10662,10 @@
     "context": "job_seeker",
     "ai_amplified": false,
     "message": {
-      "from_name": "Sterling Background Services",
-      "from_handle": "noreply@sterlingcheck.com",
+      "from_name": "Beacon Background Services",
+      "from_handle": "noreply@beaconcheck.com",
       "subject": "Background check requested by Apex Technologies",
-      "body": "Apex Technologies has requested a background check as part of your pre-employment process. Please complete the form at sterlingcheck.com/candidate to submit your information securely.\n\nThis authorization expires in 7 days. If you have not applied to Apex Technologies, disregard this email."
+      "body": "Apex Technologies has requested a background check as part of your pre-employment process. Please complete the form at beaconcheck.com/candidate to submit your information securely.\n\nThis authorization expires in 7 days. If you have not applied to Apex Technologies, disregard this email."
     },
     "red_flags": [
       {
@@ -10731,7 +10731,7 @@
       "from_name": "Derek Walsh — Veritas HR",
       "from_handle": "dwalsh@veritashr.com",
       "subject": "Offer Letter — Product Manager, Veritas",
-      "body": "Hi Jordan,\n\nPlease find attached your offer letter for the Product Manager position at Veritas. Start date: March 10. Salary: $95,000/year plus benefits.\n\nWe use Workday for onboarding — you'll receive a separate invite from workday.com within 24 hours to complete your forms.\n\nPlease sign via SignVault (a separate email will follow from signvault.com) and return by February 28.\n\nCongratulations!\nDerek Walsh | VP of HR | Veritas"
+      "body": "Hi Jordan,\n\nPlease find attached your offer letter for the Product Manager position at Veritas. Start date: March 10. Salary: $95,000/year plus benefits.\n\nWe use PeopleHub for onboarding — you'll receive a separate invite from peoplehub.com within 24 hours to complete your forms.\n\nPlease sign via SignVault (a separate email will follow from signvault.com) and return by February 28.\n\nCongratulations!\nDerek Walsh | VP of HR | Veritas"
     },
     "red_flags": [
       {
@@ -11818,18 +11818,18 @@
     "ai_amplified": false,
     "message": {
       "from_name": "Consumer Standards Bureau — Complaint Division",
-      "from_handle": "complaints@bbb-complaint-portal.org",
+      "from_handle": "complaints@csb-complaint-portal.org",
       "subject": "Consumer complaint filed against your business — response required",
-      "body": "A consumer complaint (Case #BBB-2024-04419) has been filed against your business. You have 7 days to respond or your BBB accreditation will be suspended. View and respond to the complaint: bbb-complaint-portal.org/case/04419\n\nImmediate response is required to maintain your rating."
+      "body": "A consumer complaint (Case #CSB-2024-04419) has been filed against your business. You have 7 days to respond or your CSB accreditation will be suspended. View and respond to the complaint: csb-complaint-portal.org/case/04419\n\nImmediate response is required to maintain your rating."
     },
     "red_flags": [
       {
         "id": "bbb_lookalike_domain",
-        "label": "bbb-complaint-portal.org, not bbb.org"
+        "label": "csb-complaint-portal.org, not consumerstandards.org"
       },
       {
         "id": "accreditation_suspension_threat",
-        "label": "BBB accreditation suspension threat"
+        "label": "CSB accreditation suspension threat"
       },
       {
         "id": "7_day_response_window",
@@ -11846,16 +11846,16 @@
       "link_to_external_portal"
     ],
     "explanation": {
-      "short": "The BBB sends all communications from bbb.org — any BBB complaint notice from a different domain is fake.",
+      "short": "The CSB sends all communications from consumerstandards.org — any CSB complaint notice from a different domain is fake.",
       "tells": [
-        "The BBB's official domain is bbb.org — all legitimate complaint management happens there, not through third-party domains",
+        "The CSB's official domain is consumerstandards.org — all legitimate complaint management happens there, not through third-party domains",
         "Links in messages from lookalike domains commonly lead to phishing pages or malware downloads",
-        "Real BBB complaints include your business's specific accreditation details — generic notices are a red flag",
+        "Real CSB complaints include your business's specific accreditation details — generic notices are a red flag",
         "Threatening accreditation suspension is specifically designed to pressure businesses into clicking without thinking"
       ],
-      "safe_move": "Go directly to bbb.org by typing it into your browser and search for any complaints against your business using your business name.",
+      "safe_move": "Look up the bureau's official website yourself, then search for any complaints against your business using your business name.",
       "consequence": "The link may be designed to harvest your credentials or install malware — and any business details you provide could make follow-up scams more convincing.",
-      "behavioral_reinforcement": "The BBB only communicates through bbb.org — any other domain claiming to be the BBB is fake."
+      "behavioral_reinforcement": "The CSB only communicates through consumerstandards.org — any other domain claiming to be the CSB is fake."
     },
     "tags": [
       "bbb",
@@ -12929,26 +12929,26 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Medics Without Borders USA",
-      "from_handle": "donate@msf-usa-giving.org",
+      "from_handle": "donate@medicswithoutborders-giving.org",
       "subject": "Your support is urgently needed — Gaza medical crisis",
-      "body": "Dear [First Name],\n\nOur teams in Gaza are overwhelmed. We have run out of surgical supplies and our doctors are performing operations without anesthesia. The situation is catastrophic.\n\nMédecins Sans Frontières (MSF) has been operating in conflict zones for over 50 years. Your past generosity has saved lives — and we need you again today.\n\nMake a tax-deductible gift of $100 or more at:\nhttps://msf-usa-giving.org/emergency-appeal\n\nEIN: 13-3433452\n\nWe will send you a donation confirmation and tax receipt within 24 hours.\n\nThank you for standing with us,\n\nJason Cone\nExecutive Director, MSF-USA"
+      "body": "Dear [First Name],\n\nOur teams in Gaza are overwhelmed. We have run out of surgical supplies and our doctors are performing operations without anesthesia. The situation is catastrophic.\n\nMedics Without Borders has been operating in conflict zones for over 50 years. Your past generosity has saved lives — and we need you again today.\n\nMake a tax-deductible gift of $100 or more at:\nhttps://medicswithoutborders-giving.org/emergency-appeal\n\nEIN: 00-1234567\n\nWe will send you a donation confirmation and tax receipt within 24 hours.\n\nThank you for standing with us,\n\nPeter Lang\nExecutive Director, Medics Without Borders USA"
     },
     "red_flags": [
       {
         "id": "domain_not_official",
-        "label": "Email domain is not doctorswithoutborders.org"
+        "label": "Email domain is not medicswithoutborders.org"
       },
       {
         "id": "ein_misuse",
-        "label": "Uses real EIN to appear legitimate"
+        "label": "Uses a tax ID number to appear legitimate"
       },
       {
         "id": "real_exec_name",
-        "label": "Uses real executive director's name"
+        "label": "Signed by a named executive director"
       },
       {
         "id": "lookalike_domain",
-        "label": "msf-usa-giving.org mimics official domain"
+        "label": "medicswithoutborders-giving.org mimics official domain"
       },
       {
         "id": "conflict_zone_urgency",
@@ -12961,15 +12961,15 @@
       "ein_misuse"
     ],
     "explanation": {
-      "short": "This scam is sophisticated: it uses the real MSF EIN, a real executive's name, and a professional tone — but the domain 'msf-usa-giving.org' is not the official doctorswithoutborders.org.",
+      "short": "This scam is sophisticated: it includes a tax ID number, an executive's name, and a professional tone — but the domain 'medicswithoutborders-giving.org' is not the official medicswithoutborders.org.",
       "tells": [
-        "The official MSF USA donation domain is doctorswithoutborders.org — msf-usa-giving.org is a lookalike",
+        "The official Medics Without Borders donation domain is medicswithoutborders.org — medicswithoutborders-giving.org is a lookalike",
         "Scammers research and include real EINs and executive names to defeat skepticism",
-        "The sender domain 'msf-usa-giving.org' does not match any official MSF property",
+        "The sender domain 'medicswithoutborders-giving.org' does not match any official Medics Without Borders site",
         "Even a correct EIN in an email doesn't mean the payment destination is legitimate"
       ],
-      "safe_move": "Go directly to doctorswithoutborders.org in your browser to donate. Never use links from email.",
-      "consequence": "Your donation goes to fraudsters, not MSF field hospitals — and the real organization never receives it.",
+      "safe_move": "To donate, look up the charity's official website yourself. Never use links from email.",
+      "consequence": "Your donation goes to fraudsters, not field hospitals — and the real organization never receives it.",
       "behavioral_reinforcement": "A real EIN in an email proves nothing. The only safe donation path is a URL you type yourself."
     },
     "tags": [
@@ -12991,7 +12991,7 @@
       "from_name": "Bright Hope Children's Foundation",
       "from_handle": "giving@brighthopegiving.com",
       "subject": "A child is counting on you today, [First Name]",
-      "body": "Dear [First Name],\n\nEvery 2 minutes, a child is diagnosed with cancer.\n\nAt Bright Hope Children's Foundation, we never turn a child away based on a family's ability to pay. Thanks to supporters like you, we cover treatment costs, housing, and travel for every patient.\n\nBut right now, our end-of-fiscal-year campaign is $2.3 million short of our goal.\n\nWill you make a gift of $19/month to help close the gap?\n\nDonate securely: https://brighthopegiving.com/monthly-giving\n\nYour gift is 100% tax-deductible (EIN: 62-0646012).\n\nWith heartfelt thanks,\nRichard Shadyac Jr.\nPresident & CEO, ALSAC/Bright Hope"
+      "body": "Dear [First Name],\n\nEvery 2 minutes, a child is diagnosed with cancer.\n\nAt Bright Hope Children's Foundation, we never turn a child away based on a family's ability to pay. Thanks to supporters like you, we cover treatment costs, housing, and travel for every patient.\n\nBut right now, our end-of-fiscal-year campaign is $2.3 million short of our goal.\n\nWill you make a gift of $19/month to help close the gap?\n\nDonate securely: https://brighthopegiving.com/monthly-giving\n\nYour gift is 100% tax-deductible (EIN: 00-2468135).\n\nWith heartfelt thanks,\nWalter Emmons\nPresident & CEO, Bright Hope"
     },
     "red_flags": [
       {
@@ -13024,8 +13024,8 @@
       "short": "The real Bright Hope Foundation website is brighthopechildren.org. 'brighthopegiving.com' is a scammer-registered lookalike designed to intercept donations from emotionally engaged donors.",
       "tells": [
         "Bright Hope Foundation's official domain is brighthopechildren.org — the hyphenated '-giving.com' variant is a fraud domain",
-        "The CEO name Richard Shadyac Jr. is real and publicly available, making this more convincing",
-        "The EIN 62-0646012 is Bright Hope Foundation's real EIN — scammers use it to appear credible",
+        "Signing with a CEO's name proves nothing. Scammers copy names from a charity's public website",
+        "The EIN 00-2468135 is Bright Hope Foundation's real EIN — scammers use it to appear credible",
         "Monthly giving setup would enable ongoing unauthorized charges"
       ],
       "safe_move": "Navigate directly to brighthopechildren.org to make any donation to Bright Hope Foundation.",
@@ -13050,14 +13050,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Global Food Initiative USA",
-      "from_handle": "connect@wfpusa.org.giving-portal.net",
+      "from_handle": "connect@globalfoodinitiative.org.giving-portal.net",
       "subject": "Thank you for your past support — match deadline is midnight",
-      "body": "Dear [First Name],\n\nBecause of donors like you, WFP USA reached 158 million people with food assistance last year.\n\nTonight at midnight, an anonymous matching donor will triple every gift made through our Giving Tuesday portal — up to $500,000 total.\n\nYour previous donation of $50 has already been noted in our records. A matched gift of $50 tonight becomes $150 for hungry families.\n\nGive now at: https://wfpusa.org.giving-portal.net/triple-match\n\nThis donation is processed through WFP USA's secure giving partner. EIN: 13-4129110. Receipts issued within 48 hours.\n\n— WFP USA Development Team\n\nWFP USA is a registered 501(c)(3). To unsubscribe, click here."
+      "body": "Dear [First Name],\n\nBecause of donors like you, Global Food Initiative USA reached 158 million people with food assistance last year.\n\nTonight at midnight, an anonymous matching donor will triple every gift made through our Giving Tuesday portal — up to $500,000 total.\n\nYour previous donation of $50 has already been noted in our records. A matched gift of $50 tonight becomes $150 for hungry families.\n\nGive now at: https://globalfoodinitiative.org.giving-portal.net/triple-match\n\nThis donation is processed through Global Food Initiative USA's secure giving partner. EIN: 00-7654321. Receipts issued within 48 hours.\n\n— Global Food Initiative USA Development Team\n\nGlobal Food Initiative USA is a registered 501(c)(3). To unsubscribe, click here."
     },
     "red_flags": [
       {
         "id": "subdomain_spoof",
-        "label": "wfpusa.org is a subdomain of giving-portal.net"
+        "label": "globalfoodinitiative.org is a subdomain of giving-portal.net"
       },
       {
         "id": "triple_match_fabricated",
@@ -13083,14 +13083,14 @@
       "third_party_processor_excuse"
     ],
     "explanation": {
-      "short": "The URL 'wfpusa.org.giving-portal.net' is actually a subdomain of giving-portal.net — not wfpusa.org. The fake prior donation reference is a personalization trick to lower your guard.",
+      "short": "The URL 'globalfoodinitiative.org.giving-portal.net' is actually a subdomain of giving-portal.net — not globalfoodinitiative.org. The fake prior donation reference is a personalization trick to lower your guard.",
       "tells": [
-        "In 'wfpusa.org.giving-portal.net', the real domain is giving-portal.net — wfpusa.org is just a subdomain label",
+        "In 'globalfoodinitiative.org.giving-portal.net', the real domain is giving-portal.net — globalfoodinitiative.org is just a subdomain label",
         "Referencing your '$50 past donation' is fabricated data to make the email feel personal and legitimate",
         "'Secure giving partner' language intentionally obscures the actual payment recipient",
         "Triple-match deadlines at midnight are manufactured scarcity — real matching campaigns are publicly announced"
       ],
-      "safe_move": "Go to wfpusa.org directly in your browser. If a triple-match campaign is real, it will be prominently on their homepage.",
+      "safe_move": "Look up the charity's official website yourself. If a triple-match campaign is real, it will be prominently on their homepage.",
       "consequence": "Your payment goes to a criminal's payment processor, disguised behind a URL that appears to begin with the real domain.",
       "behavioral_reinforcement": "Read URLs right-to-left: the actual domain is the part just before the first single slash. Everything before that is a path or subdomain."
     },
@@ -13654,7 +13654,7 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Shipping Notifications",
-      "from_handle": "notify@ups-delivery-tracking.com",
+      "from_handle": "notify@swiftship-delivery-tracking.com",
       "subject": "Your package could not be delivered - Action required",
       "body": "Dear Customer,\n\nWe attempted to deliver your package today but were unable to complete the delivery.\n\nPlease review the attached delivery notice and follow the instructions to reschedule.\n\nAttachment: DeliveryNotice_UPS.zip\n\nThis notice will expire in 48 hours.\n\nSwiftShip Customer Service"
     },
@@ -13683,9 +13683,9 @@
       "generic_greeting"
     ],
     "explanation": {
-      "short": "SwiftShip uses swiftship.com for all official email — not 'ups-delivery-tracking.com'. The .zip attachment likely contains malware.",
+      "short": "SwiftShip uses swiftship.com for all official email — not 'swiftship-delivery-tracking.com'. The .zip attachment likely contains malware.",
       "tells": [
-        "The sender domain 'ups-delivery-tracking.com' is not SwiftShip's official domain",
+        "The sender domain 'swiftship-delivery-tracking.com' is not SwiftShip's official domain",
         "Real SwiftShip delivery notices include your tracking number, not a vague generic message",
         "Legitimate shipping notifications never require you to open a zip file",
         "The 48-hour expiry creates artificial pressure to act without thinking"
@@ -13944,7 +13944,7 @@
     "message": {
       "from_name": "StreamBox Billing",
       "from_handle": "+1-888-555-0199",
-      "body": "NETFLIXX ALERT: Ur subscription has EXPIRD. Pay now or lose access 2day!! Click: http://netlfix-renew.xyz/pay HURRY!!!"
+      "body": "NETFLIXX ALERT: Ur subscription has EXPIRD. Pay now or lose access 2day!! Click: http://streembox-renew.xyz/pay HURRY!!!"
     },
     "red_flags": [
       {
@@ -13978,7 +13978,7 @@
       "short": "StreamBox is misspelled, the URL is a fake domain, and the language is nothing like a real billing alert. This is an obvious subscription renewal scam.",
       "tells": [
         "'NETFLIXX' with two X's is not StreamBox — the misspelling slips past basic brand filters",
-        "'netlfix-renew.xyz' is a scam domain — StreamBox uses streambox.com only",
+        "'streembox-renew.xyz' is a scam domain — StreamBox uses streambox.com only",
         "Real StreamBox never texts you in SMS shorthand ('Ur', '2day')",
         "Legitimate subscription services give advance notice, not panicked same-day warnings"
       ],
@@ -14121,14 +14121,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SafeGuard Renewal Team",
-      "from_handle": "renewals@safeguardlifelock-billing.com",
+      "from_handle": "renewals@safeguard360-billing.com",
       "subject": "Your SafeGuard 360 protection expires tomorrow",
-      "body": "Hello,\n\nYour SafeGuard 360 Deluxe subscription expires tomorrow. After expiration, your devices will no longer be protected.\n\nRenew today for just $49.99 and keep protecting up to 5 devices.\n\nSpecial offer: Renew now and save 30% — offer ends at midnight.\n\n[Renew Now] http://safeguardlifelock-billing.com/renew\n\nIf you have questions, call our support line: 1-800-555-0412\n\nThe SafeGuard Renewal Team"
+      "body": "Hello,\n\nYour SafeGuard 360 Deluxe subscription expires tomorrow. After expiration, your devices will no longer be protected.\n\nRenew today for just $49.99 and keep protecting up to 5 devices.\n\nSpecial offer: Renew now and save 30% — offer ends at midnight.\n\n[Renew Now] http://safeguard360-billing.com/renew\n\nIf you have questions, call our support line: 1-800-555-0412\n\nThe SafeGuard Renewal Team"
     },
     "red_flags": [
       {
         "id": "unofficial_norton_domain",
-        "label": "Domain not safeguard.com or gen.com"
+        "label": "Domain not safeguard.com"
       },
       {
         "id": "midnight_deadline_pressure",
@@ -14149,9 +14149,9 @@
       "no_account_details"
     ],
     "explanation": {
-      "short": "SafeGuard's official domain is safeguard.com — not 'safeguardlifelock-billing.com'. The artificial deadline and missing account details are classic scam patterns.",
+      "short": "SafeGuard's official domain is safeguard.com — not 'safeguard360-billing.com'. The artificial deadline and missing account details are classic scam patterns.",
       "tells": [
-        "Official SafeGuard billing comes from safeguard.com, not 'safeguardlifelock-billing.com'",
+        "Official SafeGuard billing comes from safeguard.com, not 'safeguard360-billing.com'",
         "Real renewal emails include your account name or partial card info to prove legitimacy",
         "The 'midnight offer ends' pressure is designed to make you act before thinking",
         "The renewal link goes to the fake domain, not a real SafeGuard payment page"
@@ -14179,7 +14179,7 @@
       "from_name": "NovaMart Plus",
       "from_handle": "no-reply@novamart-plus-billing.com",
       "subject": "Your NovaMart Plus membership – payment method needs updating",
-      "body": "Hello,\n\nWe were unable to process the automatic renewal payment for your NovaMart Plus membership.\n\nMembership: NovaMart Plus Annual\nNext billing date: April 10, 2026\nAmount due: $139.00\n\nTo avoid losing your Plus benefits — including free two-day shipping, Plus Video, and Plus Music — please update your payment method within 48 hours.\n\n[Update Payment Method]\n\nIf you've recently updated your payment information, please disregard this notice.\n\nThank you for being a Plus member.\n\nNovaMart Customer Service\n410 Terry Ave N, Seattle, WA 98109"
+      "body": "Hello,\n\nWe were unable to process the automatic renewal payment for your NovaMart Plus membership.\n\nMembership: NovaMart Plus Annual\nNext billing date: April 10, 2026\nAmount due: $139.00\n\nTo avoid losing your Plus benefits — including free two-day shipping, Plus Video, and Plus Music — please update your payment method within 48 hours.\n\n[Update Payment Method]\n\nIf you've recently updated your payment information, please disregard this notice.\n\nThank you for being a Plus member.\n\nNovaMart Customer Service\n410 Market Way, Bayview, WA 98000"
     },
     "red_flags": [
       {
@@ -14235,7 +14235,7 @@
       "from_name": "TuneStream",
       "from_handle": "no-reply@tunestream-account.com",
       "subject": "Important notice about your TuneStream Premium plan",
-      "body": "Hi [Name],\n\nWe wanted to let you know that your TuneStream Premium Individual plan will renew on April 15, 2026 for $11.99.\n\nWe noticed your payment method on file may have expired. To ensure uninterrupted listening, please confirm your payment details are up to date.\n\nVerify Payment Details →\n\nIf your details are already current, you don't need to do anything — your subscription will renew automatically.\n\nHaving trouble? Visit our Help Center or contact support.\n\nThe TuneStream Team\n\nTuneStream AB | Regeringsgatan 19, 111 53 Stockholm, Sweden\nUnsubscribe from non-essential emails"
+      "body": "Hi [Name],\n\nWe wanted to let you know that your TuneStream Premium Individual plan will renew on April 15, 2026 for $11.99.\n\nWe noticed your payment method on file may have expired. To ensure uninterrupted listening, please confirm your payment details are up to date.\n\nVerify Payment Details →\n\nIf your details are already current, you don't need to do anything — your subscription will renew automatically.\n\nHaving trouble? Visit our Help Center or contact support.\n\nThe TuneStream Team\n\nTuneStream AB | 12 Harbor Lane, Bayview, CA 90000\nUnsubscribe from non-essential emails"
     },
     "red_flags": [
       {
@@ -14356,7 +14356,7 @@
       "from_name": "SearchNet Account Security",
       "from_handle": "security-noreply@searchnet-account-alerts.com",
       "subject": "We detected a new sign-in to your SearchNet Account",
-      "body": "Hi,\n\nWe detected a sign-in to your SearchNet Account from a new device.\n\nDevice: CompuOS PC\nLocation: Chicago, IL, USA\nTime: April 8, 2026 at 9:14 AM\n\nIf this was you, you can safely ignore this email.\n\nIf this wasn't you, your account may be compromised. Secure your account immediately:\n\n[Secure Your Account]\nhttps://accounts-searchnet-security.com/signin/v2/challenge/pwd?continue=myaccount\n\nThe SearchNet Accounts Team\nSearchNet LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043"
+      "body": "Hi,\n\nWe detected a sign-in to your SearchNet Account from a new device.\n\nDevice: CompuOS PC\nLocation: Chicago, IL, USA\nTime: April 8, 2026 at 9:14 AM\n\nIf this was you, you can safely ignore this email.\n\nIf this wasn't you, your account may be compromised. Secure your account immediately:\n\n[Secure Your Account]\nhttps://accounts-searchnet-security.com/signin/v2/challenge/pwd?continue=myaccount\n\nThe SearchNet Accounts Team\nSearchNet LLC, 400 Search Way, Bayview, CA 90000"
     },
     "red_flags": [
       {
@@ -14415,7 +14415,7 @@
       "from_name": "TechCorp Security",
       "from_handle": "security@accountprotection.techcorp.com.securityalert-id8821.net",
       "subject": "Action required: Unusual sign-in activity on your TechCorp account",
-      "body": "Dear [FirstName],\n\nWe've detected unusual activity on your TechCorp account and have temporarily limited access to protect you.\n\nAccount: [email redacted for security]\nEvent: Sign-in from unfamiliar location\nLocation: Kyiv, Ukraine\nDate: April 8, 2026 – 3:47 AM\n\nIf you recognize this activity, no further action is needed.\n\nIf you don't recognize this sign-in, please verify your identity immediately to restore full access:\n\nhttps://accountprotection.techcorp.com/reactivate?id=a88f2&ref=security\n\nThis link expires in 24 hours.\n\nTechCorp Account Security Team\nTechCorp Corporation | One TechCorp Way, Redmond, WA 98052"
+      "body": "Dear [FirstName],\n\nWe've detected unusual activity on your TechCorp account and have temporarily limited access to protect you.\n\nAccount: [email redacted for security]\nEvent: Sign-in from unfamiliar location\nLocation: Kyiv, Ukraine\nDate: April 8, 2026 – 3:47 AM\n\nIf you recognize this activity, no further action is needed.\n\nIf you don't recognize this sign-in, please verify your identity immediately to restore full access:\n\nhttps://accountprotection.techcorp.com/reactivate?id=a88f2&ref=security\n\nThis link expires in 24 hours.\n\nTechCorp Account Security Team\nTechCorp Corporation | One TechCorp Way, Bayview, WA 98000"
     },
     "red_flags": [
       {
@@ -14590,7 +14590,7 @@
       "from_name": "TechCorp Support Team",
       "from_handle": "support@compuos-helpdesk-service.com",
       "subject": "Case #MS-2024-774821 — Suspicious Sign-In Detected on Your Device",
-      "body": "Dear TechCorp Customer,\n\nOur security systems have flagged unusual activity on a device registered to your TechCorp account. A sign-in attempt was made from an unrecognized location (Lagos, Nigeria) at 3:42 AM on April 6, 2024.\n\nCase Reference: MS-2024-774821\nDevice: DESKTOP-K7RQ2NX (CompuOS 11 Home)\nRisk Level: HIGH\n\nTo prevent unauthorized access, a TechCorp Certified Technician has been assigned to your case. Please call our Priority Support Line within 24 hours:\n\n📞 1-888-555-0114\n\nHave your case number ready. Our technician may ask to connect remotely to verify your account security settings.\n\nTechCorp Security Team\nOne TechCorp Way, Redmond, WA 98052"
+      "body": "Dear TechCorp Customer,\n\nOur security systems have flagged unusual activity on a device registered to your TechCorp account. A sign-in attempt was made from an unrecognized location (Lagos, Nigeria) at 3:42 AM on April 6, 2024.\n\nCase Reference: MS-2024-774821\nDevice: DESKTOP-K7RQ2NX (CompuOS 11 Home)\nRisk Level: HIGH\n\nTo prevent unauthorized access, a TechCorp Certified Technician has been assigned to your case. Please call our Priority Support Line within 24 hours:\n\n📞 1-888-555-0114\n\nHave your case number ready. Our technician may ask to connect remotely to verify your account security settings.\n\nTechCorp Security Team\nOne TechCorp Way, Bayview, WA 98000"
     },
     "red_flags": [
       {
@@ -14983,12 +14983,12 @@
     "message": {
       "from_name": "SwiftShip Alerts",
       "from_handle": "+19174528830",
-      "body": "SwiftShip Alert: Package SW-00-0000-0000 on hold. Customs inspection fee of $6.20 required for release. Pay at: ups-customs-release.com/pay — Ref: CUS-88410. Package held at regional facility. Respond within 3 days."
+      "body": "SwiftShip Alert: Package SW-00-0000-0000 on hold. Customs inspection fee of $6.20 required for release. Pay at: swiftship-customs-release.com/pay — Ref: CUS-88410. Package held at regional facility. Respond within 3 days."
     },
     "red_flags": [
       {
         "id": "ups_fake_domain",
-        "label": "Link goes to ups-customs-release.com, not swiftship.com"
+        "label": "Link goes to swiftship-customs-release.com, not swiftship.com"
       },
       {
         "id": "ups_not_customs_agent",
@@ -15013,7 +15013,7 @@
       "tells": [
         "SwiftShip SMS alerts come from short code 69877, never a 10-digit number",
         "Customs fees on international packages are paid through CBP.gov or at the post office, not via carrier SMS",
-        "The domain ups-customs-release.com is not a SwiftShip domain",
+        "The domain swiftship-customs-release.com is not a SwiftShip domain",
         "The 1Z tracking format is correct for SwiftShip, but the number itself is fabricated"
       ],
       "safe_move": "Go to swiftship.com/track and enter the tracking number. If there's a real customs hold, SwiftShip will have instructions on their official site.",
@@ -15344,7 +15344,7 @@
         "The correct response to a damaged meter QR code is to use another payment method or nearby meter",
         "The scam exploits the rise of real QR-based parking payment systems"
       ],
-      "safe_move": "Use your city's official parking app (e.g., ParkMobile, PayByPhone) and enter the meter number manually, or find an alternative payment kiosk.",
+      "safe_move": "Use your city's official parking app and enter the meter number manually, or find an alternative payment kiosk.",
       "consequence": "Scanning the QR code leads to a convincing fake parking payment page that steals your credit card details.",
       "behavioral_reinforcement": "Only scan parking QR codes that are physically attached to the meter — never scan codes sent to you via text."
     },
@@ -15703,7 +15703,7 @@
       "from_name": "Tax Agency Taxpayer Services",
       "from_handle": "taxpayer.services@taxagency-secure-notice.com",
       "subject": "Tax Agency Notice CP2000 — Underreported Income Requires Response by April 14",
-      "body": "Dear Taxpayer,\n\nOur records indicate that income reported on your 2023 Form 1040 does not match third-party information returns filed with the tax agency (Form 1099-NEC, Payer EIN: 47-3821900). A discrepancy of $3,847.00 has been identified.\n\nCase Reference: Tax Agency-2024-CP2000-77412\n\nYou must resolve this balance to avoid additional penalties under IRC §6662. Payment options:\n— Pay online via secure Tax Agency payment portal (link below)\n— Purchase Tax Agency-approved payment vouchers at any major retailer\n\nFailure to respond by April 14, 2024 may result in a federal tax lien filed against your property.\n\nClick here to access your secure taxpayer account and resolve this matter.\n\nInternal Revenue Service\n1111 Constitution Ave NW, Washington, DC 20224\nTaxpayer Advocate: 1-877-555-0118"
+      "body": "Dear Taxpayer,\n\nOur records indicate that income reported on your 2023 Form 1040 does not match third-party information returns filed with the tax agency (Form 1099-NEC, Payer EIN: 47-3821900). A discrepancy of $3,847.00 has been identified.\n\nCase Reference: Tax Agency-2024-CP2000-77412\n\nYou must resolve this balance to avoid additional penalties under IRC §6662. Payment options:\n— Pay online via secure Tax Agency payment portal (link below)\n— Purchase Tax Agency-approved payment vouchers at any major retailer\n\nFailure to respond by April 14, 2024 may result in a federal tax lien filed against your property.\n\nClick here to access your secure taxpayer account and resolve this matter.\n\nTax Agency\n100 Federal Way, Washington, DC 20000\nTaxpayer Advocate: 1-877-555-0118"
     },
     "red_flags": [
       {
@@ -15986,7 +15986,7 @@
       "from_name": "TechCorp Account Team",
       "from_handle": "account-security@techcorponline-support.net",
       "subject": "Unusual Sign-In Activity: Your TechCorp Account Requires Verification",
-      "body": "Dear TechCorp Account User,\n\nWe have detected sign-in activity that doesn't match your usual patterns:\n\nSign-in attempt:\nApp: MailHub Mobile\nLocation: Lagos, Nigeria\nDate/Time: April 6, 2024 — 11:17 PM UTC\nStatus: Blocked (suspicious activity)\n\nTo confirm your identity and restore full account access, please verify your account within the next 12 hours. After this period, your account will be placed in restricted mode and your MailHub, CloudDrive, and WorkChat access will be suspended.\n\n[Verify Your Identity Now →]\n\nIf you initiated this sign-in, you may disregard this message.\n\nTechCorp Support\nOne TechCorp Way, Redmond, WA 98052"
+      "body": "Dear TechCorp Account User,\n\nWe have detected sign-in activity that doesn't match your usual patterns:\n\nSign-in attempt:\nApp: MailHub Mobile\nLocation: Lagos, Nigeria\nDate/Time: April 6, 2024 — 11:17 PM UTC\nStatus: Blocked (suspicious activity)\n\nTo confirm your identity and restore full account access, please verify your account within the next 12 hours. After this period, your account will be placed in restricted mode and your MailHub, CloudDrive, and WorkChat access will be suspended.\n\n[Verify Your Identity Now →]\n\nIf you initiated this sign-in, you may disregard this message.\n\nTechCorp Support\nOne TechCorp Way, Bayview, WA 98000"
     },
     "red_flags": [
       {
@@ -16042,7 +16042,7 @@
       "from_name": "FruitTech",
       "from_handle": "no_reply@fruittech.com.id-verify.net",
       "subject": "Your FruitTech ID has been locked — Verification required",
-      "body": "Dear [First Name],\n\nYour FruitTech ID (•••••@quickmail.com) has been locked because we noticed unusual activity on your account. For your protection, we've temporarily limited access to FruitTech Pay, CloudSync, and FruitTech Apps.\n\nTo unlock your account, verify your information:\n\n[Unlock FruitTech ID →]\n\nIf you don't verify by April 10, 2024, your account will remain locked and you may lose access to purchased content.\n\nIf you believe you received this email in error, visit fruittech.com/support.\n\nFruitTech Support\nFruitTech Inc., One FruitTech Park Way, Cupertino, CA 95014\n© 2024 FruitTech Inc. All rights reserved."
+      "body": "Dear [First Name],\n\nYour FruitTech ID (•••••@quickmail.com) has been locked because we noticed unusual activity on your account. For your protection, we've temporarily limited access to FruitTech Pay, CloudSync, and FruitTech Apps.\n\nTo unlock your account, verify your information:\n\n[Unlock FruitTech ID →]\n\nIf you don't verify by April 10, 2024, your account will remain locked and you may lose access to purchased content.\n\nIf you believe you received this email in error, visit fruittech.com/support.\n\nFruitTech Support\nFruitTech Inc., One FruitTech Way, Bayview, CA 90000\n© 2024 FruitTech Inc. All rights reserved."
     },
     "red_flags": [
       {
@@ -16097,7 +16097,7 @@
       "from_name": "SearchNet",
       "from_handle": "noreply@searchnet.com.accounts-activity.net",
       "subject": "Critical security alert for your linked SearchNet Account",
-      "body": "Hi,\n\nA critical security alert was triggered for your SearchNet Account.\n\nSomeone has your password.\n\nSearchNet detected that your password was found in a data breach from a third-party site. Your account may be at risk if you use the same password elsewhere.\n\nWhat you should do:\nChange your password immediately.\n\n[Go to SearchNet Account →]\n\nYou're receiving this email because automatic security alerts are enabled for your account.\n\nThe SearchNet Accounts Team\n\n© 2024 SearchNet LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043"
+      "body": "Hi,\n\nA critical security alert was triggered for your SearchNet Account.\n\nSomeone has your password.\n\nSearchNet detected that your password was found in a data breach from a third-party site. Your account may be at risk if you use the same password elsewhere.\n\nWhat you should do:\nChange your password immediately.\n\n[Go to SearchNet Account →]\n\nYou're receiving this email because automatic security alerts are enabled for your account.\n\nThe SearchNet Accounts Team\n\n© 2024 SearchNet LLC, 400 Search Way, Bayview, CA 90000"
     },
     "red_flags": [
       {
@@ -16304,12 +16304,12 @@
     "message": {
       "from_name": "Meridian Bank",
       "from_handle": "Meridian Bank",
-      "body": "Meridian Bank: Fraud alert on acct ending 7823. $1,150.00 charge at ValueMart.com on 04/07 flagged. Reply 1 to approve, 2 to decline. Declined? We'll text a secure link to verify your identity: chase-secure-verify.com/v/7823"
+      "body": "Meridian Bank: Fraud alert on acct ending 7823. $1,150.00 charge at ValueMart.com on 04/07 flagged. Reply 1 to approve, 2 to decline. Declined? We'll text a secure link to verify your identity: meridian-secure-verify.com/v/7823"
     },
     "red_flags": [
       {
         "id": "fake_chase_verify_domain",
-        "label": "Link goes to chase-secure-verify.com, not meridianbank.com"
+        "label": "Link goes to meridian-secure-verify.com, not meridianbank.com"
       },
       {
         "id": "link_after_decline",
@@ -16325,15 +16325,15 @@
       "link_after_decline"
     ],
     "explanation": {
-      "short": "This scam mimics Meridian Bank's real fraud alert SMS format almost perfectly; the only tell is that declining sends you a link to chase-secure-verify.com instead of meridianbank.com.",
+      "short": "This scam mimics Meridian Bank's real fraud alert SMS format almost perfectly; the only tell is that declining sends you a link to meridian-secure-verify.com instead of meridianbank.com.",
       "tells": [
-        "chase-secure-verify.com is not a Meridian Bank domain — Meridian Bank links always go to meridianbank.com",
+        "meridian-secure-verify.com is not a Meridian Bank domain — Meridian Bank links always go to meridianbank.com",
         "Real Meridian Bank fraud alerts that require further verification direct you to the Meridian Bank app or meridianbank.com, never a separate domain",
         "The reply-1-or-2 format is copied from real Meridian Bank SMS alerts to maximize credibility",
         "The last 4 digits (7823) may be correct if this SMS is part of a targeted attack using leaked card data"
       ],
       "safe_move": "Do not click the link. Open the Meridian Bank app directly or call the number on the back of your card to address the flagged charge.",
-      "consequence": "Clicking chase-secure-verify.com leads to a pixel-perfect Meridian Bank login page that steals your credentials; combined with real last-4 digits, this is a highly targeted attack.",
+      "consequence": "Clicking meridian-secure-verify.com leads to a pixel-perfect Meridian Bank login page that steals your credentials; combined with real last-4 digits, this is a highly targeted attack.",
       "behavioral_reinforcement": "Any link in a bank text that doesn't go directly to the bank's main domain (meridianbank.com, horizonbank.com, meridianbank.com) is a scam link."
     },
     "tags": [
@@ -16354,14 +16354,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Sarah Mitchell – Talent Acquisition, Pinnacle Advisory",
-      "from_handle": "s.mitchell@deloitte-careers-hr.com",
-      "subject": "Offer Letter – Senior Financial Analyst | Pinnacle Advisory Advisory (Remote)",
-      "body": "Dear [Candidate],\n\nCongratulations! Following your application and our internal review, we are pleased to extend a conditional offer for the role of Senior Financial Analyst within Pinnacle Advisory Advisory Services. Compensation is $94,500/year plus benefits.\n\nTo initiate payroll setup before your start date of May 5th, HR requires your Federal Benefits Number, bank routing number, and account number via our secure onboarding portal linked below. This step must be completed within 48 hours to hold your start date.\n\n→ Complete Onboarding: https://deloitte-hr-onboard.com/setup\n\nWelcome to the team!\n\nSarah Mitchell\nTalent Acquisition Partner\nPinnacle Advisory Advisory Services"
+      "from_handle": "s.mitchell@pinnacleadvisory-careers-hr.com",
+      "subject": "Offer Letter – Senior Financial Analyst | Pinnacle Advisory (Remote)",
+      "body": "Dear [Candidate],\n\nCongratulations! Following your application and our internal review, we are pleased to extend a conditional offer for the role of Senior Financial Analyst within Pinnacle Advisory Services. Compensation is $94,500/year plus benefits.\n\nTo initiate payroll setup before your start date of May 5th, HR requires your Federal Benefits Number, bank routing number, and account number via our secure onboarding portal linked below. This step must be completed within 48 hours to hold your start date.\n\n→ Complete Onboarding: https://pinnacleadvisory-hr-onboard.com/setup\n\nWelcome to the team!\n\nSarah Mitchell\nTalent Acquisition Partner\nPinnacle Advisory Services"
     },
     "red_flags": [
       {
         "id": "domain_spoof",
-        "label": "Email domain is not deloitte.com"
+        "label": "Email domain is not pinnacleadvisory.com"
       },
       {
         "id": "upfront_financial_info",
@@ -16377,7 +16377,7 @@
       },
       {
         "id": "external_link",
-        "label": "Link goes to a third-party site, not deloitte.com"
+        "label": "Link goes to a third-party site, not pinnacleadvisory.com"
       }
     ],
     "correct_red_flag_ids": [
@@ -16386,16 +16386,16 @@
       "external_link"
     ],
     "explanation": {
-      "short": "Legitimate employers never ask for your SSN or bank account details before your first day via email. The sender domain 'deloitte-careers-hr.com' is not Pinnacle Advisory's official domain.",
+      "short": "Legitimate employers never ask for your SSN or bank account details before your first day via email. The sender domain 'pinnacleadvisory-careers-hr.com' is not Pinnacle Advisory's official domain.",
       "tells": [
-        "Sender domain is 'deloitte-careers-hr.com' — not 'deloitte.com'",
+        "Sender domain is 'pinnacleadvisory-careers-hr.com' — not 'pinnacleadvisory.com'",
         "Requests SSN and full bank account info via a web link before employment starts",
         "Onboarding link goes to a non-Pinnacle Advisory domain",
         "Pressure to respond within 48 hours to protect the offer"
       ],
       "safe_move": "Look up Pinnacle Advisory's official careers site and call their HR line directly to verify. Never submit financial info via email links.",
       "consequence": "Your SSN and bank account would be used for identity theft and your direct-deposit account drained.",
-      "behavioral_reinforcement": "Real employers use verified HR systems (Workday, ADP) after you start — they never collect bank info via a random link."
+      "behavioral_reinforcement": "Real employers use verified HR systems after you start — they never collect bank info via a random link."
     },
     "tags": [
       "job_offer",
@@ -16472,14 +16472,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Jennifer Okafor | Talent Partner, Summit Consulting Group",
-      "from_handle": "j.okafor@mckinsey-recruiting.com",
+      "from_handle": "j.okafor@summitconsulting-recruiting.com",
       "subject": "Confidential Offer – Associate Consultant | Summit Consulting Digital (Chicago)",
-      "body": "Dear Priya,\n\nFollowing your final-round interviews with the Chicago office, I'm delighted to confirm that the team has decided to move forward with an offer for the Associate Consultant role within our Digital & Analytics practice.\n\nDetails:\n• Title: Associate Consultant, Digital\n• Office: Chicago (hybrid, 3 days on-site)\n• Start Date: June 2nd\n• Compensation: $190,000 total (base + signing bonus)\n\nTo complete your pre-employment compliance check — required by Summit Consulting's global HR policy — please submit your federal Form I-9 supporting documents and direct deposit details through our candidate portal by Friday EOD:\n\nhttps://mckinsey-candidate-portal.com/onboard/priya\n\nYour offer letter and NDA will follow once compliance is cleared. Please keep this offer confidential until the formal announcement.\n\nLooking forward to having you on the team.\n\nJennifer Okafor\nTalent Acquisition Partner | Summit Consulting Group\nDirect: +1 (312) 555-0174"
+      "body": "Dear Priya,\n\nFollowing your final-round interviews with the Chicago office, I'm delighted to confirm that the team has decided to move forward with an offer for the Associate Consultant role within our Digital & Analytics practice.\n\nDetails:\n• Title: Associate Consultant, Digital\n• Office: Chicago (hybrid, 3 days on-site)\n• Start Date: June 2nd\n• Compensation: $190,000 total (base + signing bonus)\n\nTo complete your pre-employment compliance check — required by Summit Consulting's global HR policy — please submit your federal Form I-9 supporting documents and direct deposit details through our candidate portal by Friday EOD:\n\nhttps://summitconsulting-candidate-portal.com/onboard/priya\n\nYour offer letter and NDA will follow once compliance is cleared. Please keep this offer confidential until the formal announcement.\n\nLooking forward to having you on the team.\n\nJennifer Okafor\nTalent Acquisition Partner | Summit Consulting Group\nDirect: +1 (312) 555-0174"
     },
     "red_flags": [
       {
         "id": "domain_spoof",
-        "label": "Domain is not mckinsey.com"
+        "label": "Domain is not summitconsulting.com"
       },
       {
         "id": "premature_bank_request",
@@ -16495,7 +16495,7 @@
       },
       {
         "id": "external_portal",
-        "label": "Onboarding done through a non-mckinsey.com domain"
+        "label": "Onboarding done through a non-summitconsulting.com domain"
       }
     ],
     "correct_red_flag_ids": [
@@ -16503,14 +16503,14 @@
       "premature_bank_request"
     ],
     "explanation": {
-      "short": "The sender domain 'mckinsey-recruiting.com' is not Summit Consulting's domain (mckinsey.com), and no employer collects direct deposit information before sending a formal offer letter.",
+      "short": "The sender domain 'summitconsulting-recruiting.com' is not Summit Consulting's domain (summitconsulting.com), and no employer collects direct deposit information before sending a formal offer letter.",
       "tells": [
-        "Summit Consulting's official domain is mckinsey.com — 'mckinsey-recruiting.com' is a lookalike",
+        "Summit Consulting's official domain is summitconsulting.com — 'summitconsulting-recruiting.com' is a lookalike",
         "Direct deposit details are requested before the offer letter is even sent",
-        "The onboarding portal URL does not resolve to mckinsey.com",
+        "The onboarding portal URL does not resolve to summitconsulting.com",
         "Confidentiality request discourages the candidate from verifying with others"
       ],
-      "safe_move": "Go to mckinsey.com and use their official contact page to verify the offer. Do not submit banking details through any unsolicited link.",
+      "safe_move": "Go to summitconsulting.com and use their official contact page to verify the offer. Do not submit banking details through any unsolicited link.",
       "consequence": "Bank account credentials would be captured and accounts drained; identity theft via I-9 documents is also likely.",
       "behavioral_reinforcement": "Always verify an offer by calling the company's main switchboard number found on their official website — not a number in the email."
     },
@@ -16710,7 +16710,7 @@
     "message": {
       "from_name": "Alex | DeFi Yield Partners",
       "from_handle": "@alex_defiyield",
-      "body": "Hey, hope I'm not bothering you — I saw you're active in the Aave governance forum. I'm part of a small group running a delta-neutral USDC strategy on a new L2 (Arbitrum-based). We've been averaging 34% APY for 6 months, fully on-chain and audited by Certik.\n\nWe're opening 3 spots to external LPs for the next cycle (starts Monday). Min. entry is 2 ETH. Funds go into a verified multisig — I can share the contract address and the audit report if you want to verify.\n\nNot trying to hard-sell, just figured someone active in governance would appreciate a legit alpha opportunity. Interested in the details?"
+      "body": "Hey, hope I'm not bothering you — I saw you're active in the LendPool governance forum. I'm part of a small group running a delta-neutral USDC strategy on a new L2 (newer blockchain). We've been averaging 34% APY for 6 months, fully on-chain and audited by BlockAudit.\n\nWe're opening 3 spots to external LPs for the next cycle (starts Monday). Min. entry is 2 ETH. Funds go into a verified multisig — I can share the contract address and the audit report if you want to verify.\n\nNot trying to hard-sell, just figured someone active in governance would appreciate a legit alpha opportunity. Interested in the details?"
     },
     "red_flags": [
       {
@@ -16727,7 +16727,7 @@
       },
       {
         "id": "unverifiable_audit",
-        "label": "Claims CertiK audit but offers no way to verify upfront"
+        "label": "Claims a BlockAudit audit but offers no way to verify upfront"
       },
       {
         "id": "trust_building_tactic",
@@ -16769,8 +16769,8 @@
     "message": {
       "from_name": "Tyler Benson",
       "from_handle": "tyler.benson882@quickmail.com",
-      "subject": "Re: Your LocalList Listing – Yamaha RX-V685 Receiver ($350)",
-      "body": "Hi,\n\nI saw your listing for the Yamaha receiver on LocalList and I'm very interested. I'm willing to pay your asking price of $350 — no haggling.\n\nI'm currently deployed overseas (Navy) so I can't pick it up in person, but I'll arrange a courier to come collect it. I'll send a cashier's check for $600 to cover the item plus the courier's fee. Once you receive the check, please just wire the $250 difference to my courier's payment account before they pick up.\n\nThe check will clear quickly. I just need your mailing address to send it. This is completely safe — cashier's checks are guaranteed funds.\n\nThanks,\nTyler"
+      "subject": "Re: Your LocalList Listing – Tonewell RX-40 Receiver ($350)",
+      "body": "Hi,\n\nI saw your listing for the Tonewell receiver on LocalList and I'm very interested. I'm willing to pay your asking price of $350 — no haggling.\n\nI'm currently deployed overseas (Navy) so I can't pick it up in person, but I'll arrange a courier to come collect it. I'll send a cashier's check for $600 to cover the item plus the courier's fee. Once you receive the check, please just wire the $250 difference to my courier's payment account before they pick up.\n\nThe check will clear quickly. I just need your mailing address to send it. This is completely safe — cashier's checks are guaranteed funds.\n\nThanks,\nTyler"
     },
     "red_flags": [
       {
@@ -16945,9 +16945,9 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TradeLocal – Transaction Services",
-      "from_handle": "transactions@offerup-escrow-secure.com",
-      "subject": "Escrow Payment Initiated – Buyer Protected Transaction #OFU-8841923",
-      "body": "Hi Sandra,\n\nGreat news! A buyer has initiated an escrow-protected transaction for your 2021 Trek Marlin 7 Mountain Bike listed at $750.\n\nTransaction #OFU-8841923\nItem: 2021 Trek Marlin 7\nAmount: $750.00\nBuyer: Michael Torres\nEscrow Status: Funds Held Pending Delivery Confirmation\n\nTo complete the transaction:\n1. Ship the item using any trackable courier within 48 hours\n2. Send the tracking number to this email\n3. Buyer has 48 hours to confirm receipt, then funds are released to you\n\nTradeLocal Buyer & Seller Guarantee ensures you are protected throughout this process.\n\nShip to:\nMichael Torres\n3847 Clover Hill Rd\nAustin, TX 78741\n\nTransaction Services | TradeLocal"
+      "from_handle": "transactions@tradelocal-escrow-secure.com",
+      "subject": "Escrow Payment Initiated – Buyer Protected Transaction #TLC-8841923",
+      "body": "Hi Sandra,\n\nGreat news! A buyer has initiated an escrow-protected transaction for your 2021 Ridgeback Trail 7 Mountain Bike listed at $750.\n\nTransaction #TLC-8841923\nItem: 2021 Ridgeback Trail 7\nAmount: $750.00\nBuyer: Michael Torres\nEscrow Status: Funds Held Pending Delivery Confirmation\n\nTo complete the transaction:\n1. Ship the item using any trackable courier within 48 hours\n2. Send the tracking number to this email\n3. Buyer has 48 hours to confirm receipt, then funds are released to you\n\nTradeLocal Buyer & Seller Guarantee ensures you are protected throughout this process.\n\nShip to:\nMichael Torres\n3847 Clover Hill Rd\nAustin, TX 78741\n\nTransaction Services | TradeLocal"
     },
     "red_flags": [
       {
@@ -16980,7 +16980,7 @@
       "short": "TradeLocal does not have an escrow service. This fake email tricks you into shipping your bike with a promise of payment that will never come.",
       "tells": [
         "TradeLocal does not offer escrow — any email claiming to be 'TradeLocal Escrow' is fake",
-        "Sender domain 'offerup-escrow-secure.com' is not offerup.com",
+        "Sender domain 'tradelocal-escrow-secure.com' is not tradelocal.com",
         "No real funds are held anywhere — this is a paper transaction designed to get you to ship first",
         "Transaction ID and buyer details are fabricated to add authenticity"
       ],
@@ -17124,14 +17124,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Rachel Voss | Accounts Receivable, Hartfield",
-      "from_handle": "r.voss@grainger-invoicing.com",
-      "subject": "RE: Invoice #GRN-448821 & #GRN-448956 – Updated Remittance Instructions",
-      "body": "Hi Tom,\n\nFollowing up on our call last week — as I mentioned, we've completed our banking migration to First Horizon Bank. For the two open invoices below, please use the updated wire instructions going forward:\n\nInvoice #GRN-448821 – $14,220.00 (net-30, due 4/18)\nInvoice #GRN-448956 – $8,750.00 (net-30, due 4/25)\n\nUpdated Wire Info:\nBank: First Horizon Bank\nACA Routing: 084000026\nAccount: 5541029837\nAccount Name: W.W. Hartfield Inc.\n\nOur old Horizon Bank account (#ending 4412) will close April 12th. Please update your records before then to avoid returned payments.\n\nLet me know if you have any questions — happy to hop on a call.\n\nRachel Voss\nAccounts Receivable | W.W. Hartfield, Inc.\nDirect: (847) 555-0293"
+      "from_handle": "r.voss@hartfield-invoicing.com",
+      "subject": "RE: Invoice #HSC-448821 & #HSC-448956 – Updated Remittance Instructions",
+      "body": "Hi Tom,\n\nFollowing up on our call last week — as I mentioned, we've completed our banking migration to Summit Ridge Bank. For the two open invoices below, please use the updated wire instructions going forward:\n\nInvoice #HSC-448821 – $14,220.00 (net-30, due 4/18)\nInvoice #HSC-448956 – $8,750.00 (net-30, due 4/25)\n\nUpdated Wire Info:\nBank: Summit Ridge Bank\nACA Routing: 000000000\nAccount: 5541029837\nAccount Name: Hartfield Supply Inc.\n\nOur old Horizon Bank account (#ending 4412) will close April 12th. Please update your records before then to avoid returned payments.\n\nLet me know if you have any questions — happy to hop on a call.\n\nRachel Voss\nAccounts Receivable | Hartfield Supply, Inc.\nDirect: (847) 555-0293"
     },
     "red_flags": [
       {
         "id": "domain_spoof_subtle",
-        "label": "Domain is grainger-invoicing.com, not grainger.com"
+        "label": "Domain is hartfield-invoicing.com, not hartfieldsupply.com"
       },
       {
         "id": "bank_change_email",
@@ -17155,14 +17155,14 @@
       "bank_change_email"
     ],
     "explanation": {
-      "short": "This is a sophisticated BEC attack. The domain 'grainger-invoicing.com' is not grainger.com, and the reference to a 'call last week' is fabricated to bypass skepticism. Real invoice numbers may have been obtained from previous data exposure.",
+      "short": "This is a sophisticated BEC attack. The domain 'hartfield-invoicing.com' is not hartfieldsupply.com, and the reference to a 'call last week' is fabricated to bypass skepticism. Real invoice numbers may have been obtained from previous data exposure.",
       "tells": [
-        "Hartfield's official domain is grainger.com — 'grainger-invoicing.com' is a lookalike",
+        "Hartfield's official domain is hartfieldsupply.com — 'hartfield-invoicing.com' is a lookalike",
         "Banking changes are never legitimately communicated by email alone",
         "The reference to a prior call is designed to make recipients assume the change was already discussed",
         "Specific invoice amounts and a closing deadline create a sense of routine urgency"
       ],
-      "safe_move": "Call Hartfield's official AR line (found on grainger.com) to verify the banking change before processing any wire transfer.",
+      "safe_move": "Call Hartfield's official AR line (found on hartfieldsupply.com) to verify the banking change before processing any wire transfer.",
       "consequence": "Two wire transfers totaling $22,970 go to criminal accounts — recoverable only if reported within hours.",
       "behavioral_reinforcement": "Any vendor banking change must be verified via a phone call to a number from your own records — never trust the number in the email."
     },
@@ -17184,14 +17184,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Daniel Park | Finance, CloudForce",
-      "from_handle": "d.park@salesforce-finance.com",
-      "subject": "Annual Contract Renewal – Invoice SF-2024-ANN-00431 ($48,000)",
-      "body": "Hi Lisa,\n\nHope you're well. As your renewal date approaches (May 1st), I'm sending over Invoice SF-2024-ANN-00431 for your Enterprise license renewal — $48,000 for the 12-month term, consistent with last year.\n\nOne note: our finance team has migrated to a new banking system (KeyBank, effective Q2). Please use the wire details below for this renewal payment:\n\nBank: KeyBank National Association\nRouting: 041001039\nAccount: 2209981234\nAccount Name: CloudForce.com, Inc.\n\nYour renewal confirmation and updated contract will follow once payment is received. The prior net-30 terms apply.\n\nLet me know if anything looks off — happy to get on a call.\n\nDaniel Park\nEnterprise Account Finance | CloudForce\nCloudForce Tower, San Francisco, CA"
+      "from_handle": "d.park@cloudforce-finance.com",
+      "subject": "Annual Contract Renewal – Invoice CF-2024-ANN-00431 ($48,000)",
+      "body": "Hi Lisa,\n\nHope you're well. As your renewal date approaches (May 1st), I'm sending over Invoice CF-2024-ANN-00431 for your Enterprise license renewal — $48,000 for the 12-month term, consistent with last year.\n\nOne note: our finance team has migrated to a new banking system (Granite National Bank, effective Q2). Please use the wire details below for this renewal payment:\n\nBank: Granite National Bank\nRouting: 000000000\nAccount: 2209981234\nAccount Name: CloudForce.com, Inc.\n\nYour renewal confirmation and updated contract will follow once payment is received. The prior net-30 terms apply.\n\nLet me know if anything looks off — happy to get on a call.\n\nDaniel Park\nEnterprise Account Finance | CloudForce\nCloudForce Tower, San Francisco, CA"
     },
     "red_flags": [
       {
         "id": "lookalike_domain",
-        "label": "Email from salesforce-finance.com, not salesforce.com"
+        "label": "Email from cloudforce-finance.com, not cloudforce.com"
       },
       {
         "id": "bank_change_in_email",
@@ -17215,9 +17215,9 @@
       "bank_change_in_email"
     ],
     "explanation": {
-      "short": "CloudForce communicates through salesforce.com, not 'salesforce-finance.com.' This highly targeted BEC email matches real enterprise renewal cadences to slip through approvals without scrutiny.",
+      "short": "CloudForce communicates through cloudforce.com, not 'cloudforce-finance.com.' This highly targeted BEC email matches real enterprise renewal cadences to slip through approvals without scrutiny.",
       "tells": [
-        "'salesforce-finance.com' is not a CloudForce domain — CloudForce uses salesforce.com",
+        "'cloudforce-finance.com' is not a CloudForce domain — CloudForce uses cloudforce.com",
         "New banking details should never be accepted from a single email — always call to verify",
         "Promising the contract 'after' payment is backwards — real contracts precede payment",
         "The $48,000 amount matches plausible enterprise SaaS pricing to avoid triggering suspicion"
@@ -17365,7 +17365,7 @@
       "from_name": "SafePay",
       "from_handle": "service@safepay.com.account-verify.net",
       "subject": "Your SafePay account access has been limited",
-      "body": "Dear [First Name],\n\nWe've noticed some unusual activity associated with your SafePay account and have temporarily limited your access as a precaution.\n\nAccount: [your registered email]\nLimitation Type: Outgoing transfers restricted\nDate Detected: April 7, 2026\n\nTo restore full access, please confirm your identity by clicking the button below. This process takes less than 2 minutes and is required to comply with our User Agreement (Section 10.2).\n\nRestore My Account Access →\n\nIf you don't complete verification within 3 days, your account may remain limited indefinitely.\n\nThank you for helping us keep SafePay safe.\n\nSafePay Account Services\nSafePay, Inc. | 2211 North First Street, San Jose, CA 95131"
+      "body": "Dear [First Name],\n\nWe've noticed some unusual activity associated with your SafePay account and have temporarily limited your access as a precaution.\n\nAccount: [your registered email]\nLimitation Type: Outgoing transfers restricted\nDate Detected: April 7, 2026\n\nTo restore full access, please confirm your identity by clicking the button below. This process takes less than 2 minutes and is required to comply with our User Agreement (Section 10.2).\n\nRestore My Account Access →\n\nIf you don't complete verification within 3 days, your account may remain limited indefinitely.\n\nThank you for helping us keep SafePay safe.\n\nSafePay Account Services\nSafePay, Inc. | 500 Harbor Street, Bayview, CA 90000"
     },
     "red_flags": [
       {
@@ -17424,7 +17424,7 @@
       "from_name": "FruitTech ID",
       "from_handle": "no_reply@fruittech-id.com",
       "subject": "Your FruitTech ID was used to sign in on a new FruitTech phone 15 Pro",
-      "body": "Your FruitTech ID was used to sign in to CloudSync on an FruitTech phone 15 Pro.\n\nDate and Time: April 7, 2026 at 11:43 PM\nDevice: FruitTech phone 15 Pro\nLocation: Dallas, TX\nOperating System: iOS 17.4\n\nIf you recently signed in to a new device, you can disregard this email.\n\nIf you did not sign in, your FruitTech ID may be compromised. Secure your account:\n\n→ Review Activity and Secure Account\n\nhttps://appleid.fruittech.com.id-session-verify.com/signin\n\nIf you need additional help, visit FruitTech Support.\n\nFruitTech Inc. | One FruitTech Park Way, Cupertino, CA 95014"
+      "body": "Your FruitTech ID was used to sign in to CloudSync on an FruitTech phone 15 Pro.\n\nDate and Time: April 7, 2026 at 11:43 PM\nDevice: FruitTech phone 15 Pro\nLocation: Dallas, TX\nOperating System: iOS 17.4\n\nIf you recently signed in to a new device, you can disregard this email.\n\nIf you did not sign in, your FruitTech ID may be compromised. Secure your account:\n\n→ Review Activity and Secure Account\n\nhttps://appleid.fruittech.com.id-session-verify.com/signin\n\nIf you need additional help, visit FruitTech Support.\n\nFruitTech Inc. | One FruitTech Way, Bayview, CA 90000"
     },
     "red_flags": [
       {
@@ -17441,7 +17441,7 @@
       },
       {
         "id": "correct_hq_address",
-        "label": "Uses FruitTech's real Cupertino address for legitimacy"
+        "label": "Uses FruitTech's real head office address for legitimacy"
       },
       {
         "id": "urgent_login_threat",
@@ -21408,14 +21408,14 @@
     "ai_amplified": true,
     "message": {
       "from_name": "ProConnect Networking",
-      "from_handle": "connections@linkedln-mail.com",
+      "from_handle": "connections@proconnetc-mail.com",
       "subject": "Jamie, 3 executives from your industry viewed your profile",
-      "body": "Hi Jamie,\n\nYour profile has been getting attention! This week, 3 executives from fintech companies viewed your profile, including a VP of Product at a Series D startup.\n\nSee who viewed your profile and their companies:\n\n👉 linkedln-mail.com/profile-views/weekly-report\n\nProfile views from senior leaders often lead to opportunities. Don't miss out on making a connection.\n\nBest,\nThe ProConnect Team\n\nYou are receiving this email because you have a ProConnect account. Unsubscribe: linkedln-mail.com/unsubscribe"
+      "body": "Hi Jamie,\n\nYour profile has been getting attention! This week, 3 executives from fintech companies viewed your profile, including a VP of Product at a Series D startup.\n\nSee who viewed your profile and their companies:\n\n👉 proconnetc-mail.com/profile-views/weekly-report\n\nProfile views from senior leaders often lead to opportunities. Don't miss out on making a connection.\n\nBest,\nThe ProConnect Team\n\nYou are receiving this email because you have a ProConnect account. Unsubscribe: proconnetc-mail.com/unsubscribe"
     },
     "red_flags": [
       {
         "id": "lookalike_domain",
-        "label": "linkedln-mail.com (ln not in) mimics ProConnect"
+        "label": "proconnetc-mail.com (tc not ct) mimics ProConnect"
       },
       {
         "id": "credential_harvesting",
@@ -21437,9 +21437,9 @@
       "flattery"
     ],
     "explanation": {
-      "short": "The domain 'linkedln-mail.com' uses a lowercase L to mimic ProConnect. This phishing email steals your login credentials through a fake profile-views page.",
+      "short": "The domain 'proconnetc-mail.com' swaps two letters to mimic ProConnect. This phishing email steals your login credentials through a fake profile-views page.",
       "tells": [
-        "Look closely: 'linkedln' uses an L and N, not 'proconnect' — it's a lookalike domain",
+        "Look closely: 'proconnetc' ends in TC, not CT like 'proconnect' — it's a lookalike domain",
         "Real ProConnect profile-view emails come from @proconnect.com",
         "The link leads to a fake login page that captures your password",
         "The curiosity about who viewed your profile is designed to bypass caution"
@@ -21504,7 +21504,7 @@
         "Event participation, demo details, and your product name are all publicly available",
         "AI can generate convincing VC outreach in seconds",
         "The personalized filename ('scamgym') is crafted to eliminate doubt",
-        "Real VCs use SignSecure, Notion, or SearchNet Docs for term sheets — not direct PDF downloads"
+        "Real VCs use SignSecure or SearchNet Docs for term sheets — not direct PDF downloads"
       ],
       "safe_move": "Do not download the PDF. Look up Meridian Ventures independently. Verify Anika Sharma exists on ProConnect. Reach out through verified channels.",
       "consequence": "The PDF exploits a vulnerability in your PDF reader or contains embedded malware that compromises your system.",
@@ -24751,7 +24751,7 @@
       "from_name": "QuikToll Services",
       "from_handle": "+1 (469) 555-0193",
       "subject": null,
-      "body": "QuikToll: You have an unpaid toll of $4.75. To avoid a $50 late fee, pay now at ezpass-tollpay.com/settle. Due today."
+      "body": "QuikToll: You have an unpaid toll of $4.75. To avoid a $50 late fee, pay now at statetoll-paynow.com/settle. Due today."
     },
     "red_flags": [
       {
@@ -24780,7 +24780,7 @@
     "explanation": {
       "short": "Fake toll notice using a lookalike domain to harvest payment info.",
       "tells": [
-        "ezpass-tollpay.com is not a real toll authority site",
+        "statetoll-paynow.com is not a real toll authority site",
         "Creates urgency with a same-day deadline and late fee threat",
         "Toll agencies mail notices, they don't text from random numbers",
         "Small dollar amount designed to make you pay without thinking"
@@ -25081,8 +25081,8 @@
     "message": {
       "from_name": "CloudVault",
       "from_handle": "noreply@cloudvault.com",
-      "subject": "New sign-in from Chrome on CompuOS",
-      "body": "Hi Alex,\n\nWe noticed a new sign-in to your CloudVault account (alex.m@email.com).\n\nDevice: Chrome on CompuOS\nLocation: Denver, CO\nTime: April 8, 2026 at 3:42 PM MDT\n\nIf this was you, no action is needed.\n\nIf this wasn't you, go to cloudvault.com/security to review your account.\n\nCloudVault Security"
+      "subject": "New sign-in from Web browser on CompuOS",
+      "body": "Hi Alex,\n\nWe noticed a new sign-in to your CloudVault account (alex.m@email.com).\n\nDevice: Web browser on CompuOS\nLocation: Denver, CO\nTime: April 8, 2026 at 3:42 PM MDT\n\nIf this was you, no action is needed.\n\nIf this wasn't you, go to cloudvault.com/security to review your account.\n\nCloudVault Security"
     },
     "red_flags": [
       {
@@ -28300,9 +28300,9 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "TechGuard Protection",
-      "from_handle": "renewal@geeksquad-protect.com",
+      "from_handle": "renewal@techguard-protect.com",
       "subject": "Auto-renewal confirmation — TechGuard Total Protection $449.99",
-      "body": "Order Confirmation\n\nProduct: TechGuard Total Protection Plan\nAmount: $449.99\nOrder #: GS-7789201\nPayment: Auto-debited from your bank account\n\nThis charge has already been processed. If you believe this is an error, contact our billing team within 48 hours for a reversal:\n\nPhone: +1 (855) 555-0126\nEmail: billing@geeksquad-protect.com\n\nTechGuard Billing Department"
+      "body": "Order Confirmation\n\nProduct: TechGuard Total Protection Plan\nAmount: $449.99\nOrder #: GS-7789201\nPayment: Auto-debited from your bank account\n\nThis charge has already been processed. If you believe this is an error, contact our billing team within 48 hours for a reversal:\n\nPhone: +1 (855) 555-0126\nEmail: billing@techguard-protect.com\n\nTechGuard Billing Department"
     },
     "red_flags": [
       {
@@ -28336,7 +28336,7 @@
     "explanation": {
       "short": "Fake order confirmation using a high amount to scare you into calling a scam refund line.",
       "tells": [
-        "geeksquad-protect.com is not an official domain",
+        "techguard-protect.com is not an official domain",
         "$449.99 is designed to cause panic",
         "Claims the charge 'already processed' — check your bank, it hasn't",
         "The phone number connects to refund scammers",
@@ -28678,8 +28678,8 @@
     "message": {
       "from_name": "VaultPass",
       "from_handle": "noreply@vaultpass.com",
-      "subject": "New login from Safari on macOS",
-      "body": "Hi Jordan,\n\nA new login was detected on your VaultPass account:\n\nDevice: Safari on macOS Sonoma\nIP: 192.168.1.42\nLocation: Portland, OR\nTime: April 9, 2026 at 11:15 AM PDT\n\nIf this was you, no action is needed.\n\nIf this wasn't you, change your master password at vaultpass.com/security and enable two-factor authentication.\n\nVaultPass Security"
+      "subject": "New login from a CompuOS computer",
+      "body": "Hi Jordan,\n\nA new login was detected on your VaultPass account:\n\nDevice: Web browser on CompuOS\nIP: 192.168.1.42\nLocation: Portland, OR\nTime: April 9, 2026 at 11:15 AM PDT\n\nIf this was you, no action is needed.\n\nIf this wasn't you, change your master password at vaultpass.com/security and enable two-factor authentication.\n\nVaultPass Security"
     },
     "red_flags": [
       {
@@ -28742,9 +28742,9 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "SignSecure via TeamDocs",
-      "from_handle": "notification@signsecure-sharepoint.com",
+      "from_handle": "notification@signsecure-teamdocs.com",
       "subject": "Quarterly NDA renewal — signature required",
-      "body": "Hi,\n\nYour quarterly NDA renewal is ready for signature. This is required for continued access to project files.\n\nReview and sign: signsecure-sharepoint.com/sign/nda-q2-2026\n\nPlease authenticate with your company email and password to verify your identity before signing.\n\nDeadline: April 11, 2026\n\nThank you,\nLegal Operations"
+      "body": "Hi,\n\nYour quarterly NDA renewal is ready for signature. This is required for continued access to project files.\n\nReview and sign: signsecure-teamdocs.com/sign/nda-q2-2026\n\nPlease authenticate with your company email and password to verify your identity before signing.\n\nDeadline: April 11, 2026\n\nThank you,\nLegal Operations"
     },
     "red_flags": [
       {
@@ -28778,7 +28778,7 @@
     "explanation": {
       "short": "Sophisticated phishing combining two trusted names to steal your company credentials.",
       "tells": [
-        "signsecure-sharepoint.com combines two real brands into one fake domain",
+        "signsecure-teamdocs.com combines two trusted names into one fake domain",
         "Real e-signature services don't ask for your company password",
         "Doesn't specify which NDA or which project",
         "Generic greeting — no name",
@@ -30376,7 +30376,7 @@
     "spot_flag_correct_id": "whatsapp_interview",
     "message": {
       "from_name": "Talent Team | Hartfield Supply Co.",
-      "from_handle": "talent@grainger-supply-careers.com",
+      "from_handle": "talent@hartfield-supply-careers.com",
       "subject": "Interview Scheduled - Warehouse Coordinator",
       "body": "Hello,\n\nWe reviewed your application and would like to move forward with an interview for our Warehouse Coordinator opening.\n\nYour interview is scheduled for Tuesday at 10am. Please save our hiring manager ChatMe number to connect: +1 (646) 555-0193\n\nCompensation: $22/hr + benefits. Start date: May 1st.\n\nThank you,\nHartfield Supply Co. Talent Team"
     },
@@ -30387,7 +30387,7 @@
       },
       {
         "id": "lookalike_domain",
-        "label": "grainger-supply-careers.com is not the real site"
+        "label": "hartfield-supply-careers.com is not the real site"
       },
       {
         "id": "personal_number",
@@ -30486,7 +30486,7 @@
       "short": "Legitimate payroll setup never happens over email — and never before you have actually started working.",
       "tells": [
         "No real employer collects banking info through an email reply",
-        "Payroll setup uses secure portals like ADP or Workday — not plain email",
+        "Payroll setup uses a secure payroll portal — not plain email",
         "The domain adds words to a brand name to appear official",
         "Jumping straight to banking details before day one is a major red flag"
       ],
@@ -31165,7 +31165,7 @@
     "spot_flag_correct_id": "new_bank_account",
     "message": {
       "from_name": "Rachel Voss | Hartfield Supply Co.",
-      "from_handle": "rvoss@grainger-supply.co",
+      "from_handle": "rvoss@hartfield-supply.co",
       "subject": "UPDATED: Invoice #GS-4491 - New Payment Instructions",
       "body": "Hi,\n\nPlease note we have updated our banking details effective immediately. All outstanding invoices should be paid to our new account:\n\nBank: Apex Federal Credit Union\nRouting: 021000089\nAccount: 7734901122\n\nInvoice #GS-4491 for $14,300 is due by end of week. Please confirm receipt of these new instructions.\n\nRachel Voss\nAccounts Receivable, Hartfield Supply Co."
     },
@@ -31176,7 +31176,7 @@
       },
       {
         "id": "lookalike_domain",
-        "label": "grainger-supply.co is not the real vendor domain"
+        "label": "hartfield-supply.co is not the real vendor domain"
       },
       {
         "id": "urgency",
@@ -31196,7 +31196,7 @@
       "short": "Legitimate vendors change banking details through verified channels — never via a single unsolicited email.",
       "tells": [
         "Fraudsters intercept vendor email threads and swap in their own account details",
-        "The domain grainger-supply.co differs from the real vendor domain",
+        "The domain hartfield-supply.co differs from the real vendor domain",
         "Real banking changes require phone verification with a known contact",
         "Any urgent payment change request via email should be treated as suspicious"
       ],
@@ -32945,7 +32945,7 @@
     "explanation": {
       "short": "Real school PTAs collect through official school payment systems — not personal payment apps sent via QuickMail.",
       "tells": [
-        "School fundraisers use platforms like MySchoolBucks, SchoolPay, or official PTA accounts",
+        "School fundraisers use platforms like the school's payment site or official PTA accounts",
         "A QuickMail address is easy for anyone to create with any school name",
         "Sending money to an individual's personal account has no accountability",
         "Call the school directly to verify any fundraising activity before giving"
@@ -36140,7 +36140,7 @@
         "Telecom providers do not analyze individual device traffic in real time and contact customers by DM",
         "Downloading software from a third-party site and granting remote access gives the attacker full computer control",
         "Remote access in this context is used to steal files, passwords, and install persistent malware",
-        "Legitimate remote support uses established tools like TeamViewer or AnyDesk through official vendor channels"
+        "Legitimate remote support uses established tools through official vendor channels"
       ],
       "safe_move": "Do not download anything. If concerned about your device, run your own antivirus scan or contact your carrier through their official support line.",
       "consequence": "The remote session gives the scammer full control. Files, passwords, and banking credentials are accessed.",
@@ -37492,7 +37492,7 @@
       },
       {
         "sender": "them",
-        "body": "Here's the link: gofundme-relief-help.com/jason-recovery — even sharing helps so much. The family is devastated and insurance won't cover everything."
+        "body": "Here's the link: helpfund-relief-help.com/jason-recovery — even sharing helps so much. The family is devastated and insurance won't cover everything."
       },
       {
         "sender": "them",
@@ -37508,7 +37508,7 @@
     "red_flags": [
       {
         "id": "lookalike_crowdfund_url",
-        "label": "gofundme-relief-help.com is not the real crowdfunding platform"
+        "label": "helpfund-relief-help.com is not the real crowdfunding platform"
       },
       {
         "id": "hacked_account_message",
@@ -43294,7 +43294,7 @@
       "from_name": "Tax Agency",
       "from_handle": "noreply@taxagency.gov",
       "subject": "Your 2023 tax return has been processed",
-      "body": "Your 2023 federal tax return has been processed. View your return status and any notices at taxagency.gov/account. No action needed at this time.\n\nInternal Revenue Service"
+      "body": "Your 2023 federal tax return has been processed. View your return status and any notices at taxagency.gov/account. No action needed at this time.\n\nTax Agency"
     },
     "red_flags": [],
     "green_flags": [
@@ -44305,7 +44305,7 @@
     "explanation": {
       "short": "A uses a named HR portal for secure document submission. B asks you to reply to an email with your SSN, ID, and banking details — which is identity theft, not onboarding.",
       "tells": [
-        "Real companies use secure HR platforms (BambooHR, Workday, etc.) for document submission",
+        "Real companies use secure HR platforms (such as an official employee portal) for document submission",
         "SSN, ID photos, and banking details via email reply enables full identity theft",
         "If you did not apply to NovaCorp, B is entirely fabricated"
       ],
@@ -44337,7 +44337,7 @@
       "from_name": "Meridian Creative HR",
       "from_handle": "hr@meridiancreative.com",
       "subject": "Onboarding — I-9 and Direct Deposit Setup",
-      "body": "Welcome aboard! To complete your onboarding, log into our secure HR portal at meridian-hr.bamboohr.com to complete your I-9 and direct deposit form. Forms must be completed before your start date.\n\nHR Team"
+      "body": "Welcome aboard! To complete your onboarding, log into our secure HR portal at hr.meridiancreative.com to complete your I-9 and direct deposit form. Forms must be completed before your start date.\n\nHR Team"
     },
     "red_flags": [],
     "green_flags": [
@@ -44350,7 +44350,7 @@
     "explanation": {
       "short": "A uses a named HR portal for secure document submission. B asks you to reply to an email with your SSN, ID, and banking details — which is identity theft, not onboarding.",
       "tells": [
-        "Real companies use secure HR platforms (BambooHR, Workday, etc.) for document submission",
+        "Real companies use secure HR platforms (such as an official employee portal) for document submission",
         "SSN, ID photos, and banking details via email reply enables full identity theft",
         "If you did not apply to NovaCorp, B is entirely fabricated"
       ],
@@ -44856,7 +44856,7 @@
       "from_name": "Tax Agency",
       "from_handle": "noreply@taxagency.gov",
       "subject": "Notice CP12 — Changes to your return",
-      "body": "We made a change to your 2023 tax return. Review the details and respond if needed at taxagency.gov/account. If you agree with our change, no response is needed.\n\nInternal Revenue Service"
+      "body": "We made a change to your 2023 tax return. Review the details and respond if needed at taxagency.gov/account. If you agree with our change, no response is needed.\n\nTax Agency"
     },
     "red_flags": [],
     "green_flags": [
@@ -46061,7 +46061,7 @@
       "from_name": "Helix IT",
       "from_handle": "it-notify@helix-corp.com",
       "subject": "Your Helix password expires in 48 hours",
-      "body": "Hi Devon,\n\nYour Helix network password expires on Friday at 5:00 PM.\n\nRotate it before then via single sign-on at sso.helix-corp.com/account. You'll be redirected through the standard Okta flow and prompted for MFA.\n\nIf you've rotated recently and think this is a mistake, reply to this email or ping #it-help in work chat.\n\n— Helix IT"
+      "body": "Hi Devon,\n\nYour Helix network password expires on Friday at 5:00 PM.\n\nRotate it before then via single sign-on at sso.helix-corp.com/account. You'll be redirected through the standard single sign-on flow and prompted for MFA.\n\nIf you've rotated recently and think this is a mistake, reply to this email or ping #it-help in work chat.\n\n— Helix IT"
     },
     "red_flags": [
       {
@@ -46252,7 +46252,7 @@
       "from_name": "MetroHealth",
       "from_handle": "83919",
       "subject": null,
-      "body": "MetroHealth: Reminder — Dr. Chen on Thu Mar 20, 2:15 PM. Reply C to confirm, R to reschedule, or tap metrohealth.org/mychart to message the office. STOP to opt out."
+      "body": "MetroHealth: Reminder — Dr. Chen on Thu Mar 20, 2:15 PM. Reply C to confirm, R to reschedule, or tap metrohealth.org/portal to message the office. STOP to opt out."
     },
     "red_flags": [
       {
@@ -46269,11 +46269,11 @@
       "short": "Legitimate appointment reminder — short code sender, real domain, multiple response paths (including non-link ones), no request for personal or payment info.",
       "tells": [
         "Short-code sender (83919) with a recognizable hospital system name",
-        "Domain is metrohealth.org, the hospital's real root domain — not metrohealth-mychart.com or similar",
+        "Domain is metrohealth.org, the hospital's real root domain — not metrohealth-portal.com or similar",
         "Offers a keyword response (C/R) — you never need to click anything if you don't want to",
         "No request for date of birth, SSN, or payment info in the text"
       ],
-      "safe_move": "Reply C to confirm or open MyChart in your own bookmark. Avoid clicking the link even though it's legit — the habit matters more than this one message.",
+      "safe_move": "Reply C to confirm or open the patient portal in your own bookmark. Avoid clicking the link even though it's legit — the habit matters more than this one message.",
       "consequence": "No risk. Missing the reminder might cost you a visit; clicking the link here is fine but sets a habit that could hurt you against a lookalike later.",
       "behavioral_reinforcement": "Healthcare reminders use short codes, real root domains, and keyword replies. If a 'reminder' asks for DOB, SSN, or a copay payment link, that's the scam version."
     },
