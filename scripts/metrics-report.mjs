@@ -73,6 +73,10 @@ const people = await hogql(`
     countIf(event = 'purchase_started') > 0 AS started_buy,
     countIf(event = 'purchase_success') > 0 AS bought,
     countIf(event = 'scam_of_week_started') > 0 AS sotw,
+    countIf(event = 'checkin_started') > 0 AS checkin_started,
+    countIf(event = 'checkin_completed') > 0 AS checkin_done,
+    uniqIf(${DAY}, event = 'checkin_completed') AS checkin_days,
+    countIf(event = 'checkin_calendar_added') > 0 AS calendar_added,
     countIf(event = 'panic_mode_used') > 0 AS help_now,
     argMaxIf(toString(properties.$pathname), timestamp, event = '$pageview') AS last_page,
     countIf(event = 'app_opened' OR event = 'drill_started' OR (event = '$pageview' AND NOT match(toString(properties.$pathname), '^/(privacy|delete-account|terms)'))) > 0 AS used_app,
@@ -143,6 +147,12 @@ L.push("COMING BACK (of people who finished a round)");
 L.push(`  Came back on a later day .... ${returned} of ${activated.length}  ${pct(returned, activated.length)}`);
 L.push(`  Practiced on 2+ days ........ ${practicedAgain} of ${activated.length}  ${pct(practicedAgain, activated.length)}`);
 L.push(`  Back within 7 days .......... ${eligible7.length ? `${returned7} of ${eligible7.length}  ${pct(returned7, eligible7.length)}` : "nobody old enough to judge yet (needs 8 days)"}`);
+L.push("");
+L.push("QUICK CHECK-IN (from 1.0.17 / web 2026-12-23)");
+L.push(`  Started one ................. ${count((p) => truthy(p.checkin_started))}`);
+L.push(`  Finished one ................ ${count((p) => truthy(p.checkin_done))}  ${pct(count((p) => truthy(p.checkin_done)), count((p) => truthy(p.checkin_started)))} of starters`);
+L.push(`  Finished on 2+ days ......... ${count((p) => p.checkin_days > 1)}`);
+L.push(`  Added the calendar reminder . ${count((p) => truthy(p.calendar_added))}`);
 L.push("");
 L.push("PRO");
 L.push(`  Hit the 3-a-day explanation limit  ${count((p) => truthy(p.hit_explain_limit))}  (recorded from 1.0.16 / web 2026-12-23)`);

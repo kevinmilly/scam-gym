@@ -19,6 +19,9 @@ import { initPushNotifications } from "@/lib/pushNotifications";
 import PremiumGate from "@/components/PremiumGate";
 import SignInPromo from "@/components/SignInPromo";
 import ScamOfWeekCard from "@/components/ScamOfWeekCard";
+import { useScamOfWeek, isScamOfWeekDone, SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
+import { buildCheckinDrills, startCheckin, clearCheckin, CHECKIN_SIZE } from "@/lib/checkin";
+import { newId } from "@/lib/analytics";
 import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, Settings as SettingsIcon, ShieldCheck, Clock } from "lucide-react";
 
 const ONBOARDED_KEY = "scamgym_onboarded";
@@ -53,6 +56,7 @@ function HomePageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { attempts, setFocusFamilies, setFocusLabel, playSpecific } = useDrillContext();
+  const sotwEntry = useScamOfWeek();
   const [checked, setChecked] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [premiumJustActivated, setPremiumJustActivated] = useState(false);
@@ -96,20 +100,17 @@ function HomePageInner() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      // Onboarded users land on Home, where the Quick check-in is the main action
+      // (they used to be sent straight into endless practice).
       const onboarded = localStorage.getItem(ONBOARDED_KEY);
-      const fromDrill = searchParams.get("from") === "drill";
-      if (onboarded && !fromDrill && !searchParams.get("session_id")) {
-        router.replace("/drill");
+      setChecked(true);
+      if (!onboarded) {
+        setShowOnboarding(true);
+        track("landing_viewed", { isOnboarded: false });
       } else {
-        setChecked(true);
-        if (!onboarded) {
-          setShowOnboarding(true);
-          track("landing_viewed", { isOnboarded: false });
-        } else {
-          track("landing_viewed", { isOnboarded: true });
-          // Request push permission after onboarding is complete (non-blocking)
-          initPushNotifications().catch(() => null);
-        }
+        track("landing_viewed", { isOnboarded: true });
+        // Request push permission after onboarding is complete (non-blocking)
+        initPushNotifications().catch(() => null);
       }
     }
   }, [router, searchParams]);
@@ -149,6 +150,21 @@ function HomePageInner() {
 
   function handleStart() {
     localStorage.setItem(ONBOARDED_KEY, "1");
+    clearCheckin();
+    router.push("/drill");
+  }
+
+  /** Start a Quick check-in: this week's scam first (if not done), then a few more, with a finish line. */
+  function handleCheckin() {
+    localStorage.setItem(ONBOARDED_KEY, "1");
+    const sotw = sotwEntry && !isScamOfWeekDone(sotwEntry) ? sotwEntry : null;
+    const drills = buildCheckinDrills(allDrills, attempts, sotw?.drill);
+    if (drills.length === 0) { handleStart(); return; }
+    const state = startCheckin(drills, newId(), sotw?.drill.id);
+    if (sotw) sessionStorage.setItem(SOTW_SESSION_KEY, JSON.stringify(sotw));
+    else sessionStorage.removeItem(SOTW_SESSION_KEY);
+    track("checkin_started", { checkin_id: state.id, planned: drills.length, has_scam_of_week: !!sotw });
+    playSpecific(drills[0]);
     router.push("/drill");
   }
 
@@ -268,11 +284,11 @@ function HomePageInner() {
                     <li>• No personalization (no name used)</li>
                   </ul>
                   <button
-                    onClick={() => { tap(); handleStart(); }}
+                    onClick={() => { tap(); handleCheckin(); }}
                     className="w-full py-3 min-h-[48px] rounded-xl font-semibold text-sm transition-all active:scale-95"
                     style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                   >
-                    Practice more drills →
+                    Try {CHECKIN_SIZE} more (about 3 minutes) →
                   </button>
                 </div>
               )}
@@ -280,7 +296,7 @@ function HomePageInner() {
 
             {/* Psychology cue */}
             <p className="text-sm italic text-center my-4" style={{ color: "var(--text-muted)" }}>
-              Most people think they'd spot a scam. Many don't.
+              Most people think they&apos;d spot a scam. Many don&apos;t.
             </p>
 
             {/* Value props */}
@@ -581,11 +597,12 @@ function HomePageInner() {
               <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>{autopilotMsg}</p>
             )}
             <button
-              onClick={() => { tap(); handleStart(); }}
-              className="w-full py-4 rounded-full font-bold text-lg transition-all active:scale-95"
+              onClick={() => { tap(); handleCheckin(); }}
+              className="w-full py-3.5 rounded-full font-bold transition-all active:scale-95 flex flex-col items-center leading-tight"
               style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.35)" }}
             >
-              Start Practice →
+              <span className="text-lg">Start quick check-in →</span>
+              <span className="text-sm font-semibold">{CHECKIN_SIZE} messages · about 3 minutes</span>
             </button>
 
             <div className="flex flex-wrap justify-center gap-2 pt-1">
@@ -621,6 +638,10 @@ function HomePageInner() {
                   10-Drill Session
                 </button>
               )}
+              <button onClick={() => { tap(); handleStart(); }} className="chip-btn">
+                <Target size={16} strokeWidth={2} aria-hidden="true" />
+                Free practice
+              </button>
               <Link href="/stats" className="chip-btn">
                 <BarChart3 size={16} strokeWidth={2} aria-hidden="true" />
                 My Stats

@@ -10,7 +10,7 @@ test.describe("Result page — after completing a drill", () => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
-    await page.goto("/");
+    await page.goto("/drill"); // returning users now land on Home
     await page.waitForURL(/\/drill/, { timeout: 8_000 });
     await completeDrill(page, "scam", "70%");
   });
@@ -141,7 +141,7 @@ test.describe("Result page — edge cases", () => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
-    await page.goto("/");
+    await page.goto("/drill"); // returning users now land on Home
     await page.waitForURL(/\/drill/, { timeout: 8_000 });
 
     // First drill

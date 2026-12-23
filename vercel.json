@@ -6,7 +6,7 @@
     },
     {
       "path": "/api/cron/daily-drill-reminder",
-      "schedule": "0 18 * * *"
+      "schedule": "0 15 * * 1"
     }
   ],
   "headers": [

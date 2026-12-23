@@ -16,12 +16,13 @@ function getAdminServices() {
   return { db: getFirestore(), messaging: getMessaging() };
 }
 
+// Sent once a week (Mondays 15:00 UTC, see vercel.json), when the new Scam of the week goes live.
+// The route name is kept so existing Vercel cron config and logs stay continuous.
 const REMINDERS = [
-  "Time for a quick drill 💪 — one scam caught is one scam avoided.",
-  "Your streak is waiting. 60 seconds of practice is all it takes.",
-  "New scam tactics emerge daily. Stay sharp — open Scam Gym.",
-  "Are you sure you'd spot a scam? Prove it today.",
-  "One drill a day keeps the scammers away.",
+  "Your quick check-in is ready: 5 messages, about 3 minutes.",
+  "This week's scam is in. Can you spot it? (3-minute check-in)",
+  "A 3-minute check-in keeps your scam radar sharp. Ready?",
+  "New week, new scams. Take your quick check-in.",
 ];
 
 export async function GET(req: Request) {
@@ -38,13 +39,15 @@ export async function GET(req: Request) {
   }
 
   const tokens = snapshot.docs.map((d) => d.id);
-  const body = REMINDERS[new Date().getDay() % REMINDERS.length];
+  // Rotate by ISO-ish week number so each Monday gets the next message.
+  const week = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+  const body = REMINDERS[week % REMINDERS.length];
 
   // FCM batch send (up to 500 tokens per call)
   const results = await messaging.sendEachForMulticast({
     tokens,
     notification: {
-      title: "Scam Gym 🏋️",
+      title: "Scam Gym",
       body,
     },
     android: {

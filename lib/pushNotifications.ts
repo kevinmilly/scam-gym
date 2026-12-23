@@ -24,7 +24,7 @@ export async function initPushNotifications() {
     if (localStorage.getItem(PERMISSION_ASKED_KEY)) return;
     localStorage.setItem(PERMISSION_ASKED_KEY, "1");
     permStatus = await PushNotifications.requestPermissions();
-    // Needed to interpret returns: granted devices receive the daily 18:00 UTC reminder.
+    // Needed to interpret returns: granted devices receive the weekly Monday 15:00 UTC reminder.
     track("push_permission_result", { result: permStatus.receive });
   }
 
@@ -35,7 +35,7 @@ export async function initPushNotifications() {
   // Token received — persist for server-side send
   PushNotifications.addListener("registration", (token) => {
     localStorage.setItem(TOKEN_KEY, token.value);
-    // Send token to scamgym.com so the server can schedule daily reminders
+    // Send token to scamgym.com so the server can send the weekly reminder
     sendTokenToServer(token.value).catch(() => null);
   });
 
@@ -45,11 +45,11 @@ export async function initPushNotifications() {
 
   // Handle notification tap while app is in background / closed
   PushNotifications.addListener("pushNotificationActionPerformed", () => {
-    // Route to drill on any notification tap. The full reload starts a new JS context,
-    // so the flag lets that launch's app_opened carry trigger: "notification".
+    // Route to Home, where the Quick check-in is the main button. The full reload starts a
+    // new JS context, so the flag lets that launch's app_opened carry trigger: "notification".
     markOpenedFromNotification();
-    track("notification_opened", { kind: "daily_reminder" });
-    if (typeof window !== "undefined") window.location.href = "/drill";
+    track("notification_opened", { kind: "weekly_reminder" });
+    if (typeof window !== "undefined") window.location.href = "/?from=reminder";
   });
 }
 
@@ -68,7 +68,7 @@ async function sendTokenToServer(token: string) {
   });
 }
 
-/** Whether daily reminders are switched on in Settings (they are on unless the user turned them off). */
+/** Whether the weekly reminder is switched on in Settings (they are on unless the user turned them off). */
 export function remindersOn(): boolean {
   if (typeof window === "undefined") return false;
   return !localStorage.getItem(REMINDERS_OFF_KEY);

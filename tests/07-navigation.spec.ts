@@ -1,39 +1,28 @@
 /**
  * Journey: Navigation integrity and routing edge cases
- * Covers: auto-redirect, ?from=drill guard, returning user screen, stats page, full loop
+ * Covers: Home landing, returning user screen, stats page, full loop
  */
 import { test, expect } from "@playwright/test";
 import { clearAllStorage, setOnboarded, setPremium, completeDrill, clickNav } from "./helpers";
 
 test.describe("Home page routing", () => {
-  test("onboarded user auto-redirects to /drill on home load", async ({
+  test("onboarded user lands on Home (no auto-redirect to /drill)", async ({
     page,
   }) => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.reload();
-    await expect(page).toHaveURL(/\/drill/, { timeout: 5_000 });
-  });
-
-  test("?from=drill prevents auto-redirect — shows returning user screen", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await clearAllStorage(page);
-    await setOnboarded(page);
-    await page.goto("/?from=drill");
-    // Should stay and show home content
-    await expect(page.getByRole("button", { name: "Start Practice →" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible({ timeout: 8_000 });
     await expect(page).not.toHaveURL(/\/drill/);
   });
 
-  test("Start Practice from home goes to /drill", async ({ page }) => {
+  test("Free practice from home goes to /drill", async ({ page }) => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.goto("/?from=drill");
-    await page.getByRole("button", { name: "Start Practice →" }).click();
+    await page.getByRole("button", { name: "Free practice" }).click();
     await expect(page).toHaveURL(/\/drill/);
   });
 
@@ -72,7 +61,7 @@ test.describe("Full drill loop", () => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
-    await page.reload();
+    await page.goto("/drill"); // returning users now land on Home
     await page.waitForURL(/\/drill/, { timeout: 8_000 });
 
     // Drill 1
@@ -89,21 +78,21 @@ test.describe("Full drill loop", () => {
     await completeDrill(page, "legit", "50%");
   });
 
-  test("drill → home (nav) → start practice → drill", async ({
+  test("drill → home (nav) → free practice → drill", async ({
     page,
   }) => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
-    await page.reload();
+    await page.goto("/drill"); // returning users now land on Home
     await page.waitForURL(/\/drill/, { timeout: 8_000 });
 
     // Go back home from drill via the bottom nav
     await clickNav(page, "Home");
     await expect(page).toHaveURL(/\?from=drill/);
-    await expect(page.getByRole("button", { name: "Start Practice →" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible();
 
-    await page.getByRole("button", { name: "Start Practice →" }).click();
+    await page.getByRole("button", { name: "Free practice" }).click();
     await expect(page).toHaveURL(/\/drill/);
   });
 });
@@ -124,7 +113,7 @@ test.describe("Stats page", () => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
-    await page.reload();
+    await page.goto("/drill"); // returning users now land on Home
     await page.waitForURL(/\/drill/, { timeout: 8_000 });
 
     await completeDrill(page, "scam", "70%");

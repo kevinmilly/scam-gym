@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await clearAllStorage(page);
   await setOnboarded(page);
-  await page.goto("/"); // re-navigate so auto-redirect to /drill fires
+  await page.goto("/drill"); // returning users now land on Home
   await page.waitForURL(/\/drill/, { timeout: 8_000 });
   await expect(page.getByText("How confident are you?")).toBeVisible();
 });

@@ -45,7 +45,7 @@ export default function DeleteAccountPage() {
       <section className="space-y-2">
         <h2 className="text-base font-bold">Delete the practice data on your phone</h2>
         <p className="text-sm leading-relaxed" style={muted}>
-          Your practice history, scores and bookmarks are stored only on your device. To erase them, open Scam Gym and go to Settings → Reset all data, or uninstall the app. Reset all data also deletes this phone&apos;s reminder notification token from our server; so does turning off Settings → Daily reminder. (Reminder tokens are not linked to your account, so they can only be removed from the phone.) To stop usage analytics without deleting anything, turn off Settings → Analytics.
+          Your practice history, scores and bookmarks are stored only on your device. To erase them, open Scam Gym and go to Settings → Reset all data, or uninstall the app. Reset all data also deletes this phone&apos;s reminder notification token from our server; so does turning off Settings → Weekly reminder. (Reminder tokens are not linked to your account, so they can only be removed from the phone.) To stop usage analytics without deleting anything, turn off Settings → Analytics.
         </p>
       </section>
     </div>

@@ -20,6 +20,8 @@ import { computePostDrillReward } from "@/lib/progression";
 import { allDrills } from "@/lib/DrillContext";
 import { completeDailyChallenge } from "@/lib/dailyChallenge";
 import { markScamOfWeekDone, SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
+import { checkinFor } from "@/lib/checkin";
+import CheckinProgress from "@/components/CheckinProgress";
 import { Loader2, ShieldAlert, ShieldCheck, Lock, Inbox, X as XIcon, ChevronDown } from "lucide-react";
 
 const CONFIDENCE_OPTIONS = [50, 60, 70, 85, 95];
@@ -30,6 +32,13 @@ export default function DrillPage() {
   const { currentDrill, advance, recordAttempt, poolExhausted, attempts: contextAttempts, focusLabel, focusFamilies, setFocusFamilies, setFocusLabel } = useDrillContext();
 
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  // Position in a Quick check-in, read after mount (sessionStorage) so server and client render match.
+  const [checkinPos, setCheckinPos] = useState<{ current: number; total: number } | null>(null);
+  useEffect(() => {
+    const c = checkinFor(currentDrill?.id);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCheckinPos(c ? { current: c.index + 1, total: c.drills.length } : null);
+  }, [currentDrill?.id]);
   const [confidence, setConfidence] = useState<number | null>(null);
   // Below-the-fold cue: the answer controls start under the message, which can fill the screen.
   const answersRef = useRef<HTMLDivElement>(null);
@@ -257,7 +266,9 @@ drill_type: drillType === "standard" ? undefined : drillType,
               ✕ Clear focus
             </button>
           )}
-          {!focusLabel && (
+          {checkinPos ? (
+            <CheckinProgress current={checkinPos.current} total={checkinPos.total} />
+          ) : !focusLabel && (
             <span className="text-sm font-semibold" style={{ color: "var(--text-muted)" }}>
               Scam Gym
             </span>

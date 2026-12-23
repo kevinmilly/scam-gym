@@ -30,6 +30,9 @@ Properties on **every** event (super properties + per-event): `app_version` (e.g
 | `first_practice_completed` | Same moment as the install's first `drill_completed`. Guarded by a localStorage flag and "no prior attempts", so upgraders who practised before this build don't fire it. | Any later completion. Fires again after reinstall or Clear data (new install). | same as `drill_completed` |
 | `session_started` | A new 10-drill session is created. | A stored session is resumed. | `session_id`, `planned_drills` |
 | `session_completed` | The 10th drill of a session is saved. | Session abandoned. | `session_id`, `duration_sec`, `total`, `correct`, `accuracy`, `xpEarned` |
+| `checkin_started` | A Quick check-in begins (Home button, the onboarding demo, or "Do another 5"). | Free practice. | `checkin_id`, `planned`, `has_scam_of_week`, `again` |
+| `checkin_completed` | The finish screen opens after the last message of a check-in. | Check-in left midway. | `checkin_id`, `total`, `correct`, `duration_sec` |
+| `checkin_calendar_added` | "Add a Monday reminder to my calendar" is tapped on the finish screen. | — | `platform` |
 | `explanation_limit_hit` | A free user opens a result after using today's 3 full explanations, so the breakdown is held back (once per round). | Pro users; a round already explained today. | `drillId`, `isCorrect`, `limit` |
 | `purchase_success` | Pro is unlocked after a purchase: web after Stripe checkout, Android after Google Play and our server verify it (Android from 1.0.16). | Cancelled or failed purchase. | `platform` (`web`/`android`) |
 | `purchase_restored` | Android Restore purchases finds and unlocks Pro (from 1.0.16). | No purchase found. | `platform` |
@@ -164,7 +167,7 @@ Keep a manual log of every human nudge (text, call, in-person) in [pilot-reminde
 
 Label each tester's **first return** (`first_return_at` from the query):
 - **before recorded reminder**: push not granted, and no manual reminder logged between first completion and `first_return_at`.
-- **after reminder**: a manual reminder was logged before `first_return_at`, or push was granted and at least one 18:00 UTC send happened between first completion and the return. If `notification_opened` / `trigger: "notification"` is present, it's direct evidence of a reminder-led open.
+- **after reminder**: a manual reminder was logged before `first_return_at`, or push was granted and at least one reminder send happened (daily 18:00 UTC until 2026-12-23, then Mondays 15:00 UTC) between first completion and the return. If `notification_opened` / `trigger: "notification"` is present, it's direct evidence of a reminder-led open.
 - **unknown**: push status unknown (no `push_permission_result` event), or the log is incomplete for that window.
 
 This labelling is descriptive. "After reminder" does not mean the reminder caused the return, and "before reminder" doesn't prove intrinsic motivation.
@@ -184,7 +187,7 @@ Use an internal build with a `DEV…` pilot code, so you can see events in PostH
 | Offline + kill | Airplane mode → complete a drill → force-stop → reconnect → relaunch | **Expected loss.** The retry queue is in memory only, so those events never arrive. Note it as a known gap. |
 | Pilot code | Settings → enter `p03` → Save code | Shows `Saved: P03`; later events carry `pilot_code=P03` |
 | Opt-out | Analytics OFF → complete a drill | Nothing new in Activity |
-| Notification | Grant push, wait for 18:00 UTC push, tap it | `notification_opened` (if listener registered, see gaps), then `app_opened trigger=notification` |
+| Notification | Grant push, wait for the Monday 15:00 UTC push, tap it | `notification_opened` (if listener registered, see gaps), then `app_opened trigger=notification` |
 
 **Verified locally (Playwright, desktop + Pixel-5 emulation, dev server):** firing rules for `app_opened` (cold/resume), `app_backgrounded`, `drill_started`/`drill_completed` `practice_id` matching, single `first_practice_completed`, session `session_id` and no duplicate on reload, pilot-code validation, no sensitive property keys, zero PostHog requests under automation. **Still needs device + production verification:** real delivery to PostHog, WebView visibility events on real pause/resume, offline behavior, notification attribution, version string on the installed build.
 
@@ -208,7 +211,7 @@ Analytics starts only after the app's JavaScript runs. It sees nothing about fin
 
 - Offline events are lost if the app is killed before reconnecting (SDK has no persistent queue).
 - `app_backgrounded` may not be delivered if Android kills the WebView soon after pausing; visits can look open-ended.
-- Push listeners are registered only when the Home screen runs `initPushNotifications`. Onboarded users are redirected to `/drill` first, so `notification_opened` may be missing for taps from a cold start. Use the 18:00 UTC schedule plus `push_permission_result` instead.
+- Push listeners are registered only when the Home screen runs `initPushNotifications`. From 1.0.17 onboarded users land on Home (no redirect to `/drill`) and a reminder tap opens Home, so `notification_opened` should be reliable from then on.
 - `first_practice_completed` re-fires after reinstall. Pilot queries use the earliest `drill_completed` per `pilot_code`, which is unaffected.
 - IP-based geolocation is still applied by PostHog unless the project's IP capture setting is disabled (project setting, not changed).
 - The privacy page says no personal information is sent. That's now true of event content, but the Firebase UID, pilot code and (by default) IP still reach PostHog. Review the wording.

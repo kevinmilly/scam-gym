@@ -20,6 +20,9 @@ import { updateStreak } from "@/lib/streak";
 import { isBookmarked, toggleBookmark, getBookmarks } from "@/lib/bookmarks";
 import { isPremium } from "@/lib/premium";
 import { track } from "@/lib/analytics";
+import { useDrillContext } from "@/lib/DrillContext";
+import { isCheckinAttempt, recordCheckinResult, advanceCheckin, getCheckin, type CheckinState } from "@/lib/checkin";
+import CheckinProgress from "@/components/CheckinProgress";
 import { AlertTriangle, Eye, Lightbulb, Target, Zap, ShieldCheck, ShieldAlert, Check, X as XIcon, Bookmark, BookmarkCheck, ChevronDown, ChevronUp, ArrowRight, Sparkles, Share2 } from "lucide-react";
 import { getLevelInfo } from "@/lib/xp";
 import { shouldShowInterstitial, dismissInterstitial, isGated, recordGateHit, TRIAL_LIMITS } from "@/lib/trial";
@@ -134,6 +137,9 @@ export default function ResultPage() {
   const [drill, setDrill] = useState<Drill | null>(null);
   const [calVerdict, setCalVerdict] = useState<CalibrationVerdict | null>(null);
   const [revealed, setRevealed] = useState(false);
+  // Quick check-in this round belongs to (null in free practice).
+  const [checkin, setCheckin] = useState<CheckinState | null>(null);
+  const { playSpecific } = useDrillContext();
   const [selectedFlags, setSelectedFlags] = useState<Set<string>>(new Set());
   const [reportOpen, setReportOpen] = useState(false);
   const [reportReason, setReportReason] = useState<ContentFlag["reason"] | null>(null);
@@ -262,6 +268,20 @@ export default function ResultPage() {
     });
   }
 
+  /** Next message in the check-in, its finish screen, or (free practice) another round. */
+  function goNext() {
+    if (!checkin) { router.push("/drill"); return; }
+    const next = advanceCheckin();
+    if (!next) { router.push("/checkin"); return; }
+    const s = getCheckin();
+    if (s?.sotwDrillId !== next.id) sessionStorage.removeItem(SOTW_SESSION_KEY);
+    playSpecific(next);
+    router.push("/drill");
+  }
+  const checkinPos = checkin ? checkin.drills.findIndex((d) => d.id === drill?.id) + 1 : 0;
+  const checkinLast = !!checkin && checkinPos >= checkin.drills.length;
+  const nextLabel = !checkin ? "Next round →" : checkinLast ? "See how you did →" : `Next message (${checkinPos + 1} of ${checkin.drills.length}) →`;
+
   async function handleReveal() {
     if (!drill || !attempt) return;
     const flagIds = Array.from(selectedFlags);
@@ -271,8 +291,8 @@ export default function ResultPage() {
     setAttempt(updated);
     setRevealed(true);
 
-    // Increment daily explanation counter for free users
-    if (!isPremium()) {
+    // Increment daily explanation counter for free users (check-ins are always explained in full)
+    if (!isPremium() && !checkin) {
       const today = localDateStr();
       const stored = localStorage.getItem("scamgym_daily_explains");
       const raw = stored ? JSON.parse(stored) : null;
@@ -317,10 +337,19 @@ export default function ResultPage() {
     }
   }
 
+  // Quick check-in: record this answer once and remember which check-in it belongs to.
+  useEffect(() => {
+    if (!attempt || !drill) return;
+    if (!isCheckinAttempt(drill.id, attempt.id)) { setCheckin(null); return; }
+    const s = recordCheckinResult({ attemptId: attempt.id, drillId: drill.id, isCorrect: attempt.isCorrect });
+    setCheckin(s);
+  }, [attempt, drill]);
+
   // Record each time a free user reaches the daily explanation limit (once per round).
   const gateTracked = useRef<string | null>(null);
   useEffect(() => {
     if (!attempt || !drill || revealed || gateTracked.current === attempt.id) return;
+    if (isCheckinAttempt(drill.id, attempt.id)) return; // check-ins always explain in full
     if (!isExplanationGated(attempt.id)) return;
     gateTracked.current = attempt.id;
     track("explanation_limit_hit", { drillId: drill.id, isCorrect: attempt.isCorrect, limit: FREE_DAILY_LIMIT });
@@ -343,7 +372,7 @@ export default function ResultPage() {
   // Scam of the week results already show their own "Already responded?" advice.
   const isScamOfWeek = typeof window !== "undefined" && sessionStorage.getItem("isScamOfWeek") === "1";
 
-  const explanationGated = isExplanationGated(attempt.id);
+  const explanationGated = !checkin && isExplanationGated(attempt.id);
   const correctIds = new Set(drill.correct_red_flag_ids);
 
   // Personalized "just one more" nudge shown after reveal
@@ -437,6 +466,11 @@ export default function ResultPage() {
 
   return (
     <div className="flex flex-col min-h-dvh pb-8">
+      {checkin && checkinPos > 0 && (
+        <div className="flex justify-center px-4 pt-3">
+          <CheckinProgress current={checkinPos} total={checkin.drills.length} />
+        </div>
+      )}
       {/* Medal Toast */}
       {showMedalToast && reward && reward.newMedals.length > 0 && (
         <MedalToast
@@ -1030,14 +1064,14 @@ export default function ResultPage() {
       >
         {revealed ? (
           <div className="space-y-2">
-            {nextDrillNudge && (
+            {nextDrillNudge && !checkin && (
               <p className="text-xs text-center font-medium px-2" style={{ color: "var(--text-muted)" }}>
                 {nextDrillNudge}
               </p>
             )}
             <div className="flex gap-2">
               <button
-                onClick={() => { tap(); router.push("/drill"); }}
+                onClick={() => { tap(); goNext(); }}
                 className="flex-1 py-4 rounded-full font-display font-extrabold text-lg transition-all active:scale-95"
                 style={{
                   background: "var(--signature)",
@@ -1046,7 +1080,7 @@ export default function ResultPage() {
                   letterSpacing: "-0.01em",
                 }}
               >
-                Next round →
+                {nextLabel}
               </button>
               <button
                 onClick={handleShare}
@@ -1091,11 +1125,11 @@ export default function ResultPage() {
                 </Link>
               </div>
               <button
-                onClick={() => { tap(); router.push("/drill"); }}
+                onClick={() => { tap(); goNext(); }}
                 className="w-full py-4 rounded-2xl font-bold text-base transition-all active:scale-95"
                 style={{ background: "var(--surface-2)", color: "var(--text)", border: "1px solid var(--border)", cursor: "pointer" }}
               >
-                Next round →
+                {nextLabel}
               </button>
             </div>
           ) : (
@@ -1108,7 +1142,7 @@ export default function ResultPage() {
                 {drill.ground_truth === "scam" ? "See the warning signs" : "See why it was safe"}
               </button>
               <button
-                onClick={() => { tap(); router.push("/drill"); }}
+                onClick={() => { tap(); goNext(); }}
                 className="py-4 px-5 rounded-2xl text-sm transition-colors duration-150 active:scale-95"
                 style={{ background: "var(--surface-2)", color: "var(--text-muted)", border: "1px solid var(--border)" }}
               >
@@ -1120,7 +1154,7 @@ export default function ResultPage() {
       </div>
 
       {/* Conversion interstitial — shown once after 15+ drills + 2 gates hit */}
-      {showInterstitial && (
+      {showInterstitial && !checkin && (
         <ConversionInterstitial
           totalAttempts={attemptCount}
           accuracy={overallAccuracy}

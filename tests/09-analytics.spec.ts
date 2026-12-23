@@ -34,7 +34,7 @@ test.beforeEach(async ({ page }) => {
   await clearAllStorage(page);
   await page.evaluate(() => localStorage.removeItem("scamgym_first_practice_at"));
   await setOnboarded(page);
-  await page.goto("/");
+  await page.goto("/drill"); // returning users now land on Home
   await page.waitForURL(/\/drill/, { timeout: 8_000 });
   await drillReady(page);
 });

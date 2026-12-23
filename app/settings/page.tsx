@@ -397,15 +397,15 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            {/* Daily reminder (Android app only) */}
+            {/* Weekly reminder (Android app only) */}
             {isNative() && (
               <div className="rounded-2xl border px-4 py-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="flex items-center justify-between">
                   <div className="pr-3">
-                    <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Daily reminder</p>
-                    <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>One notification a day to practise. Turning it off also deletes this phone&apos;s reminder code from our server.</p>
+                    <p className="font-semibold text-sm" style={{ color: "var(--text)" }}>Weekly reminder</p>
+                    <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>One notification each Monday when your quick check-in is ready. Turning it off also deletes this phone&apos;s reminder code from our server.</p>
                   </div>
-                  <button onClick={async () => { tap(); setReminders(await setRemindersOn(!reminders)); }} role="switch" aria-checked={reminders} aria-label="Daily reminder"
+                  <button onClick={async () => { tap(); setReminders(await setRemindersOn(!reminders)); }} role="switch" aria-checked={reminders} aria-label="Weekly reminder"
                     className="px-4 py-2 rounded-xl text-sm font-semibold border transition-colors duration-150 shrink-0"
                     style={{ borderColor: reminders ? "var(--accent)" : "var(--border)", background: reminders ? "rgba(13,31,60,0.15)" : "var(--surface-2)", color: reminders ? "var(--accent)" : "var(--text-muted)" }}>
                     {reminders ? "ON" : "OFF"}

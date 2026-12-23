@@ -1,7 +1,7 @@
 /**
  * Journey: Brand-new user opens the app for the first time
  * Covers: welcome screen, demo drill interaction, start training
- * (The context picker was removed: the demo's "Practice more drills" starts training directly.)
+ * (The context picker was removed: the demo's "Try 5 more" starts a quick check-in.)
  */
 import { test, expect } from "@playwright/test";
 import { clearAllStorage } from "./helpers";
@@ -40,23 +40,24 @@ test("demo drill: legit answer shows wrong feedback", async ({ page }) => {
   await expect(page.getByText("✗ Not quite — this is a scam.")).toBeVisible();
 });
 
-test("demo drill: Practice more drills navigates to /drill", async ({ page }) => {
+test("demo drill: Try 5 more starts a check-in on /drill", async ({ page }) => {
   await demoScam(page).click();
-  await page.getByRole("button", { name: /Practice more drills/i }).click();
+  await page.getByRole("button", { name: /Try 5 more/i }).click();
   await expect(page).toHaveURL(/\/drill/);
   await expect(page.getByText("Scam or legit?").first()).toBeVisible();
 });
 
 test("onboarded key is set in localStorage after start", async ({ page }) => {
   await demoScam(page).click();
-  await page.getByRole("button", { name: /Practice more drills/i }).click();
+  await page.getByRole("button", { name: /Try 5 more/i }).click();
   await page.waitForURL(/\/drill/);
   const onboarded = await page.evaluate(() => localStorage.getItem("scamgym_onboarded"));
   expect(onboarded).toBe("1");
 });
 
-test("onboarded user opening / is redirected to /drill", async ({ page }) => {
+test("onboarded user opening / lands on Home with the quick check-in", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("scamgym_onboarded", "1"));
   await page.goto("/");
-  await expect(page).toHaveURL(/\/drill/, { timeout: 8_000 });
+  await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible({ timeout: 8_000 });
+  await expect(page).not.toHaveURL(/\/drill/);
 });
