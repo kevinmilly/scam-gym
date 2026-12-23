@@ -1,0 +1,41 @@
+{"step":1,"screen":"S01","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S02","at":"2026-12-23T01:27:50.053Z"}
+{"step":2,"screen":"S02","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S03","at":"2026-12-23T01:27:54.606Z"}
+{"step":3,"screen":"S03","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S04","at":"2026-12-23T01:27:59.408Z"}
+{"step":4,"screen":"S04","action":"tap","control":1,"label":"Try 5 more (about 3 minutes) →","direction":null,"note":null,"next_screen":"S05","at":"2026-12-23T01:28:04.408Z"}
+{"step":5,"screen":"S05","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S06","at":"2026-12-23T01:28:11.768Z"}
+{"step":6,"screen":"S06","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S07","at":"2026-12-23T01:28:17.418Z"}
+{"step":7,"screen":"S07","action":"tap","control":7,"label":"95% Certain","direction":null,"note":null,"next_screen":"S08","at":"2026-12-23T01:28:20.126Z"}
+{"step":8,"screen":"S08","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S09","at":"2026-12-23T01:28:24.542Z"}
+{"step":9,"screen":"S09","action":"tap","control":4,"label":"See the warning signs","direction":null,"note":null,"next_screen":"S10","at":"2026-12-23T01:28:30.898Z"}
+{"step":10,"screen":"S10","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S11","at":"2026-12-23T01:28:35.786Z"}
+{"step":11,"screen":"S11","action":"tap","control":2,"label":"Next message (2 of 5) →","direction":null,"note":null,"next_screen":"S12","at":"2026-12-23T01:28:41.901Z"}
+{"step":12,"screen":"S12","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S13","at":"2026-12-23T01:28:46.883Z"}
+{"step":13,"screen":"S13","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S14","at":"2026-12-23T01:28:50.584Z"}
+{"step":14,"screen":"S14","action":"tap","control":7,"label":"95% Certain","direction":null,"note":null,"next_screen":"S15","at":"2026-12-23T01:28:51.404Z"}
+{"step":15,"screen":"S15","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S16","at":"2026-12-23T01:28:55.949Z"}
+{"step":16,"screen":"S16","action":"tap","control":5,"label":"Asks for a gift card as a 'verification fee'","direction":null,"note":null,"next_screen":"S17","at":"2026-12-23T01:29:05.152Z"}
+{"step":17,"screen":"S17","action":"tap","control":6,"label":"Link is a .xyz address, not the bank's real website","direction":null,"note":null,"next_screen":"S18","at":"2026-12-23T01:29:08.601Z"}
+{"step":18,"screen":"S18","action":"tap","control":8,"label":"See the warning signs","direction":null,"note":null,"next_screen":"S19","at":"2026-12-23T01:29:09.441Z"}
+{"step":19,"screen":"S19","action":"tap","control":3,"label":"Next message (3 of 5) →","direction":null,"note":null,"next_screen":"S20","at":"2026-12-23T01:29:15.063Z"}
+{"step":20,"screen":"S20","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S21","at":"2026-12-23T01:29:20.964Z"}
+{"step":21,"screen":"S21","action":"tap","control":6,"label":"85% Very sure","direction":null,"note":null,"next_screen":"S22","at":"2026-12-23T01:29:21.763Z"}
+{"step":22,"screen":"S22","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S23","at":"2026-12-23T01:29:24.847Z"}
+{"step":23,"screen":"S23","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S24","at":"2026-12-23T01:29:29.764Z"}
+{"step":24,"screen":"S24","action":"tap","control":5,"label":"Unexpected fee demand","direction":null,"note":null,"next_screen":"S25","at":"2026-12-23T01:29:35.980Z"}
+{"step":25,"screen":"S25","action":"tap","control":8,"label":"See the warning signs","direction":null,"note":null,"next_screen":"S26","at":"2026-12-23T01:29:36.834Z"}
+{"step":26,"screen":"S26","action":"tap","control":3,"label":"Next message (4 of 5) →","direction":null,"note":null,"next_screen":"S27","at":"2026-12-23T01:29:41.585Z"}
+{"step":27,"screen":"S27","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S28","at":"2026-12-23T01:29:47.078Z"}
+{"step":28,"screen":"S28","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S29","at":"2026-12-23T01:29:50.846Z"}
+{"step":29,"screen":"S29","action":"tap","control":7,"label":"95% Certain","direction":null,"note":null,"next_screen":"S30","at":"2026-12-23T01:29:51.666Z"}
+{"step":30,"screen":"S30","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S31","at":"2026-12-23T01:29:54.345Z"}
+{"step":31,"screen":"S31","action":"tap","control":4,"label":"Bank name misspelled as 'Horizen Bank'","direction":null,"note":null,"next_screen":"S32","at":"2026-12-23T01:30:00.253Z"}
+{"step":32,"screen":"S32","action":"tap","control":6,"label":"Link uses 'horizen-bank-secure.com', not horizonbank.com","direction":null,"note":null,"next_screen":"S33","at":"2026-12-23T01:30:01.078Z"}
+{"step":33,"screen":"S33","action":"tap","control":8,"label":"See the warning signs","direction":null,"note":null,"next_screen":"S34","at":"2026-12-23T01:30:01.900Z"}
+{"step":34,"screen":"S34","action":"tap","control":3,"label":"Next message (5 of 5) →","direction":null,"note":null,"next_screen":"S35","at":"2026-12-23T01:30:09.502Z"}
+{"step":35,"screen":"S35","action":"tap","control":2,"label":"Legit","direction":null,"note":null,"next_screen":"S36","at":"2026-12-23T01:30:17.030Z"}
+{"step":36,"screen":"S36","action":"tap","control":5,"label":"70% Pretty sure","direction":null,"note":null,"next_screen":"S37","at":"2026-12-23T01:30:17.844Z"}
+{"step":37,"screen":"S37","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S38","at":"2026-12-23T01:30:18.662Z"}
+{"step":38,"screen":"S38","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S39","at":"2026-12-23T01:30:23.844Z"}
+{"step":39,"screen":"S39","action":"tap","control":4,"label":"See why it was safe","direction":null,"note":null,"next_screen":"S40","at":"2026-12-23T01:30:29.116Z"}
+{"step":40,"screen":"S40","action":"tap","control":2,"label":"See how you did →","direction":null,"note":null,"next_screen":"S41","at":"2026-12-23T01:30:33.992Z"}
+{"step":41,"screen":"S41","action":"stop","reason":"Natural end: screen says Perfect score, You are done, 5 of 5. Walter feels he has done enough for this sitting (attention 6/10).","at":"2026-12-23T01:30:39.180Z"}

@@ -3,7 +3,8 @@
 // only what a person would see (a screenshot plus the visible controls) and
 // logs every action to trace.jsonl in --out.
 //
-//   node audit/driver.mjs --port 4701 --serve 4801 --out <folder> [--text 200] [--width 412 --height 915]
+//   node audit/driver.mjs --port 4701 --serve 4801 --out <folder> [--text 200] [--width 412 --height 915] [--returning]
+//   --returning starts as someone who has finished onboarding before (no practice history).
 //
 //   GET  /screen            -> current screen (screenshot saved as S01.png, S02.png…)
 //   POST /act {"action":"tap","control":3}
@@ -21,6 +22,7 @@ const SERVE = Number(arg("serve", PORT + 100));
 const OUT = resolve(arg("out", `audit/runs/driver-${PORT}`));
 const TEXT = Number(arg("text", 100));
 const W = Number(arg("width", 412)), H = Number(arg("height", 915));
+const RETURNING = process.argv.includes("--returning");
 mkdirSync(OUT, { recursive: true });
 
 const server = await startServer(SERVE);
@@ -28,11 +30,16 @@ const BASE = `http://localhost:${SERVE}`;
 const browser = await launch("chromium");
 const ctx = await newPhoneContext(browser, { width: W, height: H, textPct: TEXT, scale: 2 });
 const page = await ctx.newPage();
+if (RETURNING) {
+  // Set once before the first load; later reloads keep whatever the app itself stored.
+  await page.goto(BASE + "/legal").catch(() => {});
+  await page.evaluate(() => localStorage.setItem("scamgym_onboarded", "1"));
+}
 await page.goto(BASE + "/");
 await page.waitForTimeout(1200);
 
 let n = 0, step = 0, current = null, stopped = false;
-writeFileSync(join(OUT, "README.txt"), `Driver trace. Phone ${W}x${H}, text ${TEXT}%, fresh install, network outside the app blocked.\nScreens are numbered in the order they were shown.\n`);
+writeFileSync(join(OUT, "README.txt"), `Driver trace. Phone ${W}x${H}, text ${TEXT}%, ${RETURNING ? "returning user (onboarded, no history)" : "fresh install"}, network outside the app blocked.\nScreens are numbered in the order they were shown.\n`);
 
 async function snapshot() {
   await page.waitForTimeout(700);

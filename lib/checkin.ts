@@ -25,23 +25,81 @@ export type CheckinState = {
   sotwDrillId?: string;
 };
 
-/** Pick the set: this week's scam first (if given and not done yet), then single-message drills. */
-export function buildCheckinDrills(pool: Drill[], attempts: Attempt[], sotwDrill?: Drill | null): Drill[] {
+// Families that read alike on a phone ("your bank account…", "your package…"). A check-in
+// uses each theme once, so two near-identical texts don't repeat.
+const THEME: Record<string, string> = {
+  account_verification: "account", bank_fraud_alert: "account", credential_phishing: "account", otp_sim_swap: "account",
+  package_delivery: "delivery", delivery_toll: "delivery",
+  crypto_investment: "crypto", crypto_wallet: "crypto",
+};
+const themeOf = (d: Drill) => THEME[d.pattern_family] ?? d.pattern_family;
+
+/**
+ * The one theme someone needs more practice on, if any: at least 2 misses and under 60%
+ * correct across their last 30 answers. That theme may appear twice in a check-in.
+ */
+export function weakTheme(pool: Drill[], attempts: Attempt[]): string | null {
+  const byId = new Map(pool.map((d) => [d.id, d]));
+  const tally = new Map<string, { n: number; wrong: number }>();
+  for (const a of attempts.slice(-30)) {
+    const d = byId.get(a.drillId);
+    if (!d) continue;
+    const t = tally.get(themeOf(d)) ?? { n: 0, wrong: 0 };
+    t.n++;
+    if (!a.isCorrect) t.wrong++;
+    tally.set(themeOf(d), t);
+  }
+  let worst: string | null = null, worstRate = 0.4;
+  for (const [theme, t] of tally) {
+    const rate = t.wrong / t.n;
+    if (t.wrong >= 2 && rate > worstRate) { worst = theme; worstRate = rate; }
+  }
+  return worst;
+}
+
+/**
+ * Pick the set: this week's scam first (if given and not done yet), then single-message drills.
+ * Each check-in has 1–2 genuine messages so "Scam" is never automatically right, placed at
+ * random positions after the first. No theme repeats, except the person's weak theme, which
+ * may appear twice for extra practice.
+ */
+export function buildCheckinDrills(
+  pool: Drill[], attempts: Attempt[], sotwDrill?: Drill | null, rng: () => number = Math.random,
+): Drill[] {
   const picks: Drill[] = [];
   const used = new Set<string>();
-  if (sotwDrill) {
-    picks.push(sotwDrill);
-    used.add(sotwDrill.id);
+  const themeCount = new Map<string, number>();
+  const weak = weakTheme(pool, attempts);
+  const themeFull = (d: Drill) => (themeCount.get(themeOf(d)) ?? 0) >= (themeOf(d) === weak ? 2 : 1);
+  const remember = (d: Drill) => {
+    picks.push(d);
+    used.add(d.id);
+    themeCount.set(themeOf(d), (themeCount.get(themeOf(d)) ?? 0) + 1);
+  };
+  if (sotwDrill) remember(sotwDrill);
+
+  // Answer type for each remaining slot: 1 or 2 legit, the rest scams, in random order.
+  const slots = CHECKIN_SIZE - picks.length;
+  const wantLegit = Math.min(slots, (rng() < 0.5 ? 1 : 2) - (sotwDrill?.ground_truth === "legit" ? 1 : 0));
+  const plan: Drill["ground_truth"][] = Array.from({ length: slots }, (_, i) => (i < wantLegit ? "legit" : "scam"));
+  for (let i = plan.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [plan[i], plan[j]] = [plan[j], plan[i]];
   }
+  // Without a Scam of the week, don't open on a genuine message: lead with a scam.
+  if (!sotwDrill && plan[0] === "legit") {
+    const k = plan.indexOf("scam");
+    if (k > 0) [plan[0], plan[k]] = [plan[k], plan[0]];
+  }
+
   // Single-message drills only: quick to read on a phone, and no comparison pairs to juggle.
-  const singles = pool.filter((d) => isSingleMessageDrill(d) && d.comparison_role !== "legit");
-  while (picks.length < CHECKIN_SIZE) {
-    const available = singles.filter((d) => !used.has(d.id));
-    if (available.length === 0) break;
-    const pick = selectNextDrill(available, attempts);
-    if (used.has(pick.id)) break;
-    picks.push(pick);
-    used.add(pick.id);
+  const singles = pool.filter((d) => isSingleMessageDrill(d) && !d.comparison_role);
+  for (const truth of plan) {
+    const ofType = singles.filter((d) => d.ground_truth === truth && !used.has(d.id));
+    const fresh = ofType.filter((d) => !themeFull(d));
+    const choices = fresh.length > 0 ? fresh : ofType;
+    if (choices.length === 0) continue;
+    remember(selectNextDrill(choices, attempts));
   }
   return picks;
 }

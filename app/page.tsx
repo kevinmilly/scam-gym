@@ -218,7 +218,7 @@ function HomePageInner() {
               <ul className="mt-4 space-y-1.5">
                 {[
                   { icon: <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />, text: "Built from real scam patterns" },
-                  { icon: <Clock size={16} strokeWidth={2} aria-hidden="true" />, text: "A few minutes a day" },
+                  { icon: <Clock size={16} strokeWidth={2} aria-hidden="true" />, text: `${CHECKIN_SIZE} messages, about 3 minutes` },
                 ].map((item) => (
                   <li key={item.text} className="flex items-center gap-2 text-sm font-medium" style={{ color: "var(--text-muted)" }}>
                     <span style={{ color: "var(--success)" }}>{item.icon}</span>

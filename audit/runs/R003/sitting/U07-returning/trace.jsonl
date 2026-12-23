@@ -1,0 +1,32 @@
+{"step":1,"screen":"S01","action":"tap","control":3,"label":"Start quick check-in → 5 messages · about 3 minutes","direction":null,"note":null,"next_screen":"S02","at":"2026-12-23T01:27:48.382Z"}
+{"step":2,"screen":"S02","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S03","at":"2026-12-23T01:27:53.468Z"}
+{"step":3,"screen":"S03","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S04","at":"2026-12-23T01:27:58.170Z"}
+{"step":4,"screen":"S04","action":"tap","control":7,"label":"95% Certain","direction":null,"note":null,"next_screen":"S05","at":"2026-12-23T01:28:00.927Z"}
+{"step":5,"screen":"S05","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S06","at":"2026-12-23T01:28:05.475Z"}
+{"step":6,"screen":"S06","action":"tap","control":4,"label":"See the warning signs","direction":null,"note":null,"next_screen":"S07","at":"2026-12-23T01:28:12.125Z"}
+{"step":7,"screen":"S07","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S08","at":"2026-12-23T01:28:17.576Z"}
+{"step":8,"screen":"S08","action":"tap","control":2,"label":"Next message (2 of 5) →","direction":null,"note":null,"next_screen":"S09","at":"2026-12-23T01:28:22.200Z"}
+{"step":9,"screen":"S09","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S10","at":"2026-12-23T01:28:28.071Z"}
+{"step":10,"screen":"S10","action":"tap","control":6,"label":"Practice","direction":null,"note":null,"next_screen":"S11","at":"2026-12-23T01:28:28.882Z"}
+{"step":11,"screen":"S11","action":"tap","control":3,"label":"Claims customs fees on a domestic package","direction":null,"note":null,"next_screen":"S12","at":"2026-12-23T01:28:38.094Z"}
+{"step":12,"screen":"S12","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S13","at":"2026-12-23T01:28:40.830Z"}
+{"step":13,"screen":"S13","action":"tap","control":10,"label":"85% Very sure","direction":null,"note":null,"next_screen":"S14","at":"2026-12-23T01:28:45.708Z"}
+{"step":14,"screen":"S14","action":"tap","control":12,"label":"Submit","direction":null,"note":null,"next_screen":"S15","at":"2026-12-23T01:28:49.353Z"}
+{"step":15,"screen":"S15","action":"tap","control":7,"label":"See the warning signs","direction":null,"note":null,"next_screen":"S16","at":"2026-12-23T01:28:55.533Z"}
+{"step":16,"screen":"S16","action":"tap","control":3,"label":"Next message (3 of 5) →","direction":null,"note":null,"next_screen":"S17","at":"2026-12-23T01:29:02.210Z"}
+{"step":17,"screen":"S17","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S18","at":"2026-12-23T01:29:07.750Z"}
+{"step":18,"screen":"S18","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S19","at":"2026-12-23T01:29:10.633Z"}
+{"step":19,"screen":"S19","action":"tap","control":7,"label":"95% Certain","direction":null,"note":null,"next_screen":"S20","at":"2026-12-23T01:29:16.069Z"}
+{"step":20,"screen":"S20","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S21","at":"2026-12-23T01:29:16.900Z"}
+{"step":21,"screen":"S21","action":"tap","control":9,"label":"Next","direction":null,"note":null,"next_screen":"S22","at":"2026-12-23T01:29:25.975Z"}
+{"step":22,"screen":"S22","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S23","at":"2026-12-23T01:29:31.095Z"}
+{"step":23,"screen":"S23","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S24","at":"2026-12-23T01:29:34.145Z"}
+{"step":24,"screen":"S24","action":"tap","control":7,"label":"95% Certain","direction":null,"note":null,"next_screen":"S25","at":"2026-12-23T01:29:37.399Z"}
+{"step":25,"screen":"S25","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S26","at":"2026-12-23T01:29:38.228Z"}
+{"step":26,"screen":"S26","action":"tap","control":9,"label":"Next","direction":null,"note":null,"next_screen":"S27","at":"2026-12-23T01:29:43.462Z"}
+{"step":27,"screen":"S27","action":"tap","control":1,"label":"Scam","direction":null,"note":null,"next_screen":"S28","at":"2026-12-23T01:29:49.480Z"}
+{"step":28,"screen":"S28","action":"tap","control":6,"label":"85% Very sure","direction":null,"note":null,"next_screen":"S29","at":"2026-12-23T01:29:52.513Z"}
+{"step":29,"screen":"S29","action":"scroll","control":null,"label":null,"direction":"down","note":null,"next_screen":"S30","at":"2026-12-23T01:29:55.329Z"}
+{"step":30,"screen":"S30","action":"tap","control":8,"label":"Submit","direction":null,"note":null,"next_screen":"S31","at":"2026-12-23T01:29:58.314Z"}
+{"step":31,"screen":"S31","action":"tap","control":9,"label":"Next","direction":null,"note":null,"next_screen":"S32","at":"2026-12-23T01:30:03.478Z"}
+{"step":32,"screen":"S32","action":"stop","reason":"Natural end: quick check-in finished (Perfect score, 5 of 5, \"You are done\"). Walter feels he has done enough for this sitting; attention 7/10.","at":"2026-12-23T01:30:09.318Z"}
