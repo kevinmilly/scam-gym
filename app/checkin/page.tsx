@@ -6,7 +6,7 @@ import { CalendarPlus, CheckCircle2, RotateCcw, Home as HomeIcon } from "lucide-
 import { useDrillContext, allDrills } from "@/lib/DrillContext";
 import {
   getCheckin, clearCheckin, isCheckinFinished, checkinTakeaway, buildCheckinDrills, startCheckin,
-  googleCalendarUrl, calendarIcs, CHECKIN_SIZE, type CheckinState,
+  googleCalendarUrl, calendarIcs, CHECKIN_SIZE, type CheckinState, type CalendarCadence,
 } from "@/lib/checkin";
 import { SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
 import { isNativeAndroid } from "@/lib/platform";
@@ -54,22 +54,23 @@ export default function CheckinDonePage() {
     router.push("/drill");
   }
 
-  function addToCalendar() {
+  function addToCalendar(cadence: CalendarCadence) {
     tap();
+    const when = cadence === "daily" ? "every day" : "every Monday";
     if (isNativeAndroid()) {
-      window.open(googleCalendarUrl(), "_system");
-      setCalendarNote("Opening your calendar. Save the event to get a reminder every Monday.");
+      window.open(googleCalendarUrl(cadence), "_system");
+      setCalendarNote(`Opening your calendar. Save the event to get a reminder ${when}.`);
     } else {
-      const blob = new Blob([calendarIcs()], { type: "text/calendar" });
+      const blob = new Blob([calendarIcs(cadence)], { type: "text/calendar" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "scam-gym-check-in.ics";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      setCalendarNote("Open the downloaded file to add a Monday reminder to your calendar.");
+      setCalendarNote(`Open the downloaded file to add a reminder ${when} to your calendar.`);
     }
-    track("checkin_calendar_added", { platform: isNativeAndroid() ? "android" : "web" });
+    track("checkin_calendar_added", { platform: isNativeAndroid() ? "android" : "web", cadence });
   }
 
   if (!state) {
@@ -114,16 +115,22 @@ export default function CheckinDonePage() {
         >
           <p className="font-bold text-base" style={{ color: "var(--text)" }}>Make it a habit</p>
           <p className="text-sm mt-1 mb-3" style={{ color: "var(--text-muted)" }}>
-            A quick check-in once a week keeps your scam radar sharp. A new Scam of the week arrives every Monday.
+            A quick check-in every day or two keeps your scam radar sharp. A new Scam of the week arrives every Monday.
           </p>
-          <button
-            onClick={addToCalendar}
-            className="w-full py-3 min-h-[48px] rounded-xl font-semibold text-sm border flex items-center justify-center gap-2 transition-all active:scale-95"
-            style={{ borderColor: "var(--border)", background: "var(--surface-2)", color: "var(--text)" }}
-          >
-            <CalendarPlus size={18} strokeWidth={1.75} aria-hidden="true" />
-            Add a Monday reminder to my calendar
-          </button>
+          <p className="text-sm font-semibold mb-2" style={{ color: "var(--text)" }}>Add a reminder to my calendar:</p>
+          <div className="grid grid-cols-2 gap-2">
+            {([["daily", "Every day"], ["weekly", "Every Monday"]] as const).map(([cadence, label]) => (
+              <button
+                key={cadence}
+                onClick={() => addToCalendar(cadence)}
+                className="py-3 min-h-[48px] rounded-xl font-semibold text-sm border flex items-center justify-center gap-2 transition-all active:scale-95"
+                style={{ borderColor: "var(--border)", background: "var(--surface-2)", color: "var(--text)" }}
+              >
+                <CalendarPlus size={18} strokeWidth={1.75} aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
           <p className="text-sm mt-2" aria-live="polite" style={{ color: "var(--text-muted)" }}>{calendarNote ?? ""}</p>
         </div>
 

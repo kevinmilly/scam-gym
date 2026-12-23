@@ -32,7 +32,7 @@ Properties on **every** event (super properties + per-event): `app_version` (e.g
 | `session_completed` | The 10th drill of a session is saved. | Session abandoned. | `session_id`, `duration_sec`, `total`, `correct`, `accuracy`, `xpEarned` |
 | `checkin_started` | A Quick check-in begins (Home button, the onboarding demo, or "Do another 5"). | Free practice. | `checkin_id`, `planned`, `has_scam_of_week`, `again` |
 | `checkin_completed` | The finish screen opens after the last message of a check-in. | Check-in left midway. | `checkin_id`, `total`, `correct`, `duration_sec` |
-| `checkin_calendar_added` | "Add a Monday reminder to my calendar" is tapped on the finish screen. | — | `platform` |
+| `checkin_calendar_added` | "Every day" or "Every Monday" calendar reminder is tapped on the finish screen. | — | `platform`, `cadence` |
 | `explanation_limit_hit` | A free user opens a result after using today's 3 full explanations, so the breakdown is held back (once per round). | Pro users; a round already explained today. | `drillId`, `isCorrect`, `limit` |
 | `purchase_success` | Pro is unlocked after a purchase: web after Stripe checkout, Android after Google Play and our server verify it (Android from 1.0.16). | Cancelled or failed purchase. | `platform` (`web`/`android`) |
 | `purchase_restored` | Android Restore purchases finds and unlocks Pro (from 1.0.16). | No purchase found. | `platform` |

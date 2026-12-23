@@ -33,7 +33,8 @@ test("check-in runs 5 messages with a counter, then a finish screen", async ({ p
   await page.waitForURL(/\/checkin/, { timeout: 10_000 });
   await expect(page.getByText(/You're done\./)).toBeVisible();
   await expect(page.getByText(/You spotted \d of 5 correctly/)).toBeVisible();
-  await expect(page.getByRole("button", { name: /Add a Monday reminder/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Every day" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Every Monday" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Do another 5" })).toBeVisible();
 
   await page.getByRole("button", { name: "Back to home" }).click();

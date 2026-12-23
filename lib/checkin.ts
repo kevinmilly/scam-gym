@@ -125,35 +125,43 @@ export function checkinTakeaway(s: CheckinState): string | null {
 const CAL_TITLE = "Scam Gym quick check-in (3 min)";
 const CAL_DETAILS = "5 practice messages to keep your scam radar sharp: https://www.scamgym.com";
 
-function nextMondayAt10(now = new Date()): Date {
+export type CalendarCadence = "daily" | "weekly";
+
+/** Daily: tomorrow at 10am. Weekly: the coming Monday at 10am. */
+function firstReminder(cadence: CalendarCadence, now = new Date()): Date {
   const d = new Date(now);
   d.setHours(10, 0, 0, 0);
-  const add = (8 - d.getDay()) % 7 || 7; // always the coming Monday
+  const add = cadence === "daily" ? 1 : (8 - d.getDay()) % 7 || 7;
   d.setDate(d.getDate() + add);
   return d;
 }
+
+const RRULE: Record<CalendarCadence, string> = {
+  daily: "RRULE:FREQ=DAILY",
+  weekly: "RRULE:FREQ=WEEKLY;BYDAY=MO",
+};
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const localStamp = (d: Date) =>
   `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 
-/** Google Calendar link for a weekly Monday 10am event (used on Android, where file downloads are awkward). */
-export function googleCalendarUrl(now = new Date()): string {
-  const start = nextMondayAt10(now);
+/** Google Calendar link for a repeating 10am event (used on Android, where file downloads are awkward). */
+export function googleCalendarUrl(cadence: CalendarCadence = "weekly", now = new Date()): string {
+  const start = firstReminder(cadence, now);
   const end = new Date(start.getTime() + 10 * 60 * 1000);
   const p = new URLSearchParams({
     action: "TEMPLATE",
     text: CAL_TITLE,
     details: CAL_DETAILS,
     dates: `${localStamp(start)}/${localStamp(end)}`,
-    recur: "RRULE:FREQ=WEEKLY;BYDAY=MO",
+    recur: RRULE[cadence],
   });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 }
 
-/** A weekly .ics event (opens in Apple Calendar, Outlook and Google on the web). Floating local time. */
-export function calendarIcs(now = new Date()): string {
-  const start = nextMondayAt10(now);
+/** A repeating .ics event (opens in Apple Calendar, Outlook and Google on the web). Floating local time. */
+export function calendarIcs(cadence: CalendarCadence = "weekly", now = new Date()): string {
+  const start = firstReminder(cadence, now);
   const end = new Date(start.getTime() + 10 * 60 * 1000);
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   return [
@@ -161,11 +169,11 @@ export function calendarIcs(now = new Date()): string {
     "VERSION:2.0",
     "PRODID:-//Scam Gym//Check-in//EN",
     "BEGIN:VEVENT",
-    `UID:checkin-${start.getTime()}@scamgym.com`,
+    `UID:checkin-${cadence}-${start.getTime()}@scamgym.com`,
     `DTSTAMP:${stamp}`,
     `DTSTART:${localStamp(start)}`,
     `DTEND:${localStamp(end)}`,
-    "RRULE:FREQ=WEEKLY;BYDAY=MO",
+    RRULE[cadence],
     `SUMMARY:${CAL_TITLE}`,
     `DESCRIPTION:${CAL_DETAILS}`,
     "BEGIN:VALARM",
