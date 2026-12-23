@@ -256,7 +256,7 @@
       "from_name": "NorthStar Bank",
       "from_handle": "55321",
       "subject": null,
-      "body": "NorthStar Fraud: Did you attempt a $432.19 purchase at BEST BUY on 2/26? Reply YES or NO. Do NOT click any links."
+      "body": "NorthStar Fraud: Did you attempt a $432.19 purchase at ELECTROMART on 2/26? Reply YES or NO. Do NOT click any links."
     },
     "red_flags": [
       {
@@ -509,7 +509,7 @@
       "from_name": "Pinnacle Software",
       "from_handle": "+1 (646) 555-0147",
       "subject": null,
-      "body": "MICROSOFT ALERT: Virus detected on your device! Your data is at risk. Call us immediately: 1-888-555-0192 to remove the threat."
+      "body": "PINNACLE SOFTWARE ALERT: Virus detected on your device! Your data is at risk. Call us immediately: 1-888-555-0192 to remove the threat."
     },
     "red_flags": [
       {
@@ -8900,9 +8900,9 @@
     "ai_amplified": false,
     "message": {
       "from_name": "Health Benefits Office",
-      "from_handle": "benefits@medicare-update-2024.com",
-      "subject": "Your National Health Benefits benefits summary is ready — open attached PDF",
-      "body": "Dear Beneficiary,\n\nYour updated National Health Benefits benefits summary for 2025 is attached. Please open the document to review your new coverage details and confirm your information is up to date.\n\nIf you have questions, call 1-855-555-0344.\n\nNational Health Benefits Benefits Administration"
+      "from_handle": "benefits@health-benefits-update-2024.com",
+      "subject": "Your National Health Benefits summary is ready — open attached PDF",
+      "body": "Dear Beneficiary,\n\nYour updated National Health Benefits summary for 2025 is attached. Please open the document to review your new coverage details and confirm your information is up to date.\n\nIf you have questions, call 1-855-555-0344.\n\nNational Health Benefits Administration"
     },
     "red_flags": [
       {
@@ -8930,7 +8930,7 @@
         "Government benefit programs distribute official summaries by postal mail, not via unsolicited emails with attachments",
         "An unsolicited email asking you to open an attachment to confirm personal information is a strong indicator of a phishing or malware attempt"
       ],
-      "safe_move": "Delete the email without opening any attachment. If you have questions about your National Health Benefits coverage, visit healthbenefits.gov directly or call the official National Health Benefits helpline at 1-800-MEDICARE (1-800-555-0109).",
+      "safe_move": "Delete the email without opening any attachment. If you have questions about your National Health Benefits coverage, visit healthbenefits.gov directly or call the official National Health Benefits helpline at 1-800-555-0109.",
       "consequence": "Opening this type of attachment could install malware on your device, or the provided phone number could connect you to scammers who may request your National Health Benefits ID and personal details.",
       "behavioral_reinforcement": "Government agencies always use .gov email addresses — a .com domain claiming to represent National Health Benefits, Federal Benefits, or any federal agency is always fake."
     },
@@ -9594,7 +9594,7 @@
       "from_name": "National Health Benefits",
       "from_handle": "77969",
       "subject": null,
-      "body": "National Health Benefits: Your annual wellness visit reminder is due. Schedule at healthbenefits.gov or call 1-800-MEDICARE. Reply STOP to opt out of reminders."
+      "body": "National Health Benefits: Your annual wellness visit reminder is due. Schedule at healthbenefits.gov or call 1-800-555-0109. Reply STOP to opt out of reminders."
     },
     "red_flags": [
       {
@@ -14005,7 +14005,7 @@
     "message": {
       "from_name": "ShieldGuard Support",
       "from_handle": "+14155550287",
-      "body": "MCAFEE: Your anivirus license EXPIRED!! Your device is now UNPROTECTED from viruses! Renew now $29.99: http://shieldguard-secure-renew.com/now or call 1-800-555-0293 IMEDIATELY!!"
+      "body": "SHIELDGUARD: Your anivirus license EXPIRED!! Your device is now UNPROTECTED from viruses! Renew now $29.99: http://shieldguard-secure-renew.com/now or call 1-800-555-0293 IMEDIATELY!!"
     },
     "red_flags": [
       {
@@ -15256,13 +15256,13 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "PhotoGram Support",
-      "from_handle": "@instagram.support.help",
+      "from_handle": "@photogram.support.help",
       "body": "Hi! We've detected suspicious login attempts on your account. To protect your account, please scan the QR code below with a trusted device to verify it's really you. This link expires in 15 minutes.\n\n[QR CODE]\n\nIf you don't verify, your account may be temporarily disabled. — PhotoGram Security Team"
     },
     "red_flags": [
       {
         "id": "fake_instagram_handle",
-        "label": "Handle is @instagram.support.help — not an official PhotoGram account"
+        "label": "Handle is @photogram.support.help — not an official PhotoGram account"
       },
       {
         "id": "dm_security_alert",
@@ -15283,9 +15283,9 @@
       "qr_code_in_dm"
     ],
     "explanation": {
-      "short": "PhotoGram's official security team is @instagram — any other handle is fake. PhotoGram never sends QR codes via DM for account verification.",
+      "short": "PhotoGram's official account is @photogram — any other handle is fake. PhotoGram never sends QR codes via DM for account verification.",
       "tells": [
-        "Official PhotoGram support is @instagram — no other handle is legitimate",
+        "Official PhotoGram support is @photogram — no other handle is legitimate",
         "PhotoGram sends security alerts to your registered email, not as DMs",
         "QR codes in DMs redirect you to phishing sites without showing the URL first",
         "15-minute expiry is a classic pressure tactic"
@@ -16196,14 +16196,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Horizon Bank Online Banking",
-      "from_handle": "alerts@wellsfargo-secure-alerts.com",
+      "from_handle": "alerts@horizonbank-secure-alerts.com",
       "subject": "Important: Unusual Activity Detected on Your Horizon Bank Account",
       "body": "Dear Horizon Bank Customer,\n\nWe have detected unusual activity on your Horizon Bank checking account. For your security, online access to your account has been temporarily limited.\n\nTransaction flagged:\nDate: April 5, 2024\nMerchant: NovaMart.com\nAmount: $1,204.88\nStatus: Pending — Awaiting Verification\n\nTo restore full account access and confirm or deny this transaction, please verify your identity:\n\n[Confirm or Deny This Transaction →]\n\nIf you do not verify within 24 hours, the transaction will be processed and your account may remain limited.\n\nHorizon Bank Customer Service\n155 5th St, San Francisco, CA 94103\n1-800-555-4732"
     },
     "red_flags": [
       {
         "id": "fake_wellsfargo_domain",
-        "label": "Domain is wellsfargo-secure-alerts.com, not horizonbank.com"
+        "label": "Domain is horizonbank-secure-alerts.com, not horizonbank.com"
       },
       {
         "id": "large_amazon_charge",
@@ -16224,9 +16224,9 @@
       "24hr_processing_threat"
     ],
     "explanation": {
-      "short": "Horizon Bank emails come from @horizonbank.com — wellsfargo-secure-alerts.com is a phishing domain, and the email link leads to a fake login page.",
+      "short": "Horizon Bank emails come from @horizonbank.com — horizonbank-secure-alerts.com is a phishing domain, and the email link leads to a fake login page.",
       "tells": [
-        "wellsfargo-secure-alerts.com is not a Horizon Bank domain — official emails come from @horizonbank.com",
+        "horizonbank-secure-alerts.com is not a Horizon Bank domain — official emails come from @horizonbank.com",
         "Banks do not process pending fraud-flagged transactions if you ignore a 24-hour email — this is false urgency",
         "The link to 'confirm or deny' leads to a credential-harvesting fake banking page",
         "The real Horizon Bank number (1-800-555-4732) is included to add legitimacy, but the domain gives it away"
@@ -16531,9 +16531,9 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "CryptoVault Security",
-      "from_handle": "security-alert@metamask-wallet.io",
+      "from_handle": "security-alert@cryptovault-wallet.io",
       "subject": "⚠️ Action Required: Suspicious Login Detected on Your CryptoVault Wallet",
-      "body": "Dear CryptoVault User,\n\nWe detected a login attempt to your wallet from an unrecognized device in Kyiv, Ukraine at 3:14 AM EDT.\n\nTo protect your assets, your wallet has been temporarily restricted. To restore full access and confirm ownership, you must verify your Secret Recovery Phrase through our secure verification portal within 2 hours or your wallet will remain locked.\n\n🔐 Verify My Wallet Now: https://metamask-wallet.io/verify\n\nDo NOT share this link with anyone. This process is required to confirm you are the authorized owner.\n\nIf you did not attempt this login, please verify immediately.\n\nCryptoVault Security Team"
+      "body": "Dear CryptoVault User,\n\nWe detected a login attempt to your wallet from an unrecognized device in Kyiv, Ukraine at 3:14 AM EDT.\n\nTo protect your assets, your wallet has been temporarily restricted. To restore full access and confirm ownership, you must verify your Secret Recovery Phrase through our secure verification portal within 2 hours or your wallet will remain locked.\n\n🔐 Verify My Wallet Now: https://cryptovault-wallet.io/verify\n\nDo NOT share this link with anyone. This process is required to confirm you are the authorized owner.\n\nIf you did not attempt this login, please verify immediately.\n\nCryptoVault Security Team"
     },
     "red_flags": [
       {
@@ -16542,7 +16542,7 @@
       },
       {
         "id": "domain_spoof",
-        "label": "Domain is metamask-wallet.io, not metamask.io"
+        "label": "Domain is cryptovault-wallet.io, not cryptovault.com"
       },
       {
         "id": "fake_urgency",
@@ -16565,12 +16565,12 @@
     "explanation": {
       "short": "CryptoVault is a self-custodial wallet — it has no servers that can detect logins or lock your wallet. Any request for your seed phrase is always a scam, regardless of how official it looks.",
       "tells": [
-        "CryptoVault (metamask.io) never sends security emails — it's non-custodial software",
-        "Sender domain 'metamask-wallet.io' is not metamask.io",
+        "CryptoVault (cryptovault.com) never sends security emails — it's non-custodial software",
+        "Sender domain 'cryptovault-wallet.io' is not cryptovault.com",
         "Requesting your Secret Recovery Phrase is the #1 crypto scam signal",
         "Artificial 2-hour timer creates panic to override rational thinking"
       ],
-      "safe_move": "Delete the email. Your CryptoVault wallet cannot be locked remotely. Go to metamask.io directly if you have concerns.",
+      "safe_move": "Delete the email. Your CryptoVault wallet cannot be locked remotely. Go to cryptovault.com directly if you have concerns.",
       "consequence": "Entering your seed phrase gives the scammer complete control of your wallet and all assets inside — permanently.",
       "behavioral_reinforcement": "Your seed phrase is like your wallet's master key. No legitimate service will ever ask for it."
     },
@@ -16650,14 +16650,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "CryptoVault",
-      "from_handle": "noreply@metamask.support-update.com",
+      "from_handle": "noreply@cryptovault.support-update.com",
       "subject": "Important: CryptoVault Extension Security Patch Required (v11.9.2)",
-      "body": "Dear CryptoVault User,\n\nA critical security vulnerability (CVE-2024-38812) has been identified in CryptoVault Extension versions 11.8.x and below. This vulnerability allows malicious websites to read wallet state under specific conditions.\n\nThe patched version (v11.9.2) is now available. Because browser auto-updates can take up to 72 hours, we recommend manually updating now to protect your assets.\n\nTo apply the security patch immediately:\n1. Click the update link below\n2. Remove your current extension when prompted\n3. Install the patched version\n4. Re-enter your Secret Recovery Phrase to restore your wallet\n\nDownload CryptoVault v11.9.2 (Verified): https://metamask.support-update.com/extension/v11.9.2\n\nIf you do not update, your wallet may be vulnerable until the browser auto-update completes.\n\nCryptoVault Security\nConsenSys"
+      "body": "Dear CryptoVault User,\n\nA critical security vulnerability (CVE-2024-38812) has been identified in CryptoVault Extension versions 11.8.x and below. This vulnerability allows malicious websites to read wallet state under specific conditions.\n\nThe patched version (v11.9.2) is now available. Because browser auto-updates can take up to 72 hours, we recommend manually updating now to protect your assets.\n\nTo apply the security patch immediately:\n1. Click the update link below\n2. Remove your current extension when prompted\n3. Install the patched version\n4. Re-enter your Secret Recovery Phrase to restore your wallet\n\nDownload CryptoVault v11.9.2 (Verified): https://cryptovault.support-update.com/extension/v11.9.2\n\nIf you do not update, your wallet may be vulnerable until the browser auto-update completes.\n\nCryptoVault Security Team"
     },
     "red_flags": [
       {
         "id": "domain_spoof",
-        "label": "Email domain is not metamask.io or consensys.io"
+        "label": "Email domain is not cryptovault.com"
       },
       {
         "id": "seed_phrase_via_update",
@@ -16681,11 +16681,11 @@
       "seed_phrase_via_update"
     ],
     "explanation": {
-      "short": "CryptoVault updates through the Chrome Web Store automatically — they never email you to manually install an extension. Any update process that asks for your seed phrase is stealing it.",
+      "short": "CryptoVault updates automatically through your browser's extension store — they never email you to manually install an extension. Any update process that asks for your seed phrase is stealing it.",
       "tells": [
-        "Sender domain 'metamask.support-update.com' is not metamask.io or consensys.io",
+        "Sender domain 'cryptovault.support-update.com' is not cryptovault.com",
         "No legitimate wallet update requires re-entering your Secret Recovery Phrase",
-        "Extensions should only be installed from the Chrome Web Store or Firefox Add-ons, never a direct download link",
+        "Extensions should only be installed from your browser's official extension store, never a direct download link",
         "The CVE reference is fabricated to add technical credibility"
       ],
       "safe_move": "Update CryptoVault only through your browser's official extension store. Never download extensions from links in emails.",

@@ -20,7 +20,13 @@ const ALLOW = [/\bFTC\b/, /reportfraud\.ftc\.gov/, /\bFBI\b/, /Internet Crime Co
 
 const BRANDS = String.raw`Amazon|Prime Video|Prime membership|PayPal|Venmo|Zelle|Cash App|CashApp|Apple Pay|Google Pay|Chase|Wells Fargo|Bank of America|Citibank|Citi|Capital One|American Express|Amex|Discover Card|Visa|Mastercard|Western Union|MoneyGram|UPS|FedEx|USPS|DHL|Verizon|T-Mobile|AT&T|Comcast|Xfinity|Spectrum|Netflix|Hulu|Disney\+|Spotify|Microsoft|Outlook|Office 365|Teams|Windows|Apple|iCloud|iPhone|iPad|iTunes|App Store|MacBook|AirPods|Google|Gmail|YouTube|Android|Pixel|Samsung|Galaxy S\d+|Facebook|Instagram|WhatsApp|TikTok|Snapchat|LinkedIn|Twitter|Zoom|Slack|Skype|FaceTime|Telegram|Costco|Walmart|Target|Best Buy|Home Depot|eBay|Etsy|Craigslist|Zillow|Coinbase|Binance|Kraken|MetaMask|USDT|Tether|Norton|McAfee|Geek Squad|DocuSign|Dropbox|Adobe|Uber|Lyft|DoorDash|Instacart|Airbnb|VRBO|Booking\.com|Expedia|Delta|Southwest|United Airlines|Marriott|Hilton|E-ZPass|SunPass|Medicare|Social Security Administration|IRS|GoFundMe|Ticketmaster|Robinhood|Fidelity|Vanguard|Schwab|Experian|Equifax|TransUnion|Anker|Leica|Sony|PlayStation|PS5|Xbox|Nintendo|Dyson|Kindle|Roku|Ring|Nest|Alexa|Siri`;
 const BRAND_RE = new RegExp(String.raw`\b(${BRANDS})\b`, "g");
+// Bank and receipt texts often print store names in capitals ("BEST BUY"). Uppercase only the
+// literal names, not regex escapes such as \d.
+const CAPS_RE = new RegExp(String.raw`\b(${BRANDS.replace(/\\.|[a-z]/g, (c) => (c.length > 1 ? c : c.toUpperCase()))})\b`, "g");
 const DOMAIN_RE = /\b(gmail|outlook|hotmail|yahoo|icloud|aol|amazon|paypal|apple|google|microsoft|chase|wellsfargo|bankofamerica|usps|ups|fedex|irs|ssa|medicare|netflix|facebook|youtube|venmo|coinbase)\.(com|gov|net|org)\b/gi;
+// Real names inside look-alike addresses, links and handles ("alerts@wellsfargo-secure.com", "@instagram").
+// Only distinctive names: short ones match ordinary words ("chase" in "purchase").
+const ADDRESS_RE = /[\w.@\/-]*(amazon|paypal|venmo|zelle|wellsfargo|bankofamerica|usps|fedex|netflix|spotify|microsoft|icloud|itunes|google|gmail|facebook|instagram|whatsapp|walmart|costco|bestbuy|ebay|coinbase|metamask|consensys|mcafee|medicare|verizon|xfinity|docusign|ticketmaster|robinhood)[\w.@\/-]*/gi;
 // Phone numbers must use the fictional 555-01xx range (555 exchange allowed for legacy items).
 const PHONE_RE = /(?:\+?1[\s.-]?)?\(?\b([2-9]\d{2})\)?[\s.-](\d{3})[\s.-](\d{4})\b/g;
 
@@ -45,7 +51,9 @@ for (const file of files) {
       const scrubbed = ALLOW.reduce((t, re) => t.replace(new RegExp(re, "g"), ""), text);
       const found = [];
       for (const m of scrubbed.matchAll(BRAND_RE)) found.push(m[0]);
+      for (const m of scrubbed.matchAll(CAPS_RE)) if (!found.includes(m[0])) found.push(m[0]);
       for (const m of scrubbed.matchAll(DOMAIN_RE)) found.push(m[0]);
+      for (const m of scrubbed.matchAll(ADDRESS_RE)) if (/@|\.[a-z]{2,}/i.test(m[0])) found.push(m[0]);
       for (const m of scrubbed.matchAll(PHONE_RE)) if (m[1] !== "555" && m[2] !== "555") found.push(m[0]);
       for (const f of found) {
         hits++;
