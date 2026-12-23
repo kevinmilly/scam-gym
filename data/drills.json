@@ -12661,9 +12661,9 @@
         "'Earthquak' and 'peoples' signal non-native fraud operation",
         "Greeting an unknown person as 'HELLO FRIEND' is a manipulation tactic",
         "Sending card numbers via text is how scammers steal gift card funds instantly",
-        "Real disaster relief orgs like Red Cross have known websites and donation portals"
+        "Real disaster relief organizations have known websites and donation portals"
       ],
-      "safe_move": "Delete the message. Donate to verified organizations like redcross.org or directrelief.org.",
+      "safe_move": "Delete the message. To help, give to a charity you already know, or look one up on Charity Navigator first.",
       "consequence": "The gift card number would be harvested and spent within minutes of you sending it.",
       "behavioral_reinforcement": "Real charities have websites. If there's no URL to verify, there's no trust to give."
     },
@@ -12805,14 +12805,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "National Relief Corps — Disaster Relief",
-      "from_handle": "relief@redcross-disasterresponse.org",
+      "from_handle": "relief@nationalreliefcorps-disasterresponse.org",
       "subject": "Emergency Appeal: Hurricane Milton Relief Fund",
-      "body": "Dear Friend,\n\nIn the aftermath of Hurricane Milton, thousands of families have lost everything. The National Relief Corps Disaster Relief Fund is mobilizing emergency teams across Florida — but we need your support now.\n\nYour donation today will provide:\n• Emergency shelter for displaced families\n• Hot meals and clean water\n• Emotional support services\n\nPlease donate securely at: www.redcross-disasterresponse.org/donate\n\nEvery dollar you give goes directly to those in need. This is a 501(c)(3) organization and your contribution is fully tax-deductible.\n\nWith gratitude,\nDisaster Relief Operations\nNational Relief Corps"
+      "body": "Dear Friend,\n\nIn the aftermath of Hurricane Milton, thousands of families have lost everything. The National Relief Corps Disaster Relief Fund is mobilizing emergency teams across Florida — but we need your support now.\n\nYour donation today will provide:\n• Emergency shelter for displaced families\n• Hot meals and clean water\n• Emotional support services\n\nPlease donate securely at: www.nationalreliefcorps-disasterresponse.org/donate\n\nEvery dollar you give goes directly to those in need. This is a 501(c)(3) organization and your contribution is fully tax-deductible.\n\nWith gratitude,\nDisaster Relief Operations\nNational Relief Corps"
     },
     "red_flags": [
       {
         "id": "spoofed_domain",
-        "label": "Domain is not redcross.org"
+        "label": "Domain is not nationalreliefcorps.org"
       },
       {
         "id": "real_org_name_used",
@@ -12837,14 +12837,14 @@
       "disaster_event_hook"
     ],
     "explanation": {
-      "short": "This email mimics the Red Cross perfectly but uses 'redcross-disasterresponse.org' — not the real 'redcross.org'. All links go to a scammer's donation page.",
+      "short": "This email mimics the National Relief Corps closely but uses 'nationalreliefcorps-disasterresponse.org' — not the real 'nationalreliefcorps.org'. All links go to a scammer's donation page.",
       "tells": [
-        "The real Red Cross domain is redcross.org — any variation is a spoof",
+        "The real National Relief Corps domain is nationalreliefcorps.org — any variation is a spoof",
         "The donation URL also points to the fake domain, not the official site",
         "Scammers time these campaigns to real disasters for emotional impact",
         "The 501(c)(3) mention is a tactic — anyone can type that claim in an email"
       ],
-      "safe_move": "Donate only by navigating directly to redcross.org in your browser — never through email links.",
+      "safe_move": "Donate only by navigating directly to nationalreliefcorps.org in your browser — never through email links.",
       "consequence": "Your credit card donation goes to a fraud operation, not disaster victims.",
       "behavioral_reinforcement": "After a disaster, scam emails spike. Always go directly to the real website — never donate via email links."
     },
@@ -17005,14 +17005,14 @@
     "ground_truth": "scam",
     "message": {
       "from_name": "Accounts Receivable – OfficePro Solutions",
-      "from_handle": "ar@staples-businesssolutions.net",
+      "from_handle": "ar@officepro-businesssolutions.net",
       "subject": "Updated Banking Details for ACH Payments – Action Required",
       "body": "Dear Accounts Payable Team,\n\nPlease be advised that OfficePro Solutions has recently transitioned to a new banking partner for ACH and wire transfer payments. Effective immediately, all outstanding and future invoices should be directed to our new account:\n\nBank Name: Pinnacle Financial Partners\nAccount Name: OfficePro Solutions LLC\nRouting Number: 064102108\nAccount Number: 7739201045\nReference: Your company account number\n\nOur previous account will remain active for 30 days but we encourage immediate updates to avoid processing delays. Please update your vendor records accordingly and confirm receipt of this notice.\n\nThank you for your continued partnership.\n\nRegina Holloway\nAccounts Receivable Manager\nOfficePro Solutions"
     },
     "red_flags": [
       {
         "id": "domain_spoof",
-        "label": "Email domain is not staples.com"
+        "label": "Email domain is not officepro.com"
       },
       {
         "id": "bank_account_change_email",
@@ -17036,10 +17036,10 @@
       "bank_account_change_email"
     ],
     "explanation": {
-      "short": "This is a Business Email Compromise (BEC) scam. The email spoofs a vendor to redirect your payments to a criminal's account. OfficePro' official domain is staples.com, not 'staples-businesssolutions.net'.",
+      "short": "This is a Business Email Compromise (BEC) scam. The email spoofs a vendor to redirect your payments to a criminal's account. OfficePro's official domain is officepro.com, not 'officepro-businesssolutions.net'.",
       "tells": [
         "Legitimate vendors do not change banking details via a single unsolicited email",
-        "Sender domain 'staples-businesssolutions.net' is not staples.com",
+        "Sender domain 'officepro-businesssolutions.net' is not officepro.com",
         "Any bank change request must be verified by calling your vendor contact at a number from your records — not from the email",
         "No callback verification process is offered"
       ],

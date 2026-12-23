@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { shareText, PUBLIC_SITE } from "@/lib/share";
 import { useRouter } from "next/navigation";
 import { allDrills } from "@/lib/DrillContext";
-import { getDailyQuizDrills, getPercentileTier } from "@/lib/quiz";
+import { getDailyQuizDrills, getScoreTier } from "@/lib/quiz";
 import MessageCard from "@/components/MessageCard";
 import type { Drill } from "@/lib/types";
 import { tap } from "@/lib/haptics";
@@ -27,6 +27,11 @@ export default function QuizPage() {
     setQuizDrills(drills);
     track("quiz_started");
   }, []);
+
+  // Next and "See my score" sit at the bottom, so start each question and the score at the top.
+  useEffect(() => {
+    if (state !== "reveal") window.scrollTo(0, 0);
+  }, [state, current]);
 
   function handleAnswer(verdict: "scam" | "legit") {
     tap();
@@ -55,8 +60,7 @@ export default function QuizPage() {
 
   async function handleShare() {
     tap();
-    const pct = Math.round((finalScore / quizDrills.length) * 100);
-    const tier = getPercentileTier(finalScore, quizDrills.length);
+    const tier = getScoreTier(finalScore, quizDrills.length);
     const text = `I scored ${finalScore}/${quizDrills.length} on the Scam IQ quiz (${tier.description}). Can you beat me?\n\nTry it free: ${PUBLIC_SITE}/quiz`;
 
     track("quiz_shared", { score: finalScore });
@@ -76,14 +80,14 @@ export default function QuizPage() {
   }
 
   const drill = quizDrills[current];
-  const tier = getPercentileTier(finalScore, quizDrills.length);
+  const tier = getScoreTier(finalScore, quizDrills.length);
 
   // ── Intro ──────────────────────────────────────────────────────
   if (state === "intro") {
     return (
-      <div className="flex flex-col min-h-dvh px-5 py-8">
+      <div className="flex flex-col min-h-[calc(100dvh-5rem)] px-5 py-8">
         <button
-          onClick={() => router.back()}
+          onClick={() => router.push("/")}
           className="back-btn mb-8 self-start"
         >
           ← Back
@@ -97,13 +101,13 @@ export default function QuizPage() {
             Scam IQ Quiz
           </h1>
           <p className="text-base leading-relaxed mb-8" style={{ color: "var(--text-muted)" }}>
-            10 real messages. Scam or legit? Takes about 3 minutes. No account needed.
+            10 realistic messages. Scam or legit? Takes about 5 minutes. No account needed.
           </p>
 
           <div className="space-y-3 mb-8">
             {[
               "One message at a time — just like real life",
-              "See your score + how you rank",
+              "Everyone gets the same 10 today, so you can compare scores",
               "Share your result with family or friends",
             ].map((item) => (
               <div key={item} className="flex items-start gap-3">
@@ -127,10 +131,9 @@ export default function QuizPage() {
 
   // ── Results ────────────────────────────────────────────────────
   if (state === "results") {
-    const ogUrl = `https://scamgym.com/api/og/result?score=${finalScore}&total=${quizDrills.length}&type=quiz`;
 
     return (
-      <div className="flex flex-col min-h-dvh px-5 py-8">
+      <div className="flex flex-col min-h-[calc(100dvh-5rem)] px-5 py-8">
         <div className="flex-1 flex flex-col justify-center items-center text-center">
           {/* Score ring */}
           <div
@@ -148,18 +151,15 @@ export default function QuizPage() {
             </span>
           </div>
 
-          <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: tier.color }}>
-            {tier.label}
-          </p>
           <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>
             {tier.description}
           </h2>
           <p className="text-sm leading-relaxed mb-8 max-w-sm" style={{ color: "var(--text-muted)" }}>
             {finalScore >= 8
-              ? "You're sharper than most. Scammers are getting better too — keep practicing."
+              ? "You caught nearly all of them. Scammers keep changing their tricks, so keep practicing."
               : finalScore >= 5
-              ? "You caught the obvious ones. A few sneaky patterns still slipped through."
-              : "These messages fooled you — they fool most people. A bit of practice fixes that fast."}
+              ? "You got at least half. A few tricky ones still slipped through."
+              : "These were tricky. Better to miss them here than in real life, and practice helps."}
           </p>
 
           {/* Answer review row */}
@@ -234,7 +234,7 @@ export default function QuizPage() {
         style={{ borderColor: "var(--border)" }}
       >
         <button
-          onClick={() => { tap(); router.back(); }}
+          onClick={() => { tap(); router.push("/"); }}
           className="back-btn"
         >
           ← Quit

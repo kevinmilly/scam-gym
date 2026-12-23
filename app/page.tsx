@@ -579,7 +579,7 @@ function HomePageInner() {
               <div className="flex-1 text-left">
                 <p className="font-bold text-sm" style={{ color: "var(--text)" }}>Scam IQ Quiz</p>
                 <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
-                  10 questions · See how you rank · Share your score
+                  10 questions · Same for everyone today · Share your score
                 </p>
               </div>
               <ChevronRight size={16} strokeWidth={1.75} style={{ color: "var(--text-muted)", flexShrink: 0 }} />

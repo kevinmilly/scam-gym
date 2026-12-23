@@ -7,6 +7,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const score = parseInt(searchParams.get("score") ?? "0", 10);
   const total = parseInt(searchParams.get("total") ?? "10", 10);
+  const hasScore = searchParams.has("score"); // without one, this is the quiz invitation
   const type = searchParams.get("type") ?? "quiz"; // "quiz" | "result"
   const pct = Math.round((score / total) * 100);
 
@@ -70,7 +71,7 @@ export async function GET(req: NextRequest) {
         {/* Score */}
         <div
           style={{
-            fontSize: "120px",
+            fontSize: hasScore ? "120px" : "96px",
             fontWeight: "900",
             color: accentColor,
             lineHeight: 1,
@@ -78,7 +79,7 @@ export async function GET(req: NextRequest) {
             letterSpacing: "-0.04em",
           }}
         >
-          {score}/{total}
+          {hasScore ? `${score}/${total}` : "Scam or legit?"}
         </div>
 
         {/* Tier label */}
@@ -90,7 +91,7 @@ export async function GET(req: NextRequest) {
             marginBottom: "24px",
           }}
         >
-          {tierLabel}
+          {hasScore ? tierLabel : "10 messages. Same for everyone today."}
         </div>
 
         {/* Tagline */}
@@ -104,7 +105,7 @@ export async function GET(req: NextRequest) {
           }}
         >
           {type === "quiz"
-            ? "I scored on the Scam IQ quiz — can you beat me?"
+            ? (hasScore ? "That's my score on the Scam IQ quiz. Can you beat me?" : "Take the Scam IQ quiz, then see who in the family scores higher.")
             : "Scam Gym tracks not just whether you got it right, but how sure you were."}
         </div>
 

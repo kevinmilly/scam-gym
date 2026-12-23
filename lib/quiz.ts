@@ -11,59 +11,61 @@ function seededRandom(seed: number) {
   };
 }
 
-/** Day-of-year seed so the quiz rotates daily but is consistent within a day. */
-function dayOfYear(): number {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  return Math.floor((now.getTime() - start.getTime()) / 86400000);
+/** Local calendar day as a number, so the quiz changes at midnight and is the same for everyone that day. */
+function dayNumber(now: Date): number {
+  return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
 }
 
-export function getDailyQuizDrills(allDrills: Drill[]): Drill[] {
-  // Eligible pool: difficulty 2–4, not ai_amplified, both scam + legit
+/** Fisher-Yates. sort(() => rand() - 0.5) gives different orders in different browsers. */
+function shuffle<T>(items: T[], rand: () => number): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.min(i, Math.floor(rand() * (i + 1)));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/**
+ * Ten single-message drills, the same for everyone on a given day.
+ * 4-6 are scams, so always answering "scam" doesn't score well, and message types vary.
+ */
+export function getDailyQuizDrills(allDrills: Drill[], now: Date = new Date()): Drill[] {
+  // Threads, comparisons, previews and spot-the-flag drills need their own screens.
   const pool = allDrills.filter(
-    (d) => d.difficulty >= 2 && d.difficulty <= 4 && !d.ai_amplified
+    (d) => d.difficulty >= 2 && d.difficulty <= 4 && !d.ai_amplified &&
+      ((d.drill_type as string | undefined) ?? "standard") === "standard"
   );
-
-  // Group by pattern family
-  const byFamily: Record<string, Drill[]> = {};
-  for (const d of pool) {
-    (byFamily[d.pattern_family] ??= []).push(d);
-  }
-  const families = Object.keys(byFamily);
-
-  const rand = seededRandom(dayOfYear() * 7919); // prime multiplier for variety
-
-  // Pick one drill per family (cycling through families) until we have QUIZ_SIZE
+  const rand = seededRandom(dayNumber(now) * 7919); // prime multiplier for variety
+  const scamCount = 4 + Math.min(2, Math.floor(rand() * 3));
+  const perFamily: Record<string, number> = {};
   const selected: Drill[] = [];
-  const shuffledFamilies = [...families].sort(() => rand() - 0.5);
 
-  let i = 0;
-  while (selected.length < QUIZ_SIZE && i < shuffledFamilies.length * 3) {
-    const family = shuffledFamilies[i % shuffledFamilies.length];
-    const candidates = byFamily[family] ?? [];
-    if (candidates.length === 0) { i++; continue; }
-    const pick = candidates[Math.floor(rand() * candidates.length)];
-    if (!selected.find((d) => d.id === pick.id)) {
+  for (const [truth, count] of [["scam", scamCount], ["legit", QUIZ_SIZE - scamCount]] as const) {
+    let left = shuffle(pool.filter((d) => d.ground_truth === truth), rand);
+    for (let n = 0; n < count && left.length > 0; n++) {
+      // Take from the least-used family so far.
+      const fewest = Math.min(...left.map((d) => perFamily[d.pattern_family] ?? 0));
+      const pick = left.find((d) => (perFamily[d.pattern_family] ?? 0) === fewest)!;
+      perFamily[pick.pattern_family] = fewest + 1;
       selected.push(pick);
+      left = left.filter((d) => d.id !== pick.id);
     }
-    i++;
   }
-
-  // Shuffle final selection
-  return selected.sort(() => rand() - 0.5).slice(0, QUIZ_SIZE);
+  return shuffle(selected, rand);
 }
 
-export type QuizPercentileTier = {
-  label: string;
+export type QuizTier = {
   description: string;
   color: string;
 };
 
-export function getPercentileTier(score: number, total: number): QuizPercentileTier {
+/** Describes the score only. We have no data on how players compare, so never claim a rank. */
+export function getScoreTier(score: number, total: number): QuizTier {
   const pct = score / total;
-  if (pct >= 0.9) return { label: "Top 5%", description: "Expert Scam Spotter", color: "var(--success)" };
-  if (pct >= 0.8) return { label: "Top 15%", description: "Sharp Eye", color: "var(--success)" };
-  if (pct >= 0.7) return { label: "Top 30%", description: "Getting Sharp", color: "var(--info)" };
-  if (pct >= 0.5) return { label: "Top 55%", description: "Building Awareness", color: "var(--warning)" };
-  return { label: "Bottom 45%", description: "Room to Grow", color: "var(--danger)" };
+  if (pct >= 0.9) return { description: "Expert Scam Spotter", color: "var(--success)" };
+  if (pct >= 0.8) return { description: "Sharp Eye", color: "var(--success)" };
+  if (pct >= 0.7) return { description: "Getting Sharp", color: "var(--info)" };
+  if (pct >= 0.5) return { description: "Building Awareness", color: "var(--warning)" };
+  return { description: "Room to Grow", color: "var(--danger)" };
 }
