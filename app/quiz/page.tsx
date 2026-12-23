@@ -25,7 +25,7 @@ export default function QuizPage() {
   useEffect(() => {
     const drills = getDailyQuizDrills(allDrills);
     setQuizDrills(drills);
-    track("quiz_started");
+    track("quiz_viewed");
   }, []);
 
   // Next and "See my score" sit at the bottom, so start each question and the score at the top.
@@ -47,7 +47,7 @@ export default function QuizPage() {
     tap();
     if (current + 1 >= quizDrills.length) {
       setState("results");
-      track("quiz_completed", { score: answers.filter(Boolean).length + (lastCorrect ? 1 : 0), total: quizDrills.length });
+      track("quiz_completed", { score: answers.filter(Boolean).length, total: quizDrills.length });
     } else {
       setCurrent((c) => c + 1);
       setLastCorrect(null);
@@ -119,7 +119,7 @@ export default function QuizPage() {
         </div>
 
         <button
-          onClick={() => { tap(); setState("question"); }}
+          onClick={() => { tap(); setState("question"); track("quiz_started", { trigger: "button" }); }}
           className="w-full py-4 rounded-full font-bold text-lg transition-all active:scale-95"
           style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.35)" }}
         >

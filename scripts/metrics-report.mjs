@@ -86,6 +86,21 @@ const people = await hogql(`
   GROUP BY person_id
   LIMIT 10000`);
 
+// Quiz steps per person, with the first labeled link (utm) that brought them.
+const quizPeople = await hogql(`
+  SELECT
+    toString(person_id) AS id,
+    argMinIf(concat(toString(properties.utm_source), ' / ', coalesce(toString(properties.utm_campaign), '-')), timestamp, coalesce(toString(properties.utm_source), '') != '') AS link,
+    countIf(event = 'quiz_viewed' OR event = 'quiz_started' OR (event = '$pageview' AND toString(properties.$pathname) LIKE '/quiz%')) > 0 AS opened,
+    countIf((event = 'quiz_started' AND toString(properties.trigger) = 'button') OR event = 'quiz_answered') > 0 AS started,
+    uniqIf(toString(properties.questionIndex), event = 'quiz_answered') AS answered,
+    countIf(event = 'quiz_completed') > 0 AS finished,
+    countIf(event = 'quiz_shared') > 0 AS shared
+  FROM events
+  WHERE ${WHERE}
+  GROUP BY person_id
+  LIMIT 10000`);
+
 const daily = await hogql(`
   SELECT toString(toDate(timestamp)) AS d, uniq(person_id) AS people, countIf(event = 'drill_completed') AS rounds
   FROM events
@@ -153,6 +168,31 @@ L.push(`  Started one ................. ${count((p) => truthy(p.checkin_started)
 L.push(`  Finished one ................ ${count((p) => truthy(p.checkin_done))}  ${pct(count((p) => truthy(p.checkin_done)), count((p) => truthy(p.checkin_started)))} of starters`);
 L.push(`  Finished on 2+ days ......... ${count((p) => p.checkin_days > 1)}`);
 L.push(`  Added the calendar reminder . ${count((p) => truthy(p.calendar_added))}`);
+L.push("");
+const real = new Map(people.map((p) => [p.id, p]));
+const quiz = quizPeople.filter((q) => real.has(q.id));
+const quizRow = (rows) => {
+  const n = (f) => rows.filter(f).length;
+  const opened = n((q) => truthy(q.opened)), started = n((q) => truthy(q.started)), finished = n((q) => truthy(q.finished));
+  return { opened, started, half: n((q) => q.answered >= 5), finished, shared: n((q) => truthy(q.shared)) };
+};
+const q = quizRow(quiz);
+L.push("SCAM IQ QUIZ");
+L.push(`  Opened it ................... ${q.opened}`);
+L.push(`  Started ..................... ${q.started}  ${pct(q.started, q.opened)} of openers`);
+L.push(`  Got through 5+ questions .... ${q.half}  ${pct(q.half, q.started)} of starters`);
+L.push(`  Finished .................... ${q.finished}  ${pct(q.finished, q.opened)} of openers`);
+L.push(`  Shared their score .......... ${q.shared}`);
+L.push("");
+L.push("WHERE PEOPLE CAME FROM (labeled links only)");
+const links = {};
+for (const r of quiz) if (r.link) (links[r.link] ??= []).push(r);
+for (const [link, rows] of Object.entries(links).sort((a, b) => b[1].length - a[1].length)) {
+  const r = quizRow(rows);
+  const rounds = rows.filter((x) => real.get(x.id).done > 0).length;
+  L.push(`  ${link}: ${rows.length} people → quiz opened ${r.opened}, started ${r.started}, finished ${r.finished} (${pct(r.finished, r.opened)}); also finished a practice round: ${rounds}`);
+}
+if (!Object.keys(links).length) L.push("  Nobody yet.");
 L.push("");
 L.push("PRO");
 L.push(`  Hit the 3-a-day explanation limit  ${count((p) => truthy(p.hit_explain_limit))}  (recorded from 1.0.16 / web 2026-12-23)`);

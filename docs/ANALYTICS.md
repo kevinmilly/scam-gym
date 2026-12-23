@@ -44,7 +44,11 @@ Properties on **every** event (super properties + per-event): `app_version` (e.g
 | `$pageview` / `$pageleave` | Every client-side route change (`capture_pageview: "history_change"`). | — | — |
 | `$autocapture` | Clicks. **Element text is masked** (`mask_all_text`); input values are never captured. | — | — |
 
-Existing events kept unchanged: `result_viewed`, `quiz_*`, `panic_mode_used`, `upgrade_*`, `purchase_*`, `signin_*`, `install_prompt_*`, settings toggles, `streak_milestone`, `bookmark_added`, `conversion_interstitial_*`.
+Quiz funnel (from web 2026-12-23): `quiz_viewed` = page opened, `quiz_started` with `trigger: "button"` = tapped Start, then `quiz_answered` (`questionIndex` 0–9) and `quiz_completed`. Before that date `quiz_started` fired on page load, so only count it when `trigger = 'button'`. `quiz_completed.score` was one too high when the last answer was right.
+
+Links are told apart by `utm_source` / `utm_campaign`, which PostHog records by itself. In use: `text/friends` (personal texts), `facebook/quiz-test-1` (paid ad test).
+
+Existing events kept unchanged: `result_viewed`, `quiz_shared`, `panic_mode_used`, `upgrade_*`, `purchase_*`, `signin_*`, `install_prompt_*`, settings toggles, `streak_milestone`, `bookmark_added`, `conversion_interstitial_*`.
 
 **Never sent:** scenario/message text, help-wizard free text, emails, names, error messages, passwords, phone numbers. Signed-in users are identified by Firebase UID only. Session replay is disabled in code (`disable_session_recording: true`) regardless of the project setting.
 
