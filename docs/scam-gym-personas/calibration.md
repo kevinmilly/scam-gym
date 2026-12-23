@@ -21,12 +21,17 @@ Version 1.1 preserves the 16 roles. These fictional examples are checks on repor
 | An AI persona says it would return | HYP. Plan a voluntary follow-up with actual learners. | Retention validated. |
 | A learner scores 10/10 on repeated items | DATA only with a real source. Use novel items to assess transfer. | The app prevents scams. |
 | A proposal adds daily reminders | Planning verdict and a test with a stopping rule. | Implementation quality 4/4. |
+| A U07 sitting stops at attention 0 after 9 items with no length shown | OBS no length or end on S01–S18; HYP fatigue drove the late misses. Rerun with a counter and a finish screen. | Older users get bored after 9 items. |
 
 ## Example of a useful finding
 
 **Example U01-F1 · Next step after a choice is unknown**
 
 S01 shows “Practice”. In T1 the simulated user chose it. No resulting screen was supplied. The label provides evidence that an action is visible. There is no evidence of a broken transition. Record the outcome as NE and the risk as Pending. Supply the matching next state or repeat on a test device before requesting an interface change.
+
+## Lesson from the December 2026 pilot
+
+Every screen passed review, yet the first real tester asked how many questions there were and said a long run made them lose interest and start making mistakes. Single-screen audits can't see that. Run a whole sitting (runbook) whenever a change touches Home or the session flow.
 
 ## Owner check before accepting a report
 

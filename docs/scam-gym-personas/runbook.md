@@ -8,6 +8,19 @@ Before any role runs, build the app (`npm run build:mobile`, which writes `out/`
 ## Live first use with the driver (Scam Gym)
 Start `node audit/driver.mjs --port <p> --out <clean folder> [--text 200]`. The simulator works in a clean folder containing only its first-use card. It calls `GET /screen` to see the current screen and `POST /act` to tap a visible control, scroll or go back; each action returns the next screen. The driver writes `trace.jsonl` and numbered screenshots (S01, S02…), which are the frozen trace. The simulator must not read the repository, other folders or other reports.
 
+## Whole-sitting walkthrough (Scam Gym)
+Screen-by-screen reviews miss problems that build up over time: no visible length, no ending, accuracy falling as attention runs down. This mode runs one uninterrupted sitting with a persona whose card includes an attention budget (U07 has one; any card can borrow it).
+
+Start the live driver on a fresh state and give the simulator only the card, for example `first-use/U07.md`:
+
+```text
+Read U07.md. Call GET /screen to see the first screen, then use the app as the card describes, one action at a time with POST /act. After every practice item, write your attention points. Stop at the first natural end, when your attention reaches 0, or at a payment or sign-in demand. Then write why you stopped, whether you knew the length in advance, and whether you would come back. Use only the materials supplied.
+```
+
+Assess the frozen trace in a new context with the full persona file and `templates/sitting-report.md`. Questions every sitting report must answer: when the length became visible, whether progress was visible on each item, what ended the sitting, and whether accuracy fell in the second half. Run it again as a returning user (onboarded state) when the change affects Home or the session flow.
+
+Checklist for any new flow, before running the sitting: is the length shown before starting; is progress shown during; is there a deliberate end; can the person stop midway without losing face or streaks?
+
 ## First use · consumer or critic
 Use a clean workspace outside the repository. Copy only the matching card and first approved screen. Use neutral screen IDs such as S01. Keep future states, filenames that hint at the answer, reviewer notes, checklists, full profiles and the answer key out of view. Reveal one matching screen after each choice. A complete recording or preloaded screen sequence supports a guided walkthrough only.
 
@@ -43,7 +56,7 @@ Review the proposal independently through the assigned persona. Use templates/pl
 ## Suggested initial execution
 1. Create a manifest based on [templates/review-input.md](templates/review-input.md). Freeze the build and reset test state.
 2. Collect a first-install/first-launch walkthrough, home screen, actual exercise states including a correct and incorrect response, any help/privacy screen, exit/resume behavior, and store listing where available. Collect accessible-mode evidence separately. If a feature is absent, label it absent rather than manufacturing it.
-3. Run U01, U03 and C03 using the two-stage procedure above. If you have an authorized emulator/real-device tool, give each a clean session; otherwise use the walkthrough only.
+3. Run U01, U03 and C03 using the two-stage procedure above, and one U07 whole sitting (fresh and returning). If you have an authorized emulator/real-device tool, give each a clean session; otherwise use the walkthrough only.
 4. Run E01, E03, E05, E06, E07, U02, E04 on the same baseline with role-appropriate access. Later add the other roles. Maintain separate files such as `reviews/R001/U01.md`, `reviews/R001/E03.md`. Do not disclose findings until each assigned report is submitted. The owner, not a reviewer, may compare.
 5. Triaging: fix demonstrated safety or core-flow failures first. Assign testable owner actions to other findings; unresolved high-impact hypotheses become experiments. Rerun the relevant role against a new manifest, e.g. `R002`; retain the originals and do not silently revise scores.
 
