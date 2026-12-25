@@ -58,6 +58,6 @@ test("onboarded key is set in localStorage after start", async ({ page }) => {
 test("onboarded user opening / lands on Home with the quick check-in", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("scamgym_onboarded", "1"));
   await page.goto("/");
-  await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible({ timeout: 8_000 });
+  await expect(page.getByRole("button", { name: /Start check-in/ })).toBeVisible({ timeout: 8_000 });
   await expect(page).not.toHaveURL(/\/drill/);
 });

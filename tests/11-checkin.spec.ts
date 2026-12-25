@@ -2,7 +2,7 @@
  * Quick check-in: a finite set of 5 messages with full explanations and a finish screen.
  */
 import { test, expect, type Page } from "@playwright/test";
-import { clearAllStorage, setOnboarded } from "./helpers";
+import { clearAllStorage, setOnboarded, clickNav } from "./helpers";
 
 async function answer(page: Page) {
   const scam = page.getByRole("button", { name: "Scam", exact: true });
@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("check-in runs 5 messages with a counter, then a finish screen", async ({ page }) => {
-  await page.getByRole("button", { name: /Start quick check-in/ }).click();
+  await page.getByRole("button", { name: /Start check-in/ }).click();
   for (let i = 1; i <= 5; i++) {
     await expect(page.getByText(`Message ${i} of 5`)).toBeVisible({ timeout: 10_000 });
     await answer(page);
@@ -38,7 +38,7 @@ test("check-in runs 5 messages with a counter, then a finish screen", async ({ p
   await expect(page.getByRole("button", { name: "Do another 5" })).toBeVisible();
 
   await page.getByRole("button", { name: "Back to home" }).click();
-  await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Start check-in/ })).toBeVisible();
 });
 
 test("check-in explains every message even after the free daily limit", async ({ page }) => {
@@ -47,17 +47,17 @@ test("check-in explains every message even after the free daily limit", async ({
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     localStorage.setItem("scamgym_daily_explains", JSON.stringify({ date: today, count: 3, ids: ["a", "b", "c"] }));
   });
-  await page.getByRole("button", { name: /Start quick check-in/ }).click();
+  await page.getByRole("button", { name: /Start check-in/ }).click();
   await answer(page);
   await expect(page.getByText(/used today.s 3 free full explanations/)).toHaveCount(0);
   await expect(page.getByRole("button", { name: /See (the warning signs|why it was safe)/ })).toBeVisible();
 });
 
 test("free practice after a check-in is endless again (no counter)", async ({ page }) => {
-  await page.getByRole("button", { name: /Start quick check-in/ }).click();
+  await page.getByRole("button", { name: /Start check-in/ }).click();
   await expect(page.getByText("Message 1 of 5")).toBeVisible({ timeout: 10_000 });
   await page.goto("/?from=drill");
-  await page.getByRole("button", { name: "Free practice" }).click();
+  await clickNav(page, "Practice");
   await page.waitForURL(/\/drill/);
   await answer(page);
   await expect(page.getByText(/Message \d of 5/)).toHaveCount(0);
@@ -67,4 +67,16 @@ test("free practice after a check-in is endless again (no counter)", async ({ pa
 test("opening the finish screen with no check-in goes home", async ({ page }) => {
   await page.goto("/checkin");
   await expect(page).not.toHaveURL(/\/checkin/, { timeout: 8_000 });
+});
+
+test("check-in fits a small phone with large text (nothing runs off the side)", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.getByRole("button", { name: /Start check-in/ }).click();
+  await expect(page.getByText("Message 1 of 5")).toBeVisible({ timeout: 10_000 });
+  await page.addStyleTag({ content: "html { font-size: 27px !important; }" });
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  await expect.poll(overflow).toBeLessThanOrEqual(0);
+  const box = await page.getByRole("group", { name: /Quick check-in, message/ }).boundingBox();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(360);
 });

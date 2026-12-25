@@ -13,34 +13,34 @@ test.describe("Home page routing", () => {
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.reload();
-    await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible({ timeout: 8_000 });
+    await expect(page.getByRole("button", { name: /Start check-in/ })).toBeVisible({ timeout: 8_000 });
     await expect(page).not.toHaveURL(/\/drill/);
   });
 
-  test("Free practice from home goes to /drill", async ({ page }) => {
+  test("Practice in the menu on home goes to /drill", async ({ page }) => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.goto("/?from=drill");
-    await page.getByRole("button", { name: "Free practice" }).click();
+    await clickNav(page, "Practice");
     await expect(page).toHaveURL(/\/drill/);
   });
 
-  test("My Stats link from home goes to /stats", async ({ page }) => {
+  test("Stats in the menu on home goes to /stats", async ({ page }) => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.goto("/?from=drill");
-    await page.getByRole("main").getByRole("link", { name: "My Stats" }).click();
+    await clickNav(page, "Stats");
     await expect(page).toHaveURL(/\/stats/);
   });
 
-  test("Settings link from home goes to /settings", async ({ page }) => {
+  test("Settings in the menu on home goes to /settings", async ({ page }) => {
     await page.goto("/");
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.goto("/?from=drill");
-    await page.getByRole("main").getByRole("link", { name: "Settings" }).click();
+    await clickNav(page, "Settings");
     await expect(page).toHaveURL(/\/settings/);
   });
 
@@ -51,6 +51,26 @@ test.describe("Home page routing", () => {
     await page.goto("/?from=drill");
     await page.getByRole("link", { name: /Got a suspicious message right now\?/ }).click();
     await expect(page).toHaveURL(/\/help/);
+  });
+});
+
+test.describe("Menu on Home", () => {
+  test("shows for returning users, with Home marked as the current page", async ({ page }) => {
+    await page.goto("/");
+    await clearAllStorage(page);
+    await setOnboarded(page);
+    await page.reload();
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await expect(nav.getByRole("link")).toHaveCount(4);
+    await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  });
+
+  test("stays hidden on the first-time welcome screen", async ({ page }) => {
+    await page.goto("/");
+    await clearAllStorage(page);
+    await page.reload();
+    await expect(page.getByText("Would you catch this?")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Main navigation" })).toHaveCount(0);
   });
 });
 
@@ -90,9 +110,9 @@ test.describe("Full drill loop", () => {
     // Go back home from drill via the bottom nav
     await clickNav(page, "Home");
     await expect(page).toHaveURL(/\?from=drill/);
-    await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start check-in/ })).toBeVisible();
 
-    await page.getByRole("button", { name: "Free practice" }).click();
+    await clickNav(page, "Practice");
     await expect(page).toHaveURL(/\/drill/);
   });
 });

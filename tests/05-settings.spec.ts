@@ -4,7 +4,7 @@
  * (The Training Mode / context picker was removed from the app.)
  */
 import { test, expect, type Page } from "@playwright/test";
-import { clearAllStorage, setOnboarded } from "./helpers";
+import { clearAllStorage, setOnboarded, clickNav } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -101,7 +101,7 @@ test("reset data: confirming clears onboarded flag and streak", async ({ page })
 
 test("back button navigates away from settings", async ({ page }) => {
   await page.goto("/?from=drill");
-  await page.getByRole("main").getByRole("link", { name: "Settings" }).click();
+  await clickNav(page, "Settings");
   await page.waitForURL(/\/settings/);
   await page.getByRole("button", { name: /← Back/ }).click();
   await expect(page).not.toHaveURL(/\/settings/);

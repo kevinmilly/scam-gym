@@ -1,7 +1,9 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { clearCheckin } from "@/lib/checkin";
 
 const NAV_ITEMS = [
   { href: "/?from=drill", label: "Home", icon: HomeIcon, match: (p: string) => p === "/" },
@@ -10,13 +12,19 @@ const NAV_ITEMS = [
   { href: "/settings", label: "Settings", icon: SettingsIcon, match: (p: string) => p === "/settings" || p === "/upgrade" || p === "/help" },
 ];
 
+const noSubscribe = () => () => {};
+const isOnboarded = () => localStorage.getItem("scamgym_onboarded") !== null;
+
 export default function BottomNav() {
   // Static export uses trailing slashes ("/session/"); normalise before comparing.
   const raw = usePathname() ?? "/";
   const pathname = raw.length > 1 ? raw.replace(/\/+$/, "") : raw;
 
-  // Hide on session page (immersive) and onboarding
-  const hidden = pathname === "/" || pathname === "/session" || pathname === "/offline";
+  // Re-read on every navigation; false on the server so the first render matches.
+  const onboarded = useSyncExternalStore(noSubscribe, isOnboarded, () => false);
+
+  // Hide on session page (immersive) and the first-time welcome screen
+  const hidden = (pathname === "/" && !onboarded) || pathname === "/session" || pathname === "/offline";
   if (hidden) return null;
 
   return (
@@ -32,12 +40,14 @@ export default function BottomNav() {
             <Link
               key={href}
               href={href}
+              // From Home, Practice means free practice: drop any half-finished check-in.
+              onClick={href === "/drill" && pathname === "/" ? clearCheckin : undefined}
               className="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] transition-colors duration-150"
               style={{ color: active ? "var(--accent)" : "var(--text-muted)" }}
               aria-current={active ? "page" : undefined}
             >
               <Icon active={active} />
-              <span className="text-[10px] font-semibold tracking-wide">{label}</span>
+              <span className="text-xs font-semibold tracking-wide">{label}</span>
             </Link>
           );
         })}

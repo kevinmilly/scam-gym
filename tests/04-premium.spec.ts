@@ -12,7 +12,7 @@ test.describe("Free user experience", () => {
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.goto("/?from=drill");
-    await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start check-in/ })).toBeVisible();
   });
 
   test("home page does NOT show Weak Spots for free user", async ({ page }) => {
@@ -81,7 +81,7 @@ test.describe("Legacy ?premium=1 unlock is disabled", () => {
     await clearAllStorage(page);
     await setOnboarded(page);
     await page.goto("/?premium=1&from=drill");
-    await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start check-in/ })).toBeVisible();
     await expect(page.getByText("Premium Unlocked!")).not.toBeVisible();
     await expect(page.getByRole("button", { name: "10-Drill Session" })).not.toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("scamgym_premium_token"))).toBeNull();
@@ -95,7 +95,7 @@ test.describe("Premium user experience", () => {
     await setOnboarded(page);
     await setPremium(page);
     await page.goto("/?from=drill");
-    await expect(page.getByRole("button", { name: /Start quick check-in/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start check-in/ })).toBeVisible();
   });
 
   test("home page shows Weak Spots for premium user", async ({ page }) => {

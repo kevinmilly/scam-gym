@@ -22,7 +22,7 @@ import ScamOfWeekCard from "@/components/ScamOfWeekCard";
 import { useScamOfWeek, isScamOfWeekDone, SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
 import { buildCheckinDrills, startCheckin, clearCheckin, CHECKIN_SIZE } from "@/lib/checkin";
 import { newId } from "@/lib/analytics";
-import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, Settings as SettingsIcon, ShieldCheck, Clock } from "lucide-react";
+import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, ShieldCheck, Clock } from "lucide-react";
 
 const ONBOARDED_KEY = "scamgym_onboarded";
 
@@ -325,7 +325,7 @@ function HomePageInner() {
       ) : (
         /* ── Returning User Screen ── */
         <>
-          <div className="pb-40">
+          <div>
             {/* Premium activation confirmation */}
             {premiumJustActivated && (
               <div
@@ -430,6 +430,23 @@ function HomePageInner() {
               );
             })()}
 
+            {/* Quick check-in: the main action */}
+            <section
+              aria-labelledby="checkin-title"
+              className="card-base p-4 mb-5"
+              style={{ border: "1.5px solid var(--signature)", background: "var(--surface)" }}
+            >
+              <h2 id="checkin-title" className="text-lg font-bold" style={{ color: "var(--text)" }}>Quick check-in</h2>
+              <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>{CHECKIN_SIZE} messages, about 3 minutes</p>
+              <button
+                onClick={() => { tap(); handleCheckin(); }}
+                className="w-full px-4 py-3 min-h-[52px] rounded-full font-bold text-lg transition-transform active:scale-95"
+                style={{ background: "var(--signature)", color: "var(--on-signature)" }}
+              >
+                Start check-in →
+              </button>
+            </section>
+
             {/* Weekly progress card */}
             {weeklyWins && (
               <div
@@ -475,6 +492,46 @@ function HomePageInner() {
 
             {/* Scam of the week (from the scamgym.com feed) */}
             <ScamOfWeekCard />
+
+            {/* Pro shortcuts */}
+            {isPremium() && (
+              <section aria-labelledby="pro-title" className="mb-6">
+                <h2 id="pro-title" className="text-sm font-bold mb-2" style={{ color: "var(--text)" }}>Pro practice</h2>
+                {autopilotMsg && (
+                  <p className="text-xs mb-2" style={{ color: "var(--text-muted)" }}>{autopilotMsg}</p>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => {
+                      tap();
+                      const stats = computeStats(attempts, allDrills);
+                      const weakFamilies = stats.topVulnerabilities
+                        .filter((f) => f.totalAttempts >= 2)
+                        .slice(0, 3)
+                        .map((f) => f.family);
+                      if (weakFamilies.length > 0) {
+                        setFocusFamilies(weakFamilies);
+                        setFocusLabel("Practicing your weak spots");
+                        localStorage.setItem("scamgym_onboarded", "1");
+                        router.push("/drill");
+                      } else {
+                        setAutopilotMsg("Do a few more rounds first, so we can see your weak spots.");
+                        handleStart();
+                      }
+                    }}
+                    className="chip-btn"
+                  >
+                    Weak Spots
+                  </button>
+                  <button
+                    onClick={() => { tap(); router.push("/session"); }}
+                    className="chip-btn"
+                  >
+                    10-Drill Session
+                  </button>
+                </div>
+              </section>
+            )}
 
             {/* Daily Challenge */}
             {(() => {
@@ -585,72 +642,6 @@ function HomePageInner() {
               <ChevronRight size={16} strokeWidth={1.75} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
             </button>
 
-          </div>
-
-          {/* Sticky CTA */}
-          {/* -mb cancels the container's py-10 + main's pb-20 (nav padding; there's no nav on Home) so the panel rests on the screen edge. */}
-          <div
-            className="sticky bottom-0 -mx-6 -mb-[7.5rem] px-6 pt-6 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-3"
-            style={{ background: "var(--background)", boxShadow: "0 -8px 24px rgba(0,0,0,0.12)" }}
-          >
-            {autopilotMsg && (
-              <p className="text-xs text-center" style={{ color: "var(--text-muted)" }}>{autopilotMsg}</p>
-            )}
-            <button
-              onClick={() => { tap(); handleCheckin(); }}
-              className="w-full py-3.5 rounded-full font-bold transition-all active:scale-95 flex flex-col items-center leading-tight"
-              style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.35)" }}
-            >
-              <span className="text-lg">Start quick check-in →</span>
-              <span className="text-sm font-semibold">{CHECKIN_SIZE} messages · about 3 minutes</span>
-            </button>
-
-            <div className="flex flex-wrap justify-center gap-2 pt-1">
-              {isPremium() && (
-                <button
-                  onClick={() => {
-                    tap();
-                    const stats = computeStats(attempts, allDrills);
-                    const weakFamilies = stats.topVulnerabilities
-                      .filter((f) => f.totalAttempts >= 2)
-                      .slice(0, 3)
-                      .map((f) => f.family);
-                    if (weakFamilies.length > 0) {
-                      setFocusFamilies(weakFamilies);
-                      setFocusLabel("Practicing your weak spots");
-                      localStorage.setItem("scamgym_onboarded", "1");
-                      router.push("/drill");
-                    } else {
-                      setAutopilotMsg("Do a few more rounds first, so we can see your weak spots.");
-                      handleStart();
-                    }
-                  }}
-                  className="chip-btn"
-                >
-                  Weak Spots
-                </button>
-              )}
-              {isPremium() && (
-                <button
-                  onClick={() => { tap(); router.push("/session"); }}
-                  className="chip-btn"
-                >
-                  10-Drill Session
-                </button>
-              )}
-              <button onClick={() => { tap(); handleStart(); }} className="chip-btn">
-                <Target size={16} strokeWidth={2} aria-hidden="true" />
-                Free practice
-              </button>
-              <Link href="/stats" className="chip-btn">
-                <BarChart3 size={16} strokeWidth={2} aria-hidden="true" />
-                My Stats
-              </Link>
-              <Link href="/settings" className="chip-btn">
-                <SettingsIcon size={16} strokeWidth={2} aria-hidden="true" />
-                Settings
-              </Link>
-            </div>
           </div>
         </>
       )}

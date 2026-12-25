@@ -127,7 +127,7 @@ export default function InstallPrompt() {
 
   return (
     <div
-      className="fixed bottom-4 left-4 right-4 max-w-lg mx-auto rounded-2xl border p-4 z-50 animate-fadeIn"
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 right-4 max-w-lg mx-auto rounded-2xl border p-4 z-50 animate-fadeIn"
       style={{
         background: "var(--surface)",
         borderColor: "var(--border)",

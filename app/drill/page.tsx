@@ -250,7 +250,7 @@ drill_type: drillType === "standard" ? undefined : drillType,
         className="flex items-center justify-center px-4 py-3 border-b relative"
         style={{ borderColor: "var(--border)" }}
       >
-        <div className="flex items-center gap-2">
+        <div className={`flex items-center gap-2 ${checkinPos ? "w-full min-w-0" : ""}`}>
           {focusLabel && (
             <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "var(--accent-subtle)", color: "var(--accent)" }}>
               {focusLabel}
