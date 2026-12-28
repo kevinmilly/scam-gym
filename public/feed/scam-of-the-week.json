@@ -1,77 +1,150 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "current": {
-    "week_of": "2026-12-21",
-    "title": "Fake government officials asking you to mail your savings",
-    "summary": "Scammers are pretending to be top officials at a consumer protection agency and telling people to withdraw their savings and mail it or hand it to a courier.",
+    "week_of": "2026-12-28",
+    "title": "\"Final notice\" home warranty letters and emails",
+    "summary": "Official-looking notices warn homeowners that their home warranty is running out, and may falsely claim to work with their mortgage or utility company.",
     "source": {
       "name": "the FTC",
-      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
-      "date": "2026-12-17"
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/home-warranty-letter-may-not-be-what-it-seems",
+      "date": "2026-12-03"
     },
-    "if_you_responded": "If you sent cash or gave out bank details, call your bank now using the number on your card, then report it at ReportFraud.ftc.gov. If a courier is coming to collect, don't hand anything over and call your local police.",
+    "if_you_responded": "If you paid, call your bank or card company now using the number on your card and ask to dispute the charge or stop future payments. Then report it at ReportFraud.ftc.gov.",
     "drill": {
-      "id": "sotw_2026_12_21_cash_courier",
-      "channel": "sms",
-      "pattern_family": "government_impersonation",
+      "id": "sotw_2026_12_28_home_warranty",
+      "channel": "email",
+      "pattern_family": "invoice_vendor",
       "difficulty": 3,
       "ground_truth": "scam",
       "context": "family_safety",
       "ai_amplified": false,
       "message": {
-        "from_name": "Federal Consumer Protection Office",
-        "from_handle": "+1 (202) 555-0147",
-        "subject": null,
-        "body": "OFFICIAL NOTICE: Your bank accounts are linked to an active fraud investigation (Case FCP-88213). To protect your savings, Director R. Hale has approved a secure transfer.\n\nWithdraw your balance in cash, seal it in a box, and give it to our courier or mail it to our secure processing center. Do not discuss this case with bank staff, as they may be involved.\n\nCall 202-555-0147 today to arrange pickup."
+        "from_name": "Home Warranty Records Department",
+        "from_handle": "notices@homefile-records.com",
+        "subject": "FINAL NOTICE: Your home coverage is about to lapse",
+        "body": "IMMEDIATE RESPONSE REQUIRED\n\nDear Homeowner,\n\nOur records, provided in partnership with your mortgage company, show that the warranty on your home has not been renewed. Coverage is required for your property.\n\nIf you do not respond within 5 days, you will be responsible for the full cost of repairs to your furnace, plumbing and wiring.\n\nCall 1-800-555-0164 to activate coverage. Please have your bank card ready. Reference number: HW-20931."
       },
       "red_flags": [
         {
-          "id": "withdraw_cash",
-          "label": "Tells you to withdraw your savings in cash"
+          "id": "final_notice_pressure",
+          "label": "\"Final notice\" and a short deadline to rush you"
         },
         {
-          "id": "courier_or_mail",
-          "label": "Wants the cash handed to a courier or mailed in a box"
+          "id": "claims_mortgage_tie",
+          "label": "Claims to work with your mortgage company without naming it"
         },
         {
-          "id": "keep_secret_from_bank",
-          "label": "Tells you not to talk to your bank"
+          "id": "says_required",
+          "label": "Says you are required to have this coverage"
         },
         {
-          "id": "official_name_drop",
-          "label": "Drops a director's name to sound official"
+          "id": "pay_by_phone",
+          "label": "Wants your bank card over a phone number in the message"
         },
         {
-          "id": "unexpected_text",
-          "label": "An agency texting you out of the blue"
+          "id": "reference_number",
+          "label": "Includes a reference number"
         }
       ],
       "correct_red_flag_ids": [
-        "withdraw_cash",
-        "courier_or_mail",
-        "keep_secret_from_bank",
-        "unexpected_text"
+        "final_notice_pressure",
+        "claims_mortgage_tie",
+        "says_required",
+        "pay_by_phone"
       ],
       "explanation": {
-        "short": "No government agency will ever tell you to withdraw cash, box it up, or hand it to a courier. That request alone means it's a scam.",
+        "short": "This is a sales pitch dressed up as an official notice. It pushes you to pay fast and suggests a tie to your mortgage company that it does not show.",
         "tells": [
-          "Real agencies never ask you to move money to 'protect' it, and never collect cash by courier or mail",
-          "Telling you to keep it from your bank is how scammers stop someone from warning you",
-          "A named 'director' and a case number are easy to make up and prove nothing",
-          "A government office doesn't open a fraud case with you by text message"
+          "Big words like \"final notice\" and \"immediate response required\" are there to make you act before you check",
+          "It says your mortgage company is involved but never names it",
+          "A home warranty is an optional service contract, not something this kind of notice can require you to buy",
+          "It asks you to have your bank card ready when you call a number it chose"
         ],
-        "safe_move": "Don't reply or call the number. Call your bank using the number on the back of your card, and tell a family member or friend what happened.",
-        "consequence": "Cash handed to a courier or mailed is almost impossible to trace or get back. Victims of this scam have lost their entire savings.",
-        "behavioral_reinforcement": "If anyone claiming to be the government asks you to withdraw cash, mail money or meet a courier, stop. It's always a scam."
+        "safe_move": "Don't call the number. Call your mortgage company using the number on your statement and ask if they work with this business. If they don't, ignore the notice.",
+        "consequence": "You could be charged for coverage you don't need, or that pays for very little, and your card details would be in the hands of people you can't check.",
+        "behavioral_reinforcement": "When a notice says it is from a partner of a company you know, check with that company yourself before you pay."
       },
       "tags": [
-        "government_impersonation",
-        "cash_courier",
+        "invoice_vendor",
+        "home_warranty",
         "scam_of_the_week"
       ],
       "tricks": []
     }
   },
-  "archive": []
+  "archive": [
+    {
+      "week_of": "2026-12-21",
+      "title": "Fake government officials asking you to mail your savings",
+      "summary": "Scammers are pretending to be top officials at a consumer protection agency and telling people to withdraw their savings and mail it or hand it to a courier.",
+      "source": {
+        "name": "the FTC",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
+        "date": "2026-12-17"
+      },
+      "if_you_responded": "If you sent cash or gave out bank details, call your bank now using the number on your card, then report it at ReportFraud.ftc.gov. If a courier is coming to collect, don't hand anything over and call your local police.",
+      "drill": {
+        "id": "sotw_2026_12_21_cash_courier",
+        "channel": "sms",
+        "pattern_family": "government_impersonation",
+        "difficulty": 3,
+        "ground_truth": "scam",
+        "context": "family_safety",
+        "ai_amplified": false,
+        "message": {
+          "from_name": "Federal Consumer Protection Office",
+          "from_handle": "+1 (202) 555-0147",
+          "subject": null,
+          "body": "OFFICIAL NOTICE: Your bank accounts are linked to an active fraud investigation (Case FCP-88213). To protect your savings, Director R. Hale has approved a secure transfer.\n\nWithdraw your balance in cash, seal it in a box, and give it to our courier or mail it to our secure processing center. Do not discuss this case with bank staff, as they may be involved.\n\nCall 202-555-0147 today to arrange pickup."
+        },
+        "red_flags": [
+          {
+            "id": "withdraw_cash",
+            "label": "Tells you to withdraw your savings in cash"
+          },
+          {
+            "id": "courier_or_mail",
+            "label": "Wants the cash handed to a courier or mailed in a box"
+          },
+          {
+            "id": "keep_secret_from_bank",
+            "label": "Tells you not to talk to your bank"
+          },
+          {
+            "id": "official_name_drop",
+            "label": "Drops a director's name to sound official"
+          },
+          {
+            "id": "unexpected_text",
+            "label": "An agency texting you out of the blue"
+          }
+        ],
+        "correct_red_flag_ids": [
+          "withdraw_cash",
+          "courier_or_mail",
+          "keep_secret_from_bank",
+          "unexpected_text"
+        ],
+        "explanation": {
+          "short": "No government agency will ever tell you to withdraw cash, box it up, or hand it to a courier. That request alone means it's a scam.",
+          "tells": [
+            "Real agencies never ask you to move money to 'protect' it, and never collect cash by courier or mail",
+            "Telling you to keep it from your bank is how scammers stop someone from warning you",
+            "A named 'director' and a case number are easy to make up and prove nothing",
+            "A government office doesn't open a fraud case with you by text message"
+          ],
+          "safe_move": "Don't reply or call the number. Call your bank using the number on the back of your card, and tell a family member or friend what happened.",
+          "consequence": "Cash handed to a courier or mailed is almost impossible to trace or get back. Victims of this scam have lost their entire savings.",
+          "behavioral_reinforcement": "If anyone claiming to be the government asks you to withdraw cash, mail money or meet a courier, stop. It's always a scam."
+        },
+        "tags": [
+          "government_impersonation",
+          "cash_courier",
+          "scam_of_the_week"
+        ],
+        "tricks": []
+      }
+    }
+  ]
 }
