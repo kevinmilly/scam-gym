@@ -20,6 +20,7 @@ import PremiumGate from "@/components/PremiumGate";
 import SignInPromo from "@/components/SignInPromo";
 import ScamOfWeekCard from "@/components/ScamOfWeekCard";
 import { useScamOfWeek, isScamOfWeekDone, SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
+import { getAllAttempts } from "@/lib/db";
 import { buildCheckinDrills, startCheckin, clearCheckin, CHECKIN_SIZE } from "@/lib/checkin";
 import { newId } from "@/lib/analytics";
 import { Target, Brain, BarChart3, ShieldAlert, Flame, ChevronRight, Zap, ShieldCheck, Clock } from "lucide-react";
@@ -155,10 +156,13 @@ function HomePageInner() {
   }
 
   /** Start a Quick check-in: this week's scam first (if not done), then a few more, with a finish line. */
-  function handleCheckin() {
+  async function handleCheckin() {
     localStorage.setItem(ONBOARDED_KEY, "1");
-    const sotw = sotwEntry && !isScamOfWeekDone(sotwEntry) ? sotwEntry : null;
-    const drills = buildCheckinDrills(allDrills, attempts, sotw?.drill);
+    // Read history now: a quick tap can beat the copy in `attempts`, which would allow repeats.
+    const history = await getAllAttempts().catch(() => attempts);
+    // With no history we can't tell if they've done this week's scam, so leave it to its own card.
+    const sotw = history.length > 0 && sotwEntry && !isScamOfWeekDone(sotwEntry) ? sotwEntry : null;
+    const drills = buildCheckinDrills(allDrills, history, sotw?.drill);
     if (drills.length === 0) { handleStart(); return; }
     const state = startCheckin(drills, newId(), sotw?.drill.id);
     if (sotw) sessionStorage.setItem(SOTW_SESSION_KEY, JSON.stringify(sotw));
@@ -437,7 +441,7 @@ function HomePageInner() {
               style={{ border: "1.5px solid var(--signature)", background: "var(--surface)" }}
             >
               <h2 id="checkin-title" className="text-lg font-bold" style={{ color: "var(--text)" }}>Quick check-in</h2>
-              <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>{CHECKIN_SIZE} messages, about 3 minutes</p>
+              <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>{CHECKIN_SIZE} messages, new every day. About 3 minutes.</p>
               <button
                 onClick={() => { tap(); handleCheckin(); }}
                 className="w-full px-4 py-3 min-h-[52px] rounded-full font-bold text-lg transition-transform active:scale-95"
@@ -561,7 +565,7 @@ function HomePageInner() {
                     {challengeDrill.pattern_family.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
                   </p>
                   <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
-                    {isCompleted ? "You completed today's challenge. Come back tomorrow!" : "Double points for today's challenge."}
+                    {isCompleted ? "You completed today's challenge. Come back tomorrow!" : "1 message, new every day. Double points."}
                   </p>
                   {!isCompleted && (
                     <button

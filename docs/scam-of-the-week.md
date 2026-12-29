@@ -19,7 +19,7 @@ One drill a week based on a scam that is being reported right now, shown as a ca
   "version": 1,
   "updated": "YYYY-MM-DD",            // newest copy wins, so always bump this
   "current": {
-    "week_of": "YYYY-MM-DD",          // Monday of the week
+    "week_of": "YYYY-MM-DD",          // Monday of the week (the next day, when prepared on Sunday)
     "title": "Short card title",
     "summary": "One sentence on what is happening.",
     "source": { "name": "the FTC", "url": "https://…", "date": "YYYY-MM-DD" },
@@ -56,7 +56,7 @@ Qualifies only if a government source reported it, or two independent sources di
 1. Pick the scam and write the entry. Move last week's `current` to the top of `archive`; bump `updated`.
 2. `npm run check:brands` must pass.
 3. Open a pull request titled `Scam of the week: <title>` with the source link(s) in the description.
-4. The owner reads it and merges. Live on the website within minutes; the app picks it up next time Home opens.
+4. The scheduled cloud task does steps 1-3 on Sundays at 6am Eastern. The owner reads it and merges before Monday. Live on the website within minutes; the app picks it up next time Home opens.
 
 ## Routine prompt (for a weekly scheduled cloud task)
 

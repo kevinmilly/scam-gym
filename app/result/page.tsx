@@ -21,7 +21,7 @@ import { isBookmarked, toggleBookmark, getBookmarks } from "@/lib/bookmarks";
 import { isPremium } from "@/lib/premium";
 import { track } from "@/lib/analytics";
 import { useDrillContext } from "@/lib/DrillContext";
-import { isCheckinAttempt, recordCheckinResult, advanceCheckin, getCheckin, type CheckinState } from "@/lib/checkin";
+import { isCheckinAttempt, recordCheckinResult, advanceCheckin, getCheckin, isSotwOnly, type CheckinState } from "@/lib/checkin";
 import CheckinProgress from "@/components/CheckinProgress";
 import { AlertTriangle, Eye, Lightbulb, Target, Zap, ShieldCheck, ShieldAlert, Check, X as XIcon, Bookmark, BookmarkCheck, ChevronDown, ChevronUp, ArrowRight, Sparkles, Share2 } from "lucide-react";
 import { getLevelInfo } from "@/lib/xp";
@@ -280,7 +280,7 @@ export default function ResultPage() {
   }
   const checkinPos = checkin ? checkin.drills.findIndex((d) => d.id === drill?.id) + 1 : 0;
   const checkinLast = !!checkin && checkinPos >= checkin.drills.length;
-  const nextLabel = !checkin ? "Next round →" : checkinLast ? "See how you did →" : `Next message (${checkinPos + 1} of ${checkin.drills.length}) →`;
+  const nextLabel = !checkin ? "Next round →" : isSotwOnly(checkin) ? "Finish →" : checkinLast ? "See how you did →" : `Next message (${checkinPos + 1} of ${checkin.drills.length}) →`;
 
   async function handleReveal() {
     if (!drill || !attempt) return;
@@ -1146,7 +1146,7 @@ export default function ResultPage() {
                 className="py-4 px-5 rounded-2xl text-sm transition-colors duration-150 active:scale-95"
                 style={{ background: "var(--surface-2)", color: "var(--text-muted)", border: "1px solid var(--border)" }}
               >
-                Next
+                {isSotwOnly(checkin) ? "Finish" : "Next"}
               </button>
             </div>
           )

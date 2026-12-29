@@ -140,7 +140,9 @@ function applyTierFilter(drills: Drill[], tier: ProgressionTier): Drill[] {
 export function selectNextDrill(
   drills: Drill[],
   attempts: Attempt[],
-  excludeId?: string
+  excludeId?: string,
+  /** Use the special first/second-drill picks for someone new. Off for later messages in one set. */
+  useOpeners = true
 ): Drill {
   // Sharp Mode: all milestones earned — only serve hardest, AI-amplified drills
   const sharpMode = isSharpModeUnlocked();
@@ -149,7 +151,10 @@ export function selectNextDrill(
       (d) => d.difficulty >= 4 && d.ai_amplified && d.id !== excludeId
     );
     if (sharpPool.length > 0) {
-      return sharpPool[Math.floor(Math.random() * sharpPool.length)];
+      const seen = new Set(attempts.map((a) => a.drillId));
+      const unseenSharp = sharpPool.filter((d) => !seen.has(d.id));
+      const from = unseenSharp.length > 0 ? unseenSharp : sharpPool;
+      return from[Math.floor(Math.random() * from.length)];
     }
   }
 
@@ -170,7 +175,7 @@ export function selectNextDrill(
   );
 
   // First drill: easy win to build confidence (≥90% success target).
-  if (attempts.length === 0 && unseenAll.length > 0) {
+  if (useOpeners && attempts.length === 0 && unseenAll.length > 0) {
     const easyFamilies = ["delivery_toll", "bank_fraud_alert"];
     const easyPool = unseenAll.filter(
       (d) => d.difficulty === 1 && !d.ai_amplified && easyFamilies.includes(d.pattern_family)
@@ -181,7 +186,7 @@ export function selectNextDrill(
   }
 
   // Second drill: high-difficulty scam seed (creates the "aha" moment after the confidence win).
-  if (attempts.length === 1 && unseenAll.length > 0) {
+  if (useOpeners && attempts.length === 1 && unseenAll.length > 0) {
     const highDeception = unseenAll.filter(
       (d) => d.difficulty >= 4 && d.ground_truth === "scam"
     );

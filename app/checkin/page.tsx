@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarPlus, CheckCircle2, RotateCcw, Home as HomeIcon } from "lucide-react";
 import { useDrillContext, allDrills } from "@/lib/DrillContext";
+import { getAllAttempts } from "@/lib/db";
 import {
-  getCheckin, clearCheckin, isCheckinFinished, checkinTakeaway, buildCheckinDrills, startCheckin,
+  getCheckin, clearCheckin, isCheckinFinished, checkinTakeaway, buildCheckinDrills, startCheckin, isSotwOnly,
   googleCalendarUrl, calendarIcs, CHECKIN_SIZE, type CheckinState, type CalendarCadence,
 } from "@/lib/checkin";
 import { SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
@@ -22,20 +23,17 @@ export default function CheckinDonePage() {
   const tracked = useRef(false);
 
   useEffect(() => {
-    document.title = "Check-in complete · Scam Gym";
     const s = getCheckin();
+    document.title = isSotwOnly(s) ? "Scam of the week complete · Scam Gym" : "Check-in complete · Scam Gym";
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(isCheckinFinished(s) ? s : null);
     setLoaded(true);
     if (s && isCheckinFinished(s) && !tracked.current) {
       tracked.current = true;
       const correct = s.results.filter((r) => r.isCorrect).length;
-      track("checkin_completed", {
-        checkin_id: s.id,
-        total: s.results.length,
-        correct,
-        duration_sec: Math.round((Date.now() - s.startedAt) / 1000),
-      });
+      const duration_sec = Math.round((Date.now() - s.startedAt) / 1000);
+      if (isSotwOnly(s)) track("scam_of_week_completed", { drillId: s.sotwDrillId, isCorrect: correct === 1, duration_sec });
+      else track("checkin_completed", { checkin_id: s.id, total: s.results.length, correct, duration_sec });
     }
   }, []);
 
@@ -43,10 +41,11 @@ export default function CheckinDonePage() {
     if (loaded && !state) router.replace("/?from=drill");
   }, [loaded, state, router]);
 
-  function anotherFive() {
+  async function anotherFive() {
     tap();
     sessionStorage.removeItem(SOTW_SESSION_KEY);
-    const drills = buildCheckinDrills(allDrills, attempts);
+    const history = await getAllAttempts().catch(() => attempts);
+    const drills = buildCheckinDrills(allDrills, history);
     if (drills.length === 0) { router.push("/drill"); return; }
     const next = startCheckin(drills, newId());
     track("checkin_started", { checkin_id: next.id, planned: drills.length, has_scam_of_week: false, again: true });
@@ -84,7 +83,8 @@ export default function CheckinDonePage() {
   const total = state.results.length;
   const correct = state.results.filter((r) => r.isCorrect).length;
   const takeaway = checkinTakeaway(state);
-  const headline = correct === total ? "Perfect score!" : correct >= total - 1 ? "Nice work!" : "Good practice!";
+  const sotwOnly = isSotwOnly(state);
+  const headline = sotwOnly ? (correct === 1 ? "You spotted it!" : "Now you know this one.") : correct === total ? "Perfect score!" : correct >= total - 1 ? "Nice work!" : "Good practice!";
 
   return (
     <div className="flex flex-col min-h-dvh px-6 py-10">
@@ -94,7 +94,9 @@ export default function CheckinDonePage() {
           {headline} You&apos;re done.
         </h1>
         <p className="text-base mt-2" role="status" style={{ color: "var(--text-muted)" }}>
-          You spotted <strong style={{ color: "var(--text)" }}>{correct} of {total}</strong> correctly.
+          {sotwOnly
+            ? "That was this week's scam. A new one arrives every Monday."
+            : <>You spotted <strong style={{ color: "var(--text)" }}>{correct} of {total}</strong> correctly.</>}
         </p>
 
         {takeaway && (
@@ -115,7 +117,7 @@ export default function CheckinDonePage() {
         >
           <p className="font-bold text-base" style={{ color: "var(--text)" }}>Make it a habit</p>
           <p className="text-sm mt-1 mb-3" style={{ color: "var(--text-muted)" }}>
-            A quick check-in every day or two keeps your scam radar sharp. A new Scam of the week arrives every Monday.
+            A quick check-in every day or two keeps your scam radar sharp.{!sotwOnly && " A new Scam of the week arrives every Monday."}
           </p>
           <p className="text-sm font-semibold mb-2" style={{ color: "var(--text)" }}>Add a reminder to my calendar:</p>
           <div className="grid grid-cols-2 gap-2">
@@ -145,11 +147,11 @@ export default function CheckinDonePage() {
           </button>
           <button
             onClick={anotherFive}
-            className="w-full py-3 min-h-[48px] rounded-full font-semibold text-base border flex items-center justify-center gap-2 transition-all active:scale-95"
+            className="w-full px-5 py-3 min-h-[48px] rounded-full font-semibold text-base border flex items-center justify-center gap-2 transition-all active:scale-95"
             style={{ borderColor: "var(--border)", color: "var(--text)", background: "var(--surface)" }}
           >
-            <RotateCcw size={18} strokeWidth={2} aria-hidden="true" />
-            Do another {CHECKIN_SIZE}
+            <RotateCcw size={18} strokeWidth={2} className="shrink-0" aria-hidden="true" />
+            {sotwOnly ? `Do a check-in (${CHECKIN_SIZE} messages)` : `Do another ${CHECKIN_SIZE}`}
           </button>
         </div>
       </div>

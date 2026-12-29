@@ -4,6 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildCheckinDrills, weakTheme, CHECKIN_SIZE } from "../../lib/checkin";
+import { dailySet, DAILY_SETS } from "../../lib/dailySet";
+import { getDailyChallengeDrill } from "../../lib/dailyChallenge";
 import type { Attempt } from "../../lib/types";
 import type { Drill } from "../../lib/types";
 
@@ -65,4 +67,51 @@ test("no weak theme without at least 2 misses", () => {
   const d = pool.filter((x) => theme(x) === "delivery").slice(0, 2);
   const attempts = [{ id: "a", drillId: d[0].id, isCorrect: false }, { id: "b", drillId: d[1].id, isCorrect: true }] as unknown as Attempt[];
   assert.equal(weakTheme(pool, attempts), null);
+});
+
+const day = (n: number) => new Date(2026, 11, 24 + n, 9);
+
+test("a phone with no saved history gets no repeats across two weeks of days (Rhonda's bug)", () => {
+  for (let run = 0; run < 15; run++) {
+    const seen = new Set<string>();
+    for (let n = 0; n < DAILY_SETS; n++) {
+      const set = buildCheckinDrills(pool, [], null, Math.random, day(n));
+      check(set, `day ${n}`);
+      for (const d of set) { assert.ok(!seen.has(d.id), `day ${n}: ${d.id} came back`); seen.add(d.id); }
+    }
+  }
+});
+
+test("a new person gets an easy scam first and nothing far too hard after it", () => {
+  for (let n = 0; n < DAILY_SETS; n++) for (let i = 0; i < 10; i++) {
+    const set = buildCheckinDrills(pool, [], null, Math.random, day(n));
+    assert.ok(set[0].difficulty <= 1, `day ${n}: opens at difficulty ${set[0].difficulty}`);
+    assert.ok(set.every((d) => d.difficulty <= 3), `day ${n}: ${set.map((d) => d.difficulty)}`);
+  }
+});
+
+test("with saved history, 40 check-ins never repeat a message, even on the same day", () => {
+  const attempts: Attempt[] = [];
+  const seen = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    for (const d of buildCheckinDrills(pool, attempts, null, Math.random, day(Math.floor(i / 8)))) {
+      assert.ok(!seen.has(d.id), `check-in ${i}: ${d.id} came back`);
+      seen.add(d.id);
+      attempts.push({ id: `${i}-${d.id}`, drillId: d.id, isCorrect: Math.random() < 0.8, brierScore: 0.1, timestamp: attempts.length } as unknown as Attempt);
+    }
+  }
+});
+
+test("daily sets don't overlap and together cover every message", () => {
+  const all = Array.from({ length: DAILY_SETS }, (_, n) => dailySet(pool, day(n))).flat();
+  assert.equal(all.length, pool.length);
+  assert.equal(new Set(all.map((d) => d.id)).size, pool.length);
+});
+
+test("the Daily Challenge doesn't repeat for 60 days, and isn't the same kind of message day after day", () => {
+  const days = Array.from({ length: 60 }, (_, n) => getDailyChallengeDrill(pool, day(n)));
+  assert.equal(new Set(days.map((d) => d.id)).size, 60);
+  let run = 1, longest = 1;
+  for (let i = 1; i < days.length; i++) { run = days[i].channel === days[i - 1].channel ? run + 1 : 1; longest = Math.max(longest, run); }
+  assert.ok(longest <= 3, `same channel ${longest} days in a row`);
 });

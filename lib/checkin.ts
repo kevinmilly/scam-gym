@@ -1,6 +1,7 @@
 import type { Attempt, Drill } from "./types";
 import { isSingleMessageDrill } from "./drillMessage";
 import { selectNextDrill } from "./drillEngine";
+import { dailySet } from "./dailySet";
 
 /**
  * Quick check-in: a short, finite set of messages (CHECKIN_SIZE) with full explanations
@@ -24,6 +25,11 @@ export type CheckinState = {
   startedAt: number;
   sotwDrillId?: string;
 };
+
+/** Scam of the week played from its own card: a one-message set, so it ends instead of rolling into practice. */
+export function isSotwOnly(s: CheckinState | null): boolean {
+  return !!s && s.drills.length === 1 && !!s.sotwDrillId;
+}
 
 // Families that read alike on a phone ("your bank account…", "your package…"). A check-in
 // uses each theme once, so two near-identical texts don't repeat.
@@ -62,9 +68,13 @@ export function weakTheme(pool: Drill[], attempts: Attempt[]): string | null {
  * Each check-in has 1–2 genuine messages so "Scam" is never automatically right, placed at
  * random positions after the first. No theme repeats, except the person's weak theme, which
  * may appear twice for extra practice.
+ *
+ * Messages come from today's set first (see dailySet), and never repeat until everything has
+ * been seen. The daily set keeps days different even if the phone lost its history.
  */
 export function buildCheckinDrills(
   pool: Drill[], attempts: Attempt[], sotwDrill?: Drill | null, rng: () => number = Math.random,
+  now: Date = new Date(),
 ): Drill[] {
   const picks: Drill[] = [];
   const used = new Set<string>();
@@ -94,12 +104,24 @@ export function buildCheckinDrills(
 
   // Single-message drills only: quick to read on a phone, and no comparison pairs to juggle.
   const singles = pool.filter((d) => isSingleMessageDrill(d) && !d.comparison_role);
+  const today = new Set(dailySet(singles, now).map((d) => d.id));
+  const seen = new Set(attempts.map((a) => a.drillId));
   for (const truth of plan) {
     const ofType = singles.filter((d) => d.ground_truth === truth && !used.has(d.id));
-    const fresh = ofType.filter((d) => !themeFull(d));
-    const choices = fresh.length > 0 ? fresh : ofType;
-    if (choices.length === 0) continue;
-    remember(selectNextDrill(choices, attempts));
+    const unseen = ofType.filter((d) => !seen.has(d.id));
+    const unseenFresh = unseen.filter((d) => !themeFull(d));
+    // Best option first; each step only loosens the rules when nothing is left.
+    const choices = [
+      // A weak theme draws on every unseen message, so extra practice isn't limited to today's set.
+      unseenFresh.filter((d) => today.has(d.id) || (weak !== null && themeOf(d) === weak)),
+      unseenFresh,
+      unseen,
+      ofType.filter((d) => !themeFull(d)),
+      ofType,
+    ].find((c) => c.length > 0);
+    if (!choices) continue;
+    // Only the opening message gets the "easy first win" pick.
+    remember(selectNextDrill(choices, attempts, undefined, picks.length === 0));
   }
   return picks;
 }

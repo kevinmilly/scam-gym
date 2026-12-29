@@ -44,6 +44,7 @@ export default function DrillPage() {
   const answersRef = useRef<HTMLDivElement>(null);
   const [answersSeen, setAnswersSeen] = useState(true);
 const [submitting, setSubmitting] = useState(false);
+  const leavingRef = useRef(false);
   const [practiceId, setPracticeId] = useState<string | null>(null);
 
   // New format states
@@ -72,6 +73,8 @@ const [submitting, setSubmitting] = useState(false);
 
   // Reset state when drill changes
   useEffect(() => {
+    // Submitting loads the next drill just before the result page opens; nobody has seen it yet.
+    if (leavingRef.current) return;
     setVerdict(null);
     setConfidence(null);
 setSpotFlagPick(null);
@@ -235,9 +238,11 @@ drill_type: drillType === "standard" ? undefined : drillType,
         sessionStorage.setItem("comparisonPair", JSON.stringify(comparisonPair));
       }
 
+      leavingRef.current = true;
       advance();
       router.push("/result");
     } catch (err) {
+      leavingRef.current = false;
       track("error_save_attempt", { practice_id: practiceId, error_name: err instanceof Error ? err.name : "unknown" });
       setSubmitting(false);
     }

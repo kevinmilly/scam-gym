@@ -1,5 +1,6 @@
 import type { Drill } from "./types";
 import { localDateStr } from "./localDate";
+import { dayNumber, spreadByChannel } from "./dailySet";
 
 const CHALLENGE_KEY = "scamgym_daily_challenge";
 
@@ -13,22 +14,18 @@ function today(): string {
   return localDateStr();
 }
 
-/** Deterministic pseudo-random number from a seed string. */
-function seededIndex(seed: string, max: number): number {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-  }
-  return hash % max;
-}
+// Home redraws often (it shows a countdown), so today's pick is worked out once.
+let cached: { day: number; from: Drill[]; drill: Drill } | null = null;
 
-/** Get today's challenge drill from a pool of all drills. */
-export function getDailyChallengeDrill(allDrills: Drill[]): Drill {
-  const date = today();
+/** Today's challenge drill, the same for everyone. Works through every drill before any comes back. */
+export function getDailyChallengeDrill(allDrills: Drill[], now: Date = new Date()): Drill {
+  const day = dayNumber(now);
+  if (cached?.day === day && cached.from === allDrills) return cached.drill;
   // Only drills that can be served on their own (the "legit" half of a comparison pair can't).
   const pool = allDrills.filter((d) => d.comparison_role !== "legit");
-  const idx = seededIndex(date, pool.length);
-  return pool[idx];
+  const drill = spreadByChannel(pool)[day % pool.length];
+  cached = { day, from: allDrills, drill };
+  return drill;
 }
 
 /** Load the persisted challenge state for today. Returns null if no data or stale date. */

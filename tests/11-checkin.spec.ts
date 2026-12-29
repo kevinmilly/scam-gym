@@ -80,3 +80,27 @@ test("check-in fits a small phone with large text (nothing runs off the side)", 
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(360);
 });
+
+test("Scam of the week from its card ends after one message instead of rolling into practice", async ({ page }) => {
+  await page.getByRole("button", { name: /Try this week.s scam/ }).click();
+  await expect(page.getByText(/Scam of the week · 1 message/)).toBeVisible({ timeout: 10_000 });
+  await answer(page);
+  await page.getByRole("button", { name: "See the warning signs" }).click();
+  await page.getByRole("button", { name: "Finish →" }).click();
+  await page.waitForURL(/\/checkin/, { timeout: 10_000 });
+  await expect(page.getByText(/That was this week's scam/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Do a check-in/ })).toBeVisible();
+  await page.getByRole("button", { name: "Back to home" }).click();
+  await expect(page.getByText(/practiced this week's scam/)).toBeVisible();
+});
+
+test("only messages someone actually sees are counted as started", async ({ page }) => {
+  await page.getByRole("button", { name: /Start check-in/ }).click();
+  await answer(page);
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("Message 2 of 5")).toBeVisible({ timeout: 10_000 });
+  await answer(page);
+  const log = await page.evaluate(() => (window as unknown as { __scamgymAnalytics?: { event: string }[] }).__scamgymAnalytics ?? []);
+  expect(log.filter((e) => e.event === "drill_started")).toHaveLength(2);
+  expect(log.filter((e) => e.event === "drill_completed")).toHaveLength(2);
+});

@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { Megaphone } from "lucide-react";
 import { tap } from "@/lib/haptics";
-import { track } from "@/lib/analytics";
+import { track, newId } from "@/lib/analytics";
+import { startCheckin } from "@/lib/checkin";
 import { useDrillContext } from "@/lib/DrillContext";
 import { useScamOfWeek, isScamOfWeekDone, SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
 
@@ -33,7 +34,7 @@ export default function ScamOfWeekCard() {
           Scam of the week
         </span>
         <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-          {done ? "· Done ✓" : "· New"}
+          {done ? "· Done ✓" : "· 1 message"}
         </span>
       </div>
       <h2 id="sotw-title" className="text-base font-semibold mb-1" style={{ color: "var(--text)" }}>
@@ -47,13 +48,15 @@ export default function ScamOfWeekCard() {
       </p>
       {done ? (
         <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-          You&apos;ve practised this week&apos;s scam. A new one arrives next week.
+          You&apos;ve practiced this week&apos;s scam. A new one arrives every Monday.
         </p>
       ) : (
         <button
           onClick={() => {
             tap();
             sessionStorage.setItem(SOTW_SESSION_KEY, JSON.stringify(entry));
+            // A one-message set, so it finishes with an ending instead of rolling into practice.
+            startCheckin([entry.drill], newId(), entry.drill.id);
             playSpecific(entry.drill);
             track("scam_of_week_started", { drillId: entry.drill.id, week_of: entry.week_of });
             router.push("/drill");
