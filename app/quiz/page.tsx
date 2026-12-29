@@ -3,18 +3,25 @@
 import { useState, useEffect } from "react";
 import { shareText, PUBLIC_SITE } from "@/lib/share";
 import { useRouter } from "next/navigation";
-import { allDrills } from "@/lib/DrillContext";
+import { allDrills, useDrillContext } from "@/lib/DrillContext";
+import { getAllAttempts } from "@/lib/db";
+import { buildCheckinDrills, startCheckin, CHECKIN_SIZE } from "@/lib/checkin";
+import { SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
+import { isWeb } from "@/lib/platform";
 import { getDailyQuizDrills, getScoreTier } from "@/lib/quiz";
 import MessageCard from "@/components/MessageCard";
 import type { Drill } from "@/lib/types";
 import { tap } from "@/lib/haptics";
-import { track } from "@/lib/analytics";
-import { Share2, ArrowRight, CheckCircle, XCircle } from "lucide-react";
+import { track, newId } from "@/lib/analytics";
+import { Share2, CheckCircle, XCircle } from "lucide-react";
+
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.scamgym.app&referrer=utm_source%3Dscamgym.com%26utm_medium%3Dquiz";
 
 type QuizState = "intro" | "question" | "reveal" | "results";
 
 export default function QuizPage() {
   const router = useRouter();
+  const { attempts, playSpecific } = useDrillContext();
   const [quizDrills, setQuizDrills] = useState<Drill[]>([]);
   const [state, setState] = useState<QuizState>("intro");
   const [current, setCurrent] = useState(0);
@@ -57,6 +64,21 @@ export default function QuizPage() {
 
   const score = answers.filter(Boolean).length;
   const finalScore = state === "results" ? score : score; // captured at results
+
+  /** Straight into a check-in, skipping the welcome page and any message they just saw in the quiz. */
+  async function handleCheckin() {
+    tap();
+    const history = await getAllAttempts().catch(() => attempts);
+    const inQuiz = new Set(quizDrills.map((d) => d.id));
+    const drills = buildCheckinDrills(allDrills.filter((d) => !inQuiz.has(d.id)), history);
+    if (drills.length === 0) { router.push("/"); return; }
+    try { localStorage.setItem("scamgym_onboarded", "1"); } catch { /* storage unavailable */ }
+    sessionStorage.removeItem(SOTW_SESSION_KEY);
+    const next = startCheckin(drills, newId());
+    track("checkin_started", { checkin_id: next.id, planned: drills.length, has_scam_of_week: false, from: "quiz" });
+    playSpecific(drills[0]);
+    router.push("/drill");
+  }
 
   async function handleShare() {
     tap();
@@ -131,30 +153,29 @@ export default function QuizPage() {
 
   // ── Results ────────────────────────────────────────────────────
   if (state === "results") {
+    // Only Android phones on the website: the app isn't available elsewhere, and app users already have it.
+    const offerAndroidApp = isWeb() && /android/i.test(navigator.userAgent);
 
     return (
-      <div className="flex flex-col min-h-[calc(100dvh-5rem)] px-5 py-8">
-        <div className="flex-1 flex flex-col justify-center items-center text-center">
+      <div className="flex flex-col min-h-[calc(100dvh-5rem)] px-5 py-6">
+        <div className="flex flex-col items-center text-center">
           {/* Score ring */}
           <div
-            className="w-36 h-36 rounded-full flex flex-col items-center justify-center mb-6 border-4"
+            className="w-28 h-28 rounded-full flex flex-col items-center justify-center mb-4 border-4"
             style={{
               borderColor: tier.color,
               background: "var(--surface)",
             }}
           >
-            <span className="text-4xl font-extrabold" style={{ color: tier.color, letterSpacing: "-0.03em" }}>
+            <span className="text-3xl font-extrabold" style={{ color: tier.color, letterSpacing: "-0.03em" }}>
               {finalScore}/{quizDrills.length}
-            </span>
-            <span className="text-xs font-semibold mt-1" style={{ color: "var(--text-muted)" }}>
-              {Math.round((finalScore / quizDrills.length) * 100)}%
             </span>
           </div>
 
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>
+          <h1 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>
             {tier.description}
-          </h2>
-          <p className="text-sm leading-relaxed mb-8 max-w-sm" style={{ color: "var(--text-muted)" }}>
+          </h1>
+          <p className="text-base leading-relaxed mb-5 max-w-sm" style={{ color: "var(--text-muted)" }}>
             {finalScore >= 8
               ? "You caught nearly all of them. Scammers keep changing their tricks, so keep practicing."
               : finalScore >= 5
@@ -162,8 +183,39 @@ export default function QuizPage() {
               : "These were tricky. Better to miss them here than in real life, and practice helps."}
           </p>
 
+          {/* Main next step, kept above the menu on a phone */}
+          <section
+            aria-labelledby="quiz-next-title"
+            className="w-full rounded-2xl border p-4 mb-6 text-left"
+            style={{ background: "var(--surface)", borderColor: "var(--signature)" }}
+          >
+            <h2 id="quiz-next-title" className="text-lg font-bold" style={{ color: "var(--text)" }}>
+              Keep your scam radar sharp
+            </h2>
+            <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>
+              {CHECKIN_SIZE} messages, new every day. About 3 minutes. Free.
+            </p>
+            <button
+              onClick={handleCheckin}
+              className="w-full px-4 py-3 min-h-[52px] rounded-full font-bold text-lg transition-transform active:scale-95"
+              style={{ background: "var(--signature)", color: "var(--on-signature)" }}
+            >
+              Try {CHECKIN_SIZE} more →
+            </button>
+            {offerAndroidApp && (
+              <a
+                href={PLAY_URL}
+                onClick={() => track("android_app_link_clicked", { from: "quiz" })}
+                className="flex items-center justify-center min-h-[44px] mt-2 text-sm font-semibold underline"
+                style={{ color: "var(--text)" }}
+              >
+                Get the free Android app
+              </a>
+            )}
+          </section>
+
           {/* Answer review row */}
-          <div className="grid grid-cols-5 gap-2 mb-8" aria-label="Answer summary">
+          <div className="grid grid-cols-5 gap-2 mb-6" aria-label="Answer summary">
             {answers.map((correct, i) => (
               <div
                 key={i}
@@ -199,21 +251,10 @@ export default function QuizPage() {
               {shareStatus === "copied" ? "Link copied!" : "Share result"}
             </button>
           </div>
-        </div>
 
-        {/* CTA */}
-        <div className="space-y-3">
-          <button
-            onClick={() => { tap(); router.push("/?src=quiz"); }}
-            className="w-full py-4 rounded-full font-bold text-base transition-all active:scale-95 flex items-center justify-center gap-2"
-            style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.30)" }}
-          >
-            {finalScore < 10 ? "Want to get to 10/10? Practice free" : "Keep practicing — stay sharp"}
-            <ArrowRight size={18} strokeWidth={2} />
-          </button>
           <button
             onClick={() => { tap(); setState("intro"); setCurrent(0); setAnswers([]); setLastCorrect(null); }}
-            className="w-full py-3 text-sm"
+            className="w-full py-3 min-h-[44px] text-sm"
             style={{ color: "var(--text-muted)" }}
           >
             Retake today&apos;s quiz

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import * as quizModule from "../../lib/quiz";
 import type { Drill } from "../../lib/types";
 
-const { getDailyQuizDrills } = quizModule;
+const { getDailyQuizDrills, isQuizOpener } = quizModule;
 const raw = JSON.parse(readFileSync("data/drills.json", "utf8"));
 const drills: Drill[] = Array.isArray(raw) ? raw : raw.drills;
 const ids = (d: Date) => getDailyQuizDrills(drills, d).map((x) => x.id);
@@ -27,4 +27,16 @@ test("same quiz all day, different quiz tomorrow", () => {
   assert.deepEqual(ids(new Date(2026, 11, 24, 0, 5)), ids(new Date(2026, 11, 24, 23, 55)));
   assert.deepEqual(ids(new Date(2027, 6, 4, 0, 5)), ids(new Date(2027, 6, 4, 23, 55)));
   assert.notDeepEqual(ids(new Date(2026, 11, 24)), ids(new Date(2026, 11, 25)));
+});
+
+test("every day of a year opens with 3 short everyday texts of both kinds, and the order isn't predictable", () => {
+  const patterns = new Set<string>();
+  for (let i = 0; i < 365; i++) {
+    const first = getDailyQuizDrills(drills, new Date(2026, 11, 23 + i, 12)).slice(0, 3);
+    assert.ok(first.every(isQuizOpener), `day ${i}: ${first.map((d) => d.id)}`);
+    const pattern = first.map((d) => d.ground_truth[0]).join("");
+    assert.equal(new Set(pattern).size, 2, `day ${i}: ${pattern}`);
+    patterns.add(pattern);
+  }
+  assert.equal(patterns.size, 6);
 });

@@ -2,6 +2,19 @@ import type { Drill } from "./types";
 
 const QUIZ_SIZE = 10;
 
+// The first few questions decide whether people stay, so they are short texts anyone might get.
+const OPENERS = 3;
+const OPENER_MAX_CHARS = 200;
+const EVERYDAY = new Set([
+  "delivery_toll", "package_delivery", "bank_fraud_alert", "account_verification", "marketplace", "payment_reversal",
+  "prize_lottery", "subscription_renewal", "otp_sim_swap", "qr_code", "charity_fraud", "government_impersonation",
+]);
+
+export function isQuizOpener(d: Drill): boolean {
+  return (d.channel === "sms" || d.channel === "dm") && EVERYDAY.has(d.pattern_family) &&
+    (d.message?.body?.length ?? Infinity) <= OPENER_MAX_CHARS;
+}
+
 /** Seeded pseudo-random — same seed gives same sequence. */
 function seededRandom(seed: number) {
   let s = seed;
@@ -29,6 +42,7 @@ function shuffle<T>(items: T[], rand: () => number): T[] {
 /**
  * Ten single-message drills, the same for everyone on a given day.
  * 4-6 are scams, so always answering "scam" doesn't score well, and message types vary.
+ * Opens with three short everyday texts, at least one a scam and one genuine.
  */
 export function getDailyQuizDrills(allDrills: Drill[], now: Date = new Date()): Drill[] {
   // Threads, comparisons, previews and spot-the-flag drills need their own screens.
@@ -39,20 +53,30 @@ export function getDailyQuizDrills(allDrills: Drill[], now: Date = new Date()): 
   const rand = seededRandom(dayNumber(now) * 7919); // prime multiplier for variety
   const scamCount = 4 + Math.min(2, Math.floor(rand() * 3));
   const perFamily: Record<string, number> = {};
-  const selected: Drill[] = [];
 
-  for (const [truth, count] of [["scam", scamCount], ["legit", QUIZ_SIZE - scamCount]] as const) {
-    let left = shuffle(pool.filter((d) => d.ground_truth === truth), rand);
+  const pick = (truth: Drill["ground_truth"], count: number, from: Drill[], taken: Drill[]): Drill[] => {
+    const selected: Drill[] = [];
+    let left = shuffle(from.filter((d) => d.ground_truth === truth && !taken.includes(d)), rand);
     for (let n = 0; n < count && left.length > 0; n++) {
       // Take from the least-used family so far.
       const fewest = Math.min(...left.map((d) => perFamily[d.pattern_family] ?? 0));
-      const pick = left.find((d) => (perFamily[d.pattern_family] ?? 0) === fewest)!;
-      perFamily[pick.pattern_family] = fewest + 1;
-      selected.push(pick);
-      left = left.filter((d) => d.id !== pick.id);
+      const next = left.find((d) => (perFamily[d.pattern_family] ?? 0) === fewest)!;
+      perFamily[next.pattern_family] = fewest + 1;
+      selected.push(next);
+      left = left.filter((d) => d.id !== next.id);
     }
-  }
-  return shuffle(selected, rand);
+    return selected;
+  };
+
+  const short = pool.filter(isQuizOpener);
+  const openerScams = rand() < 0.5 ? 1 : 2;
+  const openers = [...pick("scam", openerScams, short, []), ...pick("legit", OPENERS - openerScams, short, [])];
+  const openerCount = (truth: Drill["ground_truth"]) => openers.filter((d) => d.ground_truth === truth).length;
+  const rest = [
+    ...pick("scam", scamCount - openerCount("scam"), pool, openers),
+    ...pick("legit", QUIZ_SIZE - scamCount - openerCount("legit"), pool, openers),
+  ];
+  return [...shuffle(openers, rand), ...shuffle(rest, rand)];
 }
 
 export type QuizTier = {

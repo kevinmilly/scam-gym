@@ -199,7 +199,7 @@ function HomePageInner() {
             {/* Hero illustration */}
             <div className="flex items-center justify-center mb-6">
               <img
-                src="/home_hero_scam_gym.png"
+                src="/home_hero_scam_gym.webp"
                 alt="Shield protecting a phone from scams"
                 width={400}
                 height={180}

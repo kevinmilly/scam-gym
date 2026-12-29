@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 test("a friend opening the quiz link can finish it and sees no made-up ranking", async ({ page }) => {
   await page.goto("/quiz?utm_source=text&utm_campaign=friends");
@@ -29,4 +29,41 @@ test("a friend opening the quiz link can finish it and sees no made-up ranking",
   const shown = Number(text.match(/(\d+)\/10/)![1]);
   expect(await log("quiz_completed")).toMatchObject([{ score: shown, total: 10 }]);
   await page.screenshot({ path: "test-results/quiz-result.png" });
+});
+
+async function finishQuiz(page: Page) {
+  await page.goto("/quiz");
+  await page.getByRole("button", { name: /Start Quiz/ }).click();
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.getByText(`${i} / 10`, { exact: true })).toBeVisible();
+    const scam = page.getByRole("button", { name: "Scam", exact: true });
+    if (i <= 3) {
+      const box = (await scam.boundingBox())!;
+      const nav = (await page.getByRole("navigation").last().boundingBox())!;
+      expect(box.y + box.height, `question ${i}: answers are behind the menu`).toBeLessThanOrEqual(nav.y);
+    }
+    await scam.click();
+    await page.getByRole("button", { name: i === 10 ? /See my score/ : /^Next/ }).click();
+  }
+}
+
+test("the score screen leads straight into a check-in", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await finishQuiz(page);
+  const go = page.getByRole("button", { name: "Try 5 more →" });
+  const box = (await go.boundingBox())!;
+  const nav = (await page.getByRole("navigation").last().boundingBox())!;
+  expect(box.y + box.height, "button is behind the menu").toBeLessThanOrEqual(nav.y);
+  await expect(page.getByRole("link", { name: /Android app/ })).toHaveCount(0); // desktop browser
+  await go.click();
+  await expect(page.getByText("Message 1 of 5")).toBeVisible({ timeout: 10_000 });
+});
+
+test.describe("on an Android phone", () => {
+  test.use({ userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36" });
+  test("the score screen offers the Android app", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    await finishQuiz(page);
+    await expect(page.getByRole("link", { name: "Get the free Android app" })).toHaveAttribute("href", /id=com\.scamgym\.app/);
+  });
 });
