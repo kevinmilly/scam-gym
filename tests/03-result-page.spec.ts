@@ -17,7 +17,7 @@ test.describe("Result page — after completing a drill", () => {
 
   test("shows safe/risky banner", async ({ page }) => {
     await expect(
-      page.getByText(/You were (safe|at risk|overcautious)/)
+      page.getByText(/^You were (safe|at risk|overcautious)$/)
     ).toBeVisible();
   });
 

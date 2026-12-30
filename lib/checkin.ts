@@ -1,6 +1,6 @@
 import type { Attempt, Drill } from "./types";
 import { isSingleMessageDrill } from "./drillMessage";
-import { selectNextDrill } from "./drillEngine";
+import { getCurrentTier, selectNextDrill } from "./drillEngine";
 import { dailySet } from "./dailySet";
 
 /**
@@ -71,10 +71,34 @@ export function weakTheme(pool: Drill[], attempts: Attempt[]): string | null {
  *
  * Messages come from today's set first (see dailySet), and never repeat until everything has
  * been seen. The daily set keeps days different even if the phone lost its history.
+ *
+ * Now and then the only messages left in today's set are too hard for the person. Then the
+ * whole set is drawn again, rather than borrowing from another day, which would bring repeats.
  */
 export function buildCheckinDrills(
   pool: Drill[], attempts: Attempt[], sotwDrill?: Drill | null, rng: () => number = Math.random,
   now: Date = new Date(),
+): Drill[] {
+  // Single-message drills only: quick to read on a phone, and no comparison pairs to juggle.
+  const singles = pool.filter((d) => isSingleMessageDrill(d) && !d.comparison_role);
+  const today = new Set(dailySet(singles, now).map((d) => d.id));
+  const limit = getCurrentTier(attempts).maxDifficulty + 1; // one step up is an allowed stretch
+  // The first message is chosen on purpose (easy opener or this week's scam), so it isn't judged.
+  const tooHard = (set: Drill[]) => set.slice(1).reduce((sum, d) => sum + Math.max(0, d.difficulty - limit), 0);
+
+  let best = drawSet(singles, today, pool, attempts, sotwDrill, rng);
+  for (let i = 1; i < MAX_DRAWS && tooHard(best) > 0; i++) {
+    const next = drawSet(singles, today, pool, attempts, sotwDrill, rng);
+    if (tooHard(next) < tooHard(best)) best = next;
+  }
+  return best;
+}
+
+const MAX_DRAWS = 20;
+
+function drawSet(
+  singles: Drill[], today: Set<string>, pool: Drill[], attempts: Attempt[], sotwDrill: Drill | null | undefined,
+  rng: () => number,
 ): Drill[] {
   const picks: Drill[] = [];
   const used = new Set<string>();
@@ -102,9 +126,6 @@ export function buildCheckinDrills(
     if (k > 0) [plan[0], plan[k]] = [plan[k], plan[0]];
   }
 
-  // Single-message drills only: quick to read on a phone, and no comparison pairs to juggle.
-  const singles = pool.filter((d) => isSingleMessageDrill(d) && !d.comparison_role);
-  const today = new Set(dailySet(singles, now).map((d) => d.id));
   const seen = new Set(attempts.map((a) => a.drillId));
   for (const truth of plan) {
     const ofType = singles.filter((d) => d.ground_truth === truth && !used.has(d.id));
