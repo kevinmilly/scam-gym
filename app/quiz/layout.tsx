@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Scam IQ Quiz",
-    description: "Test your scam detection skills — 10 questions, free.",
+    description: "Test your scam detection skills — 5 questions, free.",
   },
 };
 

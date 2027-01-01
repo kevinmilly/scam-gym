@@ -9,13 +9,13 @@ const raw = JSON.parse(readFileSync("data/drills.json", "utf8"));
 const drills: Drill[] = Array.isArray(raw) ? raw : raw.drills;
 const ids = (d: Date) => getDailyQuizDrills(drills, d).map((x) => x.id);
 
-test("every day of a year gives 10 different single-message drills with 4-6 scams", () => {
+test("every day of a year gives 5 different single-message drills with 2 or 3 scams", () => {
   for (let i = 0; i < 365; i++) {
     const quiz = getDailyQuizDrills(drills, new Date(2026, 11, 23 + i, 12));
-    assert.equal(quiz.length, 10);
-    assert.equal(new Set(quiz.map((d) => d.id)).size, 10);
+    assert.equal(quiz.length, 5);
+    assert.equal(new Set(quiz.map((d) => d.id)).size, 5);
     const scams = quiz.filter((d) => d.ground_truth === "scam").length;
-    assert.ok(scams >= 4 && scams <= 6, `day ${i}: ${scams} scams`);
+    assert.ok(scams >= 2 && scams <= 3, `day ${i}: ${scams} scams`);
     for (const d of quiz) {
       assert.equal((d.drill_type as string | undefined) ?? "standard", "standard");
       assert.ok(d.message?.body, `${d.id} has no message to show`);

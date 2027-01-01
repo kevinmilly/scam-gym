@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { shareText, PUBLIC_SITE } from "@/lib/share";
 import { useRouter } from "next/navigation";
 import { allDrills, useDrillContext } from "@/lib/DrillContext";
@@ -8,7 +8,7 @@ import { getAllAttempts } from "@/lib/db";
 import { buildCheckinDrills, startCheckin, CHECKIN_SIZE } from "@/lib/checkin";
 import { SOTW_SESSION_KEY } from "@/lib/scamOfWeek";
 import { isWeb } from "@/lib/platform";
-import { getDailyQuizDrills, getScoreTier } from "@/lib/quiz";
+import { getDailyQuizDrills, getScoreTier, QUIZ_SIZE } from "@/lib/quiz";
 import MessageCard from "@/components/MessageCard";
 import type { Drill } from "@/lib/types";
 import { tap } from "@/lib/haptics";
@@ -28,6 +28,8 @@ export default function QuizPage() {
   const [answers, setAnswers] = useState<boolean[]>([]); // true = correct
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
   const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
+  const [nextReady, setNextReady] = useState(false);
+  const revealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const drills = getDailyQuizDrills(allDrills);
@@ -39,6 +41,15 @@ export default function QuizPage() {
   useEffect(() => {
     if (state !== "reveal") window.scrollTo(0, 0);
   }, [state, current]);
+
+  // A long message can push the answer off screen, so bring it into view. Next appears where the
+  // answer buttons were, so it waits a moment: a double tap must not skip the explanation.
+  useEffect(() => {
+    if (state !== "reveal") return;
+    revealRef.current?.scrollIntoView({ block: "nearest" });
+    const t = setTimeout(() => setNextReady(true), 500);
+    return () => { clearTimeout(t); setNextReady(false); };
+  }, [state]);
 
   function handleAnswer(verdict: "scam" | "legit") {
     tap();
@@ -107,10 +118,10 @@ export default function QuizPage() {
   // ── Intro ──────────────────────────────────────────────────────
   if (state === "intro") {
     return (
-      <div className="flex flex-col min-h-[calc(100dvh-5rem)] px-5 py-8">
+      <div className="flex flex-col min-h-[calc(100dvh-5rem)] px-5 py-4">
         <button
           onClick={() => router.push("/")}
-          className="back-btn mb-8 self-start"
+          className="back-btn mb-4 self-start"
         >
           ← Back
         </button>
@@ -122,14 +133,14 @@ export default function QuizPage() {
           <h1 className="text-[32px] font-bold leading-tight tracking-tight mb-4" style={{ color: "var(--text)" }}>
             Scam IQ Quiz
           </h1>
-          <p className="text-base leading-relaxed mb-8" style={{ color: "var(--text-muted)" }}>
-            10 realistic messages. Scam or legit? Takes about 5 minutes. No account needed.
+          <p className="text-base leading-relaxed mb-5" style={{ color: "var(--text-muted)" }}>
+            {QUIZ_SIZE} realistic messages. Scam or legit? Takes about 2 minutes. No account needed.
           </p>
 
-          <div className="space-y-3 mb-8">
+          <div className="space-y-3 mb-5">
             {[
               "One message at a time — just like real life",
-              "Everyone gets the same 10 today, so you can compare scores",
+              `Everyone gets the same ${QUIZ_SIZE} today, so you can compare scores`,
               "Share your result with family or friends",
             ].map((item) => (
               <div key={item} className="flex items-start gap-3">
@@ -176,9 +187,9 @@ export default function QuizPage() {
             {tier.description}
           </h1>
           <p className="text-base leading-relaxed mb-5 max-w-sm" style={{ color: "var(--text-muted)" }}>
-            {finalScore >= 8
+            {finalScore / quizDrills.length >= 0.8
               ? "You caught nearly all of them. Scammers keep changing their tricks, so keep practicing."
-              : finalScore >= 5
+              : finalScore / quizDrills.length >= 0.5
               ? "You got at least half. A few tricky ones still slipped through."
               : "These were tricky. Better to miss them here than in real life, and practice helps."}
           </p>
@@ -268,7 +279,7 @@ export default function QuizPage() {
   const progress = (current / quizDrills.length) * 100;
 
   return (
-    <div className="flex flex-col min-h-dvh">
+    <div className="flex flex-col min-h-[calc(100dvh-5rem)]">
       {/* Header */}
       <div
         className="flex items-center justify-between px-4 py-3 border-b"
@@ -294,34 +305,15 @@ export default function QuizPage() {
         />
       </div>
 
-      <div className="flex-1 px-4 py-5 space-y-4 overflow-y-auto">
+      <div className="flex-1 px-4 py-5 space-y-4">
         <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
           Scam or legit?
         </p>
 
         <MessageCard drill={drill} />
 
-        {state === "question" && (
-          <div className="flex gap-3 pt-2">
-            <button
-              onClick={() => handleAnswer("scam")}
-              className="flex-1 py-4 min-h-[56px] rounded-2xl font-bold text-base transition-all active:scale-95 border-2"
-              style={{ borderColor: "var(--danger)", color: "var(--danger)", background: "var(--danger-bg)" }}
-            >
-              Scam
-            </button>
-            <button
-              onClick={() => handleAnswer("legit")}
-              className="flex-1 py-4 min-h-[56px] rounded-2xl font-bold text-base transition-all active:scale-95 border-2"
-              style={{ borderColor: "var(--success)", color: "var(--success)", background: "var(--success-bg)" }}
-            >
-              Legit
-            </button>
-          </div>
-        )}
-
         {state === "reveal" && lastCorrect !== null && (
-          <div className="space-y-4 animate-revealIn">
+          <div ref={revealRef} className="space-y-4 animate-revealIn scroll-mb-[calc(160px+env(safe-area-inset-bottom))]">
             {/* Result banner */}
             <div
               className="rounded-2xl px-4 py-4 border"
@@ -366,16 +358,41 @@ export default function QuizPage() {
                 </p>
               )}
             </div>
+          </div>
+        )}
+      </div>
 
-            {/* Next button */}
+      {/* Always in reach, however long the message is: sits just above the menu */}
+      <div
+        className="sticky bottom-[calc(57px+env(safe-area-inset-bottom))] px-4 py-3 border-t"
+        style={{ background: "var(--background)", borderColor: "var(--border)" }}
+      >
+        {state === "question" ? (
+          <div className="flex gap-3">
             <button
-              onClick={handleNext}
-              className="w-full py-4 rounded-full font-bold text-base transition-all active:scale-95"
-              style={{ background: "var(--signature)", color: "var(--on-signature)", boxShadow: "0 6px 20px rgba(247,122,15,0.30)" }}
+              onClick={() => handleAnswer("scam")}
+              className="flex-1 py-4 min-h-[56px] rounded-2xl font-bold text-base transition-all active:scale-95 border-2"
+              style={{ borderColor: "var(--danger)", color: "var(--danger)", background: "var(--danger-bg)" }}
             >
-              {current + 1 >= quizDrills.length ? "See my score →" : "Next →"}
+              Scam
+            </button>
+            <button
+              onClick={() => handleAnswer("legit")}
+              className="flex-1 py-4 min-h-[56px] rounded-2xl font-bold text-base transition-all active:scale-95 border-2"
+              style={{ borderColor: "var(--success)", color: "var(--success)", background: "var(--success-bg)" }}
+            >
+              Legit
             </button>
           </div>
+        ) : (
+          <button
+            onClick={handleNext}
+            disabled={!nextReady}
+            className="w-full py-4 min-h-[56px] rounded-full font-bold text-base transition-all active:scale-95"
+            style={{ background: "var(--signature)", color: "var(--on-signature)" }}
+          >
+            {current + 1 >= quizDrills.length ? "See my score →" : "Next →"}
+          </button>
         )}
       </div>
     </div>

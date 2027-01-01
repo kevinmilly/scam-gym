@@ -1,6 +1,7 @@
 import type { Drill } from "./types";
 
-const QUIZ_SIZE = 10;
+// People leave a few at a time: at 10, about half of those who started never saw their score.
+export const QUIZ_SIZE = 5;
 
 // The first few questions decide whether people stay, so they are short texts anyone might get.
 const OPENERS = 3;
@@ -40,8 +41,8 @@ function shuffle<T>(items: T[], rand: () => number): T[] {
 }
 
 /**
- * Ten single-message drills, the same for everyone on a given day.
- * 4-6 are scams, so always answering "scam" doesn't score well, and message types vary.
+ * Five single-message drills, the same for everyone on a given day.
+ * 2 or 3 are scams, so always answering "scam" doesn't score well, and message types vary.
  * Opens with three short everyday texts, at least one a scam and one genuine.
  */
 export function getDailyQuizDrills(allDrills: Drill[], now: Date = new Date()): Drill[] {
@@ -51,7 +52,7 @@ export function getDailyQuizDrills(allDrills: Drill[], now: Date = new Date()): 
       ((d.drill_type as string | undefined) ?? "standard") === "standard"
   );
   const rand = seededRandom(dayNumber(now) * 7919); // prime multiplier for variety
-  const scamCount = 4 + Math.min(2, Math.floor(rand() * 3));
+  const scamCount = rand() < 0.5 ? 2 : 3;
   const perFamily: Record<string, number> = {};
 
   const pick = (truth: Drill["ground_truth"], count: number, from: Drill[], taken: Drill[]): Drill[] => {

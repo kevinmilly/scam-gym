@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
             marginBottom: "24px",
           }}
         >
-          {hasScore ? tierLabel : "10 messages. Same for everyone today."}
+          {hasScore ? tierLabel : "5 messages. Same for everyone today."}
         </div>
 
         {/* Tagline */}
